@@ -10,11 +10,24 @@
 
 import styles from './styles.css'
 import { AtlasPanel, AtlasPanelIcon } from './ui.jsx'
+import { AtlasGlyph } from './icons.jsx'
 import { AtlasToast } from './toast.jsx'
 import { AtlasController, PANEL_ID } from './store.js'
 import { NS, en, zh } from './locale.js'
 
 export const inject = ['slots', 'locale', 'remote', 'remote.pluginManager', 'remote.pluginMarket', 'layout', 'remoteAccess']
+
+/** A detail-page action that appears only for this bundle or one of its rows. */
+function OpenWorkbenchButton({ t, subject, open }) {
+  if (subject?.pkg?.name !== 'dsh-plugin-atlas') return null
+  if (subject.kind !== 'bundle' && subject.kind !== 'row') return null
+  return (
+    <button type="button" className="atlas-btn atlas-btn-sm" onClick={open}>
+      <AtlasGlyph size={13} />
+      {t('openWorkbench')}
+    </button>
+  )
+}
 
 export function apply(ctx) {
   const t = ctx.locale.bind(NS)
@@ -102,5 +115,14 @@ export function apply(ctx) {
       locale: NS,
       inject: face,
     }, AtlasToast))
+
+    // The Plugins detail page is a management page, not the workbench. Give it
+    // a direct switch for this bundle and its rows.
+    yield ctx.slots.inject('plugins.detail.actions', () => ctx.slots.register({
+      name: 'plugins.detail.actions',
+      id: 'dsh-plugin-atlas.open-workbench',
+      locale: NS,
+      inject: () => ({ open: () => { ctx.layout.selectPanel(PANEL_ID) } }),
+    }, OpenWorkbenchButton))
   })
 }

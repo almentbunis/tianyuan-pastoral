@@ -4146,6 +4146,7 @@ function AtlasToast({ t, controller, useAtlas }) {
 var NS = "pluginAtlas";
 var en = {
   panel: "Plugin Atlas",
+  openWorkbench: "Open workbench",
   title: "Plugin Atlas",
   subtitle: "One calm place for every plugin.",
   lensDiscover: "Discover",
@@ -4413,6 +4414,7 @@ var en = {
 };
 var zh = {
   panel: "\u63D2\u4EF6\u56FE\u8C31",
+  openWorkbench: "\u6253\u5F00\u5DE5\u4F5C\u53F0",
   title: "\u63D2\u4EF6\u56FE\u8C31",
   subtitle: "\u4E00\u4E2A\u5B89\u9759\u7684\u5730\u65B9\uFF0C\u7BA1\u597D\u6240\u6709\u63D2\u4EF6\u3002",
   lensDiscover: "\u53D1\u73B0",
@@ -4680,7 +4682,16 @@ var zh = {
 };
 
 // src/client/index.jsx
+var import_jsx_runtime8 = require("react/jsx-runtime");
 var inject = ["slots", "locale", "remote", "remote.pluginManager", "remote.pluginMarket", "layout", "remoteAccess"];
+function OpenWorkbenchButton({ t, subject, open }) {
+  if (subject?.pkg?.name !== "dsh-plugin-atlas") return null;
+  if (subject.kind !== "bundle" && subject.kind !== "row") return null;
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-sm", onClick: open, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(AtlasGlyph, { size: 13 }),
+    t("openWorkbench")
+  ] });
+}
 function apply(ctx) {
   const t = ctx.locale.bind(NS);
   ctx.effect(() => ctx.locale.register(NS, { en, zh }), "plugin-atlas: dictionaries");
@@ -4766,6 +4777,14 @@ function apply(ctx) {
       locale: NS,
       inject: face
     }, AtlasToast));
+    yield ctx.slots.inject("plugins.detail.actions", () => ctx.slots.register({
+      name: "plugins.detail.actions",
+      id: "dsh-plugin-atlas.open-workbench",
+      locale: NS,
+      inject: () => ({ open: () => {
+        ctx.layout.selectPanel(PANEL_ID);
+      } })
+    }, OpenWorkbenchButton));
   });
 }
 

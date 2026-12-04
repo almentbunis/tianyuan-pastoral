@@ -9,7 +9,8 @@ filters, a catalog/profile list, and an inspector that stays in context.
 - From this workspace: in DSH open **Plugins → Add plugin** and choose this
   directory, or run `dsh plugin add /absolute/path/to/dsh-plugin-atlas`.
 - After an npm release: `dsh plugin add dsh-plugin-atlas`.
-- The Atlas sidebar entry appears after the plugin is enabled.
+- The Atlas sidebar entry appears after the plugin is enabled. On the plugin's
+**Plugins** detail page, **Open workbench** switches straight to it.
 
 ## What it does
 
