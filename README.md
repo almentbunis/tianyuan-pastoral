@@ -4,6 +4,13 @@ A calm, keyboard-first plugin workspace for DeepSeek Harness. It adds one
 **Atlas** entry to the left sidebar and opens a single three-pane surface:
 filters, a catalog/profile list, and an inspector that stays in context.
 
+## Install
+
+- From this workspace: in DSH open **Plugins → Add plugin** and choose this
+  directory, or run `dsh plugin add /absolute/path/to/dsh-plugin-atlas`.
+- After an npm release: `dsh plugin add dsh-plugin-atlas`.
+- The Atlas sidebar entry appears after the plugin is enabled.
+
 ## What it does
 
 - **Discover** plugins from the profile's configured [plugin market
