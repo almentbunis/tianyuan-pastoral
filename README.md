@@ -12,6 +12,20 @@ filters, a catalog/profile list, and an inspector that stays in context.
 - The Atlas sidebar entry appears after the plugin is enabled. On the plugin's
 **Plugins** detail page, **Open workbench** switches straight to it.
 
+## Public index
+
+Add this source in **Plugins → Discover → Add index source** (or Atlas → Sources):
+
+```text
+https://raw.githubusercontent.com/almentbunis/tianyuan-pastoral/main/market/index.json
+```
+
+Or install directly from the repository:
+
+```sh
+dsh plugin add github:almentbunis/tianyuan-pastoral
+```
+
 ## What it does
 
 - **Discover** plugins from the profile's configured [plugin market
