@@ -726,7 +726,7 @@ function healthIssueLabel(issue, t) {
   }
 }
 
-function HealthRow({ t, controller, bundle, issues, busy, bulk, selected, resolveText }) {
+function HealthRow({ t, controller, bundle, issues, busy, bulk, selected, resolveText, onRestart }) {
   const title = bundleTitle(bundle, resolveText)
   const status = bundleStatus(bundle)
   const rowBusy = busy[bundle.name] !== undefined || bulk !== null
@@ -777,6 +777,11 @@ function HealthRow({ t, controller, bundle, issues, busy, bulk, selected, resolv
             {t('openDetails')}
           </button>
         )}
+        {errorIssue === undefined || disabledIssue !== undefined || readOnly || bundle.name === 'dsh-plugin-atlas' ? null : (
+          <button type="button" className="atlas-btn atlas-btn-sm atlas-btn-quiet" disabled={rowBusy} onClick={() => { onRestart(bundle) }}>
+            {t('restart')}
+          </button>
+        )}
         {updateErrorIssue === undefined ? null : (
           <button type="button" className="atlas-btn atlas-btn-sm" disabled={rowBusy} onClick={() => { void controller.checkUpdates() }}>
             {t('retry')}
@@ -787,8 +792,39 @@ function HealthRow({ t, controller, bundle, issues, busy, bulk, selected, resolv
   )
 }
 
+function RestartConfirm({ t, controller, target, busy, resolveText, onCancel, onDone }) {
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.key === 'Escape' && !busy) onCancel()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [busy, onCancel])
+  const title = bundleTitle(target, resolveText)
+  const confirm = async () => {
+    if (busy) return
+    await controller.restartBundle(target.name)
+    onDone()
+  }
+  return (
+    <div className="atlas-overlay" onMouseDown={(event) => { if (!busy && event.target === event.currentTarget) onCancel() }}>
+      <section className="atlas-confirm" role="dialog" aria-modal="true" aria-labelledby="atlas-restart-title">
+        <h2 className="atlas-confirm-title" id="atlas-restart-title">{t('restartTitle', { name: title })}</h2>
+        <p className="atlas-confirm-body">{t('restartBody')}</p>
+        <div className="atlas-confirm-actions">
+          <button type="button" className="atlas-btn" onClick={onCancel} disabled={busy}>{t('cancel')}</button>
+          <button type="button" className="atlas-btn atlas-btn-primary" onClick={() => { void confirm() }} disabled={busy}>
+            {busy ? t('restarting') : t('restart')}
+          </button>
+        </div>
+      </section>
+    </div>
+  )
+}
+
 function HealthList({ t, controller, profile, updates, busy, bulk, language, selected, resolveText, filterText }) {
   const [copied, setCopied] = useState(false)
+  const [restartTarget, setRestartTarget] = useState(null)
   const counts = healthCounts(profile, updates)
   const entries = healthEntries(profile, updates)
   const query = filterText.trim().toLowerCase()
@@ -850,9 +886,20 @@ function HealthList({ t, controller, profile, updates, busy, bulk, language, sel
       ) : (
         <ul className="atlas-rows atlas-health-rows">
           {visible.map(({ bundle, issues }) => (
-            <HealthRow key={bundle.name} t={t} controller={controller} bundle={bundle} issues={issues} busy={busy} bulk={bulk} selected={selected} resolveText={resolveText} />
+            <HealthRow key={bundle.name} t={t} controller={controller} bundle={bundle} issues={issues} busy={busy} bulk={bulk} selected={selected} resolveText={resolveText} onRestart={setRestartTarget} />
           ))}
         </ul>
+      )}
+      {restartTarget === null ? null : (
+        <RestartConfirm
+          t={t}
+          controller={controller}
+          target={restartTarget}
+          busy={busy[restartTarget.name] !== undefined}
+          resolveText={resolveText}
+          onCancel={() => setRestartTarget(null)}
+          onDone={() => setRestartTarget(null)}
+        />
       )}
     </div>
   )

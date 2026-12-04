@@ -828,6 +828,69 @@ export class AtlasController {
     this.refreshListingSoon()
   }
 
+  clearBundleBusy(name) {
+    const busy = { ...this.state.busy }
+    delete busy[name]
+    this.patch({ busy })
+  }
+
+  /** Disable then enable one bundle; never itself, and never a read-only bundle. */
+  async restartBundle(name) {
+    if (this.state.busy[name] || this.state.bulk !== null) return
+    if (name === PLUGIN_ID) {
+      this.toast('error', 'toastRestartSelf')
+      return
+    }
+    const bundle = this.bundle(name)
+    if (bundle === undefined || bundle.readOnlyReason !== undefined) return
+    const manager = this.service('pluginManager')
+    if (!manager) {
+      this.toast('error', 'toastRestartFailed', { name }, 'pluginManager is not available')
+      return
+    }
+    this.patch({ busy: { ...this.state.busy, [name]: 'restart' } })
+    const off = await this.callRemote(() => manager.setBundleEnabled(name, false))
+    if (this.gone()) return
+    if (!off.ok) {
+      this.clearBundleBusy(name)
+      this.toast('error', 'toastRestartFailed', { name }, failureOf(off.error).message)
+      return
+    }
+    const offChange = off.value
+    if (offChange?.application === 'failed' || offChange?.application === 'cancelled') {
+      this.clearBundleBusy(name)
+      this.toast('error', 'toastRestartFailed', { name }, offChange?.error?.message)
+      return
+    }
+    if (offChange?.application === 'restart-required' || offChange?.application === 'overridden') {
+      // Leave the plugin selected; this profile cannot reload it in place.
+      await this.callRemote(() => manager.setBundleEnabled(name, true))
+      this.clearBundleBusy(name)
+      await this.loadProfile()
+      this.toast('info', 'toastRestartNeedsDSH', { name })
+      return
+    }
+    const on = await this.callRemote(() => manager.setBundleEnabled(name, true))
+    if (this.gone()) return
+    this.clearBundleBusy(name)
+    await this.loadProfile()
+    this.refreshListingSoon()
+    if (!on.ok) {
+      this.toast('error', 'toastRestartEnableFailed', { name }, failureOf(on.error).message)
+      return
+    }
+    const onChange = on.value
+    if (onChange?.application === 'failed') {
+      this.toast('error', 'toastRestartEnableFailed', { name }, onChange?.error?.message)
+      return
+    }
+    if (onChange?.application === 'cancelled') {
+      this.toast('info', 'toastToggleCancelled', { name })
+      return
+    }
+    this.toast('success', 'toastRestarted', { name }, undefined, onChange?.application === 'restart-required' ? 'restart' : undefined)
+  }
+
   async setRowEnabled(entryId, enabled) {
     const owner = this.state.profile.bundles.find(bundle => bundle.rows.some(item => item.entryId === entryId))
     const row = owner?.rows.find(item => item.entryId === entryId)
