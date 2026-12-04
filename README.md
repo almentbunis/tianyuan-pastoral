@@ -17,7 +17,7 @@ filters, a catalog/profile list, and an inspector that stays in context.
 Add this source in **Plugins → Discover → Add index source** (or Atlas → Sources):
 
 ```text
-https://fastly.jsdelivr.net/gh/almentbunis/tianyuan-pastoral@main/market/index.json
+https://fastly.jsdelivr.net/gh/almentbunis/tianyuan-pastoral@f9b33d8/market/index.json
 ```
 
 Or install directly from the repository:
