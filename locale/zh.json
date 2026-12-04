@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "插件图谱",
+    "description": "左侧栏里的插件工作台：发现、查看、安装并管理 DeepSeek Harness 插件。图谱读取当前 profile 已配置的插件市场索引和 DSH 自带目录，安装前必须确认，构建脚本未经你允许绝不运行。它管理的是与「插件」页相同的 profile，两边状态保持一致。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

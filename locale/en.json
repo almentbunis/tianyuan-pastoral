@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Plugin Atlas",
+    "description": "A keyboard-first workspace in the left sidebar for discovering, inspecting, installing, and managing DeepSeek Harness plugins. Atlas reads the profile's own plugin market indexes and Official catalog, installs only after confirmation, and never approves package build scripts without your consent. It manages the same profile as the Plugins page, so both stay in sync.",
+    "detail": "docs/DETAIL.md"
+  }
+}

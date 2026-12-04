@@ -1,0 +1,6 @@
+# dsh-plugin-atlas: a client-first plugin workspace.
+# The Host row exists so the bundle is addressable; all catalog and management
+# behavior composes the profile's own pluginManager and pluginMarket Remotes.
+- insert:
+    - id: dsh-plugin-atlas
+      name: 'dsh-plugin-atlas'

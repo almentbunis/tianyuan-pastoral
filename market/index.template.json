@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "title": { "en": "Plugin Atlas", "zh": "插件图谱" },
+  "description": {
+    "en": "A keyboard-first plugin workspace for discovering, installing, and managing DeepSeek Harness plugins.",
+    "zh": "左侧栏里的插件工作台：发现、安装并管理 DeepSeek Harness 插件。"
+  },
+  "metadata": {
+    "categories": { "market": { "title": { "en": "Plugin management", "zh": "插件管理" } } },
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-plugin-atlas",
+      "title": { "en": "Plugin Atlas", "zh": "插件图谱" },
+      "description": {
+        "en": "A keyboard-first plugin workspace for discovering, installing, and managing DeepSeek Harness plugins from the left sidebar.",
+        "zh": "左侧栏里的插件工作台：发现、安装并管理 DeepSeek Harness 插件。"
+      },
+      "icon": "icon.svg",
+      "author": "<GITHUB_OWNER>",
+      "homepage": "https://github.com/<GITHUB_OWNER>/dsh-plugin-atlas#readme",
+      "repository": { "url": "https://github.com/<GITHUB_OWNER>/dsh-plugin-atlas" },
+      "metadata": {
+        "category": "market",
+        "keywords": ["dsh-plugin", "plugin-market", "plugin-manager", "workspace"],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1796365217,
+          "source": { "type": "npm" }
+        }
+      ]
+    }
+  ]
+}
