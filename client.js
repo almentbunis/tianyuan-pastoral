@@ -555,8 +555,10 @@ function imageNode(src, alt, key) {
   });
 }
 var INLINE = /(!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\))|(\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\))|(`([^`]+)`)|(\*\*([^*]+)\*\*)|(__([^_]+)__)|(~~([^~]+)~~)|(\*([^*]+)\*)|(_([^_]+)_)/gu;
-function parseInline(text, options, depth = 0) {
+function parseInline(text, options = {}, depth = 0) {
+  if (typeof text !== "string") text = String(text ?? "");
   if (depth > MAX_DEPTH) return [text];
+  const safeOptions = options ?? {};
   const nodes = [];
   let last = 0;
   let index = 0;
@@ -567,7 +569,7 @@ function parseInline(text, options, depth = 0) {
     if (match.index > last) nodes.push(text.slice(last, match.index));
     const key = `i${depth}-${index++}`;
     if (match[1] !== void 0) {
-      const src = safeImage(match[3], options.resolveImage);
+      const src = safeImage(match[3], safeOptions.resolveImage);
       const alt = match[2] ?? "";
       nodes.push(src === void 0 ? h("span", { key, className: "atlas-md-muted" }, alt) : imageNode(src, alt, key));
     } else if (match[4] !== void 0) {
@@ -586,15 +588,15 @@ function parseInline(text, options, depth = 0) {
     } else if (match[8] !== void 0) {
       nodes.push(h("code", { key, className: "atlas-md-code" }, match[9]));
     } else if (match[10] !== void 0) {
-      nodes.push(h("strong", { key }, ...parseInline(match[11], options, depth + 1)));
+      nodes.push(h("strong", { key }, ...parseInline(match[11] ?? "", options, depth + 1)));
     } else if (match[12] !== void 0) {
-      nodes.push(h("strong", { key }, ...parseInline(match[13], options, depth + 1)));
+      nodes.push(h("strong", { key }, ...parseInline(match[13] ?? "", options, depth + 1)));
     } else if (match[14] !== void 0) {
-      nodes.push(h("del", { key }, ...parseInline(match[15], options, depth + 1)));
+      nodes.push(h("del", { key }, ...parseInline(match[15] ?? "", options, depth + 1)));
     } else if (match[16] !== void 0) {
-      nodes.push(h("em", { key }, ...parseInline(match[17], options, depth + 1)));
+      nodes.push(h("em", { key }, ...parseInline(match[17] ?? "", options, depth + 1)));
     } else if (match[18] !== void 0) {
-      nodes.push(h("em", { key }, ...parseInline(match[19], options, depth + 1)));
+      nodes.push(h("em", { key }, ...parseInline(match[19] ?? "", options, depth + 1)));
     }
     last = match.index + match[0].length;
   }
@@ -676,9 +678,9 @@ function renderList(lines, start, options, keyBase) {
       return h("li", { key: `li-${index}`, className: "atlas-md-task" }, h("span", {
         className: task[1].trim() === "" ? "atlas-md-checkbox" : "atlas-md-checkbox atlas-md-checkbox-on",
         "aria-hidden": "true"
-      }, task[1].trim() === "" ? "" : "\u2713"), h("span", null, ...parseInline(task[2], options)));
+      }, task[1].trim() === "" ? "" : "\u2713"), h("span", null, ...parseInline(task[2] ?? "", options)));
     }
-    return h("li", { key: `li-${index}` }, ...parseInline(value, options));
+    return h("li", { key: `li-${index}` }, ...parseInline(value ?? "", options));
   }));
   return { node: list, next: end };
 }
@@ -779,7 +781,7 @@ function AtlasMarkdown({ markdown, resolveImage, truncatedLabel }) {
 
 // src/client/meta.js
 var PLUGIN_ID = "dsh-plugin-atlas";
-var VERSION = "1.0.7";
+var VERSION = "1.0.8";
 var MARKET_BUNDLE = "@deepseek-ai/dsh-experimental-plugin-market-bundle";
 
 // src/client/store.js

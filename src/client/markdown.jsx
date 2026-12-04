@@ -46,8 +46,12 @@ function imageNode(src, alt, key) {
 
 const INLINE = /(!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\))|(\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\))|(`([^`]+)`)|(\*\*([^*]+)\*\*)|(__([^_]+)__)|(~~([^~]+)~~)|(\*([^*]+)\*)|(_([^_]+)_)/gu
 
-function parseInline(text, options, depth = 0) {
+function parseInline(text, options = {}, depth = 0) {
+  // READMEs are untrusted Markdown. Normalize before any recursion so a
+  // malformed capture or a caller's missing value can never reach `.length`.
+  if (typeof text !== 'string') text = String(text ?? '')
   if (depth > MAX_DEPTH) return [text]
+  const safeOptions = options ?? {}
   const nodes = []
   let last = 0
   let index = 0
@@ -58,7 +62,7 @@ function parseInline(text, options, depth = 0) {
     if (match.index > last) nodes.push(text.slice(last, match.index))
     const key = `i${depth}-${index++}`
     if (match[1] !== undefined) {
-      const src = safeImage(match[3], options.resolveImage)
+      const src = safeImage(match[3], safeOptions.resolveImage)
       const alt = match[2] ?? ''
       nodes.push(src === undefined
         ? h('span', { key, className: 'atlas-md-muted' }, alt)
@@ -79,15 +83,15 @@ function parseInline(text, options, depth = 0) {
     } else if (match[8] !== undefined) {
       nodes.push(h('code', { key, className: 'atlas-md-code' }, match[9]))
     } else if (match[10] !== undefined) {
-      nodes.push(h('strong', { key }, ...parseInline(match[11], options, depth + 1)))
+      nodes.push(h('strong', { key }, ...parseInline(match[11] ?? '', options, depth + 1)))
     } else if (match[12] !== undefined) {
-      nodes.push(h('strong', { key }, ...parseInline(match[13], options, depth + 1)))
+      nodes.push(h('strong', { key }, ...parseInline(match[13] ?? '', options, depth + 1)))
     } else if (match[14] !== undefined) {
-      nodes.push(h('del', { key }, ...parseInline(match[15], options, depth + 1)))
+      nodes.push(h('del', { key }, ...parseInline(match[15] ?? '', options, depth + 1)))
     } else if (match[16] !== undefined) {
-      nodes.push(h('em', { key }, ...parseInline(match[17], options, depth + 1)))
+      nodes.push(h('em', { key }, ...parseInline(match[17] ?? '', options, depth + 1)))
     } else if (match[18] !== undefined) {
-      nodes.push(h('em', { key }, ...parseInline(match[19], options, depth + 1)))
+      nodes.push(h('em', { key }, ...parseInline(match[19] ?? '', options, depth + 1)))
     }
     last = match.index + match[0].length
   }
@@ -181,9 +185,9 @@ function renderList(lines, start, options, keyBase) {
       return h('li', { key: `li-${index}`, className: 'atlas-md-task' }, h('span', {
         className: task[1].trim() === '' ? 'atlas-md-checkbox' : 'atlas-md-checkbox atlas-md-checkbox-on',
         'aria-hidden': 'true',
-      }, task[1].trim() === '' ? '' : '✓'), h('span', null, ...parseInline(task[2], options)))
+      }, task[1].trim() === '' ? '' : '✓'), h('span', null, ...parseInline(task[2] ?? '', options)))
     }
-    return h('li', { key: `li-${index}` }, ...parseInline(value, options))
+    return h('li', { key: `li-${index}` }, ...parseInline(value ?? '', options))
   }))
   return { node: list, next: end }
 }
