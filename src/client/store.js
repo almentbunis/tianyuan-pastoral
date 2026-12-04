@@ -315,14 +315,15 @@ export class AtlasController {
       `v${VERSION} · ${new Date().toISOString()}`,
       `profile: ${this.state.profile.status} · services: manager=${this.service('pluginManager') ? 'yes' : 'no'} market=${this.hasMarket() ? 'yes' : 'no'}`,
       `sources: ${this.state.sources.status} · ${this.state.sources.selected ?? 'none'}`,
-      `active ${counts.active} · disabled ${counts.disabled} · problems ${counts.problems} · updates ${counts.updates}`,
+      `active ${counts.active} · disabled ${counts.disabled} · problems ${counts.problems} · row problems ${counts.rowProblems} · updates ${counts.updates}`,
     ]
     for (const { bundle, issues } of entries) {
       lines.push('', `${bundleTitle(bundle, text => this.resolveText(text))} (${bundle.name})${bundle.version === undefined ? '' : ` v${bundle.version}`}`)
       for (const issue of issues) {
         const suffix = issue.detail === undefined ? '' : `: ${issue.detail}`
         const candidate = issue.candidate === undefined ? '' : ` -> ${issue.candidate.version}`
-        lines.push(`  - ${issue.kind}${suffix}${candidate}`)
+        const row = issue.rowId === undefined ? '' : ` [${issue.rowId}]`
+        lines.push(`  - ${issue.kind}${row}${suffix}${candidate}`)
       }
     }
     return lines.join('\n')

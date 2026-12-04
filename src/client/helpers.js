@@ -251,7 +251,7 @@ export function countLabel(count, t, key, params) {
 }
 
 /** The actionable issues of one bundle, in severity order. */
-export function bundleHealth(bundle, update) {
+export function bundleHealth(bundle, update, plugins = []) {
   const issues = []
   if (bundle.error !== undefined) {
     issues.push({ kind: 'error', detail: bundle.error.diagnostic ?? bundle.error.code })
@@ -268,6 +268,18 @@ export function bundleHealth(bundle, update) {
   if (update?.status === 'error') {
     issues.push({ kind: 'update-error', detail: update.failure?.message })
   }
+  for (const row of bundle.rows ?? []) {
+    if (row.entryId === undefined) continue
+    const info = plugins.find(entry => entry.entryId === row.entryId)
+    const failed = info?.fiberPhase === 'failed' || info?.diagnostic !== undefined
+    if (failed !== true) continue
+    issues.push({
+      kind: 'row-failed',
+      rowId: row.rowId,
+      entryId: row.entryId,
+      detail: info?.diagnostic ?? (info?.fiberPhase === 'failed' ? 'fiber failed' : undefined),
+    })
+  }
   return issues
 }
 
@@ -275,7 +287,7 @@ export function bundleHealth(bundle, update) {
 export function healthEntries(profile, updates) {
   return profile.bundles
     .filter(isListableBundle)
-    .map(bundle => ({ bundle, issues: bundleHealth(bundle, updates.items[bundle.name]) }))
+    .map(bundle => ({ bundle, issues: bundleHealth(bundle, updates.items[bundle.name], profile.plugins) }))
     .filter(entry => entry.issues.length > 0)
 }
 
@@ -287,7 +299,8 @@ export function healthCounts(profile, updates) {
     attention: entries.length,
     active: listable.filter(bundle => bundleStatus(bundle) === 'active').length,
     disabled: listable.filter(bundle => bundle.installed && !bundle.enabled && !bundle.official && bundle.readOnlyReason === undefined).length,
-    problems: entries.filter(entry => entry.issues.some(issue => issue.kind === 'error' || issue.kind === 'missing' || issue.kind === 'update-error')).length,
+    problems: entries.filter(entry => entry.issues.some(issue => issue.kind === 'error' || issue.kind === 'missing' || issue.kind === 'update-error' || issue.kind === 'row-failed')).length,
+    rowProblems: entries.reduce((sum, entry) => sum + entry.issues.filter(issue => issue.kind === 'row-failed').length, 0),
     updates: listable.filter(bundle => updates.items[bundle.name]?.status === 'listed').length,
   }
 }

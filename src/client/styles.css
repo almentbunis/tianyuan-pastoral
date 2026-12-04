@@ -3284,3 +3284,35 @@
   font-size: 10.5px;
   overflow-wrap: anywhere;
 }
+
+/* ---- row-level diagnostics ------------------------------------------- */
+
+.atlas-health-hint {
+  color: var(--dsw-alias-state-error-primary);
+  font-size: 9.5px;
+  line-height: 1.3;
+}
+
+.atlas-health-rowid {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent);
+  font: 9.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.atlas-health-issue[data-kind='row-failed'] {
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 10%, transparent);
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.atlas-part[data-failed='true'] {
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 7%, transparent);
+}
+
+.atlas-part-title {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}

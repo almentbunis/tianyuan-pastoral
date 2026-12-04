@@ -314,12 +314,17 @@ function InstalledInspector({ t, controller, bundle, updates, busy, language, pr
               const rowBusy = row.entryId === undefined ? false : busy[row.entryId] !== undefined
               const rowReadOnly = row.entryId === undefined || info?.readOnlyReason !== undefined
               const enabled = info?.enabled ?? false
+              const rowFailed = info?.fiberPhase === 'failed' || info?.diagnostic !== undefined
               return (
-                <li key={row.rowId} className="atlas-part">
+                <li key={row.rowId} className="atlas-part" data-failed={rowFailed ? 'true' : undefined}>
                   <span className="atlas-part-dot" data-on={enabled ? 'true' : undefined} aria-hidden="true" />
                   <span className="atlas-part-text">
-                    <span className="atlas-part-title">{rowTitle}</span>
+                    <span className="atlas-part-title">
+                      {rowTitle}
+                      {rowFailed ? <Tag tone="error">{t('failed')}</Tag> : null}
+                    </span>
                     <span className="atlas-part-meta">
+                      <code>{row.rowId}</code>
                       <code>{row.moduleName}</code>
                       {info?.fiberPhase === undefined || info?.fiberPhase === null ? null : <span>{t(rowPhaseKey(info.fiberPhase))}</span>}
                     </span>

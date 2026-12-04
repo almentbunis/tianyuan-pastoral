@@ -707,11 +707,12 @@ function InstalledList({ t, controller, profile, updates, busy, language, select
   )
 }
 
-function HealthCard({ label, value, tone }) {
+function HealthCard({ label, value, tone, hint }) {
   return (
     <div className="atlas-health-card" data-tone={tone}>
       <span className="atlas-health-value">{value}</span>
       <span className="atlas-health-label">{label}</span>
+      {hint === undefined ? null : <span className="atlas-health-hint">{hint}</span>}
     </div>
   )
 }
@@ -723,6 +724,7 @@ function healthIssueLabel(issue, t) {
     case 'disabled': return t('issueDisabled')
     case 'update': return t('issueUpdate')
     case 'update-error': return t('issueUpdateError')
+    case 'row-failed': return t('issueRowFailed')
     default: return issue.kind
   }
 }
@@ -753,8 +755,9 @@ function HealthRow({ t, controller, bundle, issues, busy, bulk, selected, resolv
           </span>
           <span className="atlas-health-issues">
             {issues.map(issue => (
-              <span key={issue.kind} className="atlas-health-issue" data-kind={issue.kind}>
+              <span key={`${issue.kind}:${issue.rowId ?? ''}`} className="atlas-health-issue" data-kind={issue.kind}>
                 {healthIssueLabel(issue, t)}
+                {issue.rowId === undefined ? null : <code className="atlas-health-rowid">{issue.rowId}</code>}
                 {issue.detail === undefined ? null : <span className="atlas-health-detail">{truncate(issue.detail, 120)}</span>}
                 {issue.candidate === undefined ? null : <span className="atlas-health-detail">{issue.candidate.version}</span>}
               </span>
@@ -858,7 +861,12 @@ function HealthList({ t, controller, profile, updates, busy, bulk, language, sel
       <section className="atlas-health-summary">
         <HealthCard label={t('healthActive')} value={counts.active} tone="success" />
         <HealthCard label={t('healthDisabled')} value={counts.disabled} tone="neutral" />
-        <HealthCard label={t('healthProblems')} value={counts.problems} tone={counts.problems > 0 ? 'error' : 'neutral'} />
+        <HealthCard
+          label={t('healthProblems')}
+          value={counts.problems}
+          tone={counts.problems > 0 ? 'error' : 'neutral'}
+          hint={counts.rowProblems > 0 ? t('healthRows', { count: counts.rowProblems }) : undefined}
+        />
         <HealthCard label={t('healthUpdates')} value={counts.updates} tone={counts.updates > 0 ? 'warning' : 'neutral'} />
       </section>
       <div className="atlas-health-toolbar">
