@@ -330,7 +330,7 @@ export class AtlasController {
 
   /** Enable every disabled, non-official, manageable bundle in one pass. */
   async enableDisabledUserBundles() {
-    if (this.state.bulk !== null) return
+    if (this.state.bulk !== null || this.state.update !== null || this.installActive()) return
     const targets = this.state.profile.bundles.filter(bundle =>
       bundle.installed && !bundle.enabled && !bundle.official && bundle.readOnlyReason === undefined)
     if (targets.length === 0) return
@@ -816,6 +816,7 @@ export class AtlasController {
   }
 
   async setBundleEnabled(name, enabled) {
+    if (this.state.bulk?.kind === 'update' && this.state.bulk.finished !== true) return
     if (this.state.busy[name]) return
     this.patch({ busy: { ...this.state.busy, [name]: 'toggle' } })
     const answer = await this.callRemote(() => this.ctx.remote.pluginManager.setBundleEnabled(name, enabled))
@@ -836,7 +837,7 @@ export class AtlasController {
 
   /** Disable then enable one bundle; never itself, and never a read-only bundle. */
   async restartBundle(name) {
-    if (this.state.busy[name] || this.state.bulk !== null) return
+    if (this.state.busy[name] || this.state.bulk !== null || this.state.update !== null || this.installActive()) return
     if (name === PLUGIN_ID) {
       this.toast('error', 'toastRestartSelf')
       return
@@ -892,6 +893,7 @@ export class AtlasController {
   }
 
   async setRowEnabled(entryId, enabled) {
+    if (this.state.bulk?.kind === 'update' && this.state.bulk.finished !== true) return
     const owner = this.state.profile.bundles.find(bundle => bundle.rows.some(item => item.entryId === entryId))
     const row = owner?.rows.find(item => item.entryId === entryId)
     const name = owner?.meta?.title !== undefined
@@ -1212,7 +1214,86 @@ export class AtlasController {
     return Object.values(this.state.updates.items).filter(item => item.status === 'listed').length
   }
 
+  /** The updateable bundles a batch may touch; Atlas itself is excluded. */
+  batchUpdateTargets() {
+    return this.state.profile.bundles
+      .filter(bundle => bundle.installed && bundle.name !== PLUGIN_ID)
+      .map(bundle => ({ name: bundle.name, version: this.state.updates.items[bundle.name]?.candidate?.version, item: this.state.updates.items[bundle.name] }))
+      .filter(target => target.item?.status === 'listed' && target.version !== undefined)
+      .map(target => ({ name: target.name, version: target.version }))
+  }
+
+  stopBulk() {
+    if (this.state.bulk?.kind === 'update' && this.state.bulk.finished !== true) {
+      this.patch({ bulk: { ...this.state.bulk, stopped: true } })
+    }
+  }
+
+  dismissBulk() {
+    if (this.state.bulk?.kind === 'update' && this.state.bulk.finished === true) {
+      this.patch({ bulk: null })
+    }
+  }
+
+  /** Update every listed registry bundle, one at a time, with a durable summary. */
+  async updateAll() {
+    if (this.state.bulk !== null || this.state.update !== null || this.installActive()) return
+    const targets = this.batchUpdateTargets()
+    if (targets.length === 0) return
+    const total = targets.length
+    this.patch({
+      bulk: {
+        kind: 'update',
+        total,
+        done: 0,
+        failed: 0,
+        current: null,
+        currentRequestId: null,
+        step: 'check',
+        stopped: false,
+        finished: false,
+        failures: [],
+      },
+    })
+    let done = 0
+    let failed = 0
+    const failures = []
+    for (const target of targets) {
+      const state = this.state.bulk
+      if (state === null || state.kind !== 'update' || state.stopped === true) break
+      this.patch({ bulk: { ...state, current: target.name, step: 'check', currentRequestId: null } })
+      const id = requestId()
+      this.patch({ bulk: { ...this.state.bulk, currentRequestId: id } })
+      const answer = await this.callRemote(() => this.ctx.remote.pluginManager.updateBundle(target.name, target.version, { requestId: id }))
+      if (this.gone()) return
+      const result = answer.ok ? answer.value?.result : undefined
+      const success = answer.ok && result !== undefined && result.application !== 'failed' && result.application !== 'cancelled'
+      if (success) {
+        done += 1
+        const items = { ...this.state.updates.items }
+        delete items[target.name]
+        this.patchUpdates({ items })
+      } else {
+        failed += 1
+        failures.push({
+          name: target.name,
+          message: answer.ok ? result?.error?.message ?? 'update failed' : failureOf(answer.error).message,
+        })
+      }
+      if (this.state.bulk === null) return
+      this.patch({ bulk: { ...this.state.bulk, done, failed, current: null, currentRequestId: null, step: null, failures } })
+    }
+    if (this.state.bulk === null) return
+    const stopped = this.state.bulk.stopped === true
+    this.patch({ bulk: { ...this.state.bulk, done, failed, current: null, currentRequestId: null, step: null, stopped, finished: true, failures } })
+    await this.loadProfile()
+    this.refreshListingSoon()
+    if (failed > 0) this.toast('error', 'toastBulkUpdateFailed', { done, failed }, failures[0]?.message)
+    else this.toast('success', 'toastBulkUpdated', { count: done })
+  }
+
   beginUpdate(name, version) {
+    if (this.state.bulk !== null) return
     if (this.installActive()) {
       this.patch({ installOpen: true, inspectorOpen: true })
       return
@@ -1293,6 +1374,19 @@ export class AtlasController {
   }
 
   onUpdateState(progress) {
+    const bulk = this.state.bulk
+    if (bulk?.kind === 'update' && bulk.currentRequestId !== null && progress?.requestId === bulk.currentRequestId) {
+      if (bulk.finished === true) return
+      const step = progress.step === 'checking'
+        ? 'check'
+        : progress.step === 'removing'
+          ? 'remove'
+          : progress.step === 'installing' || progress.step === 'restoring'
+            ? 'install'
+            : bulk.step
+      if (bulk.step !== step) this.patch({ bulk: { ...bulk, step } })
+      return
+    }
     const update = this.state.update
     if (update === null || update.requestId === null || progress?.requestId !== update.requestId) return
     // A settled console never regresses: progress and the RPC answer travel on
@@ -1313,6 +1407,7 @@ export class AtlasController {
   // ---- installs ----------------------------------------------------------
 
   beginInstall(name) {
+    if (this.state.bulk !== null) return
     if (this.installActive()) {
       this.patch({ installOpen: true, inspectorOpen: true })
       return

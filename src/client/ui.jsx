@@ -6,6 +6,7 @@ import { AtlasInspector } from './inspector.jsx'
 import { AtlasPalette } from './palette.jsx'
 import { SourcesDialog } from './sources.jsx'
 import { DiagnosticsDialog } from './diagnostics.jsx'
+import { BulkUpdateConfirm, BulkUpdateOverlay } from './bulk.jsx'
 import { copyText } from './clipboard.js'
 import { PluginIcon, Switch, Tag } from './common.jsx'
 import {
@@ -825,6 +826,8 @@ function RestartConfirm({ t, controller, target, busy, resolveText, onCancel, on
 function HealthList({ t, controller, profile, updates, busy, bulk, language, selected, resolveText, filterText }) {
   const [copied, setCopied] = useState(false)
   const [restartTarget, setRestartTarget] = useState(null)
+  const [bulkConfirm, setBulkConfirm] = useState(false)
+  const batchTargets = controller.batchUpdateTargets()
   const counts = healthCounts(profile, updates)
   const entries = healthEntries(profile, updates)
   const query = filterText.trim().toLowerCase()
@@ -868,6 +871,14 @@ function HealthList({ t, controller, profile, updates, busy, bulk, language, sel
         >
           {bulk?.kind === 'enable' ? t('bulkEnabling', { done: bulk.done, total: bulk.total }) : t('enableDisabled', { count: counts.disabled })}
         </button>
+        <button
+          type="button"
+          className="atlas-btn atlas-btn-sm atlas-btn-primary"
+          disabled={batchTargets.length === 0 || bulk !== null || controller.state.update !== null}
+          onClick={() => { setBulkConfirm(true) }}
+        >
+          {t('bulkUpdateAll', { count: batchTargets.length })}
+        </button>
       </div>
       {entries.length === 0 ? (
         <EmptyState
@@ -901,12 +912,22 @@ function HealthList({ t, controller, profile, updates, busy, bulk, language, sel
           onDone={() => setRestartTarget(null)}
         />
       )}
+      {bulkConfirm ? (
+        <BulkUpdateConfirm
+          t={t}
+          count={batchTargets.length}
+          onCancel={() => setBulkConfirm(false)}
+          onConfirm={() => { setBulkConfirm(false); void controller.updateAll() }}
+        />
+      ) : null}
     </div>
   )
 }
 
-function UpdatesList({ t, controller, profile, updates, language, selected, resolveText, filterText }) {
+function UpdatesList({ t, controller, profile, updates, bulk, language, selected, resolveText, filterText }) {
   const deferred = useDeferredValue(filterText)
+  const [bulkConfirm, setBulkConfirm] = useState(false)
+  const batchTargets = controller.batchUpdateTargets()
   const targets = controller.updateTargets()
   const items = updates.items
   const query = deferred.trim().toLowerCase()
@@ -947,7 +968,18 @@ function UpdatesList({ t, controller, profile, updates, language, selected, reso
     )
   }
   return (
-    <div className="atlas-groups">
+    <div className="atlas-updates">
+      <div className="atlas-updates-toolbar">
+        <button
+          type="button"
+          className="atlas-btn atlas-btn-sm atlas-btn-primary"
+          disabled={batchTargets.length === 0 || bulk !== null || controller.state.update !== null}
+          onClick={() => { setBulkConfirm(true) }}
+        >
+          {t('bulkUpdateAll', { count: batchTargets.length })}
+        </button>
+      </div>
+      <div className="atlas-groups">
       {withUpdates.length === 0 ? null : (
         <section className="atlas-group">
           <h3 className="atlas-group-title">{t('updateAvailable', { count: withUpdates.length })}</h3>
@@ -976,6 +1008,15 @@ function UpdatesList({ t, controller, profile, updates, language, selected, reso
           </ul>
         </section>
       )}
+      </div>
+      {bulkConfirm ? (
+        <BulkUpdateConfirm
+          t={t}
+          count={batchTargets.length}
+          onCancel={() => setBulkConfirm(false)}
+          onConfirm={() => { setBulkConfirm(false); void controller.updateAll() }}
+        />
+      ) : null}
     </div>
   )
 }
@@ -1019,7 +1060,7 @@ function ListPane({ t, controller, lens, sources, listing, profile, updates, bus
         ) : lens === 'health' ? (
           <HealthList t={t} controller={controller} profile={profile} updates={updates} busy={busy} bulk={bulk} language={language} selected={selected} resolveText={resolveText} filterText={filterText} />
         ) : (
-          <UpdatesList t={t} controller={controller} profile={profile} updates={updates} language={language} selected={selected} resolveText={resolveText} filterText={filterText} />
+          <UpdatesList t={t} controller={controller} profile={profile} updates={updates} bulk={bulk} language={language} selected={selected} resolveText={resolveText} filterText={filterText} />
         )}
       </div>
     </main>
@@ -1166,6 +1207,7 @@ export function AtlasPanel(props) {
       {paletteOpen ? <AtlasPalette t={t} controller={controller} listing={listing} profile={profile} preferences={preferences} resolveText={resolveText} language={language} /> : null}
       {sourcesOpen ? <SourcesDialog t={t} controller={controller} sources={sources} resolveText={resolveText} /> : null}
       {diagnosticsOpen ? <DiagnosticsDialog t={t} controller={controller} sources={sources} onClose={() => setDiagnosticsOpen(false)} /> : null}
+      {bulk?.kind === 'update' ? <BulkUpdateOverlay t={t} controller={controller} bulk={bulk} resolveText={resolveText} /> : null}
     </div>
   )
 }
