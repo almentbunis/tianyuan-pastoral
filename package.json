@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-atlas",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": false,
   "type": "module",
   "description": "A calm, keyboard-first workspace for discovering, inspecting, installing, and managing DeepSeek Harness plugins.",

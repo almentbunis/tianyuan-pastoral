@@ -40,10 +40,10 @@ __export(index_exports, {
 module.exports = __toCommonJS(index_exports);
 
 // src/client/styles.css
-var styles_default = "/*\n * Plugin Atlas styles. Every color comes from a --dsw-alias-* token; the only\n * literals are the transparent mixes and the primary-button foreground\n * fallback for hosts that do not publish a foreground token.\n */\n\n.atlas-root {\n  --atlas-rail: 216px;\n  --atlas-inspector: 370px;\n  --atlas-gap: 12px;\n  --atlas-hover: color-mix(in srgb, var(--dsw-alias-label-primary) 4%, transparent);\n  --atlas-hover-strong: color-mix(in srgb, var(--dsw-alias-label-primary) 6%, transparent);\n  --atlas-selected: color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, transparent);\n  --atlas-brand-soft: color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent);\n  --atlas-brand-line: color-mix(in srgb, var(--dsw-alias-brand-primary) 34%, transparent);\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  height: 100%;\n  min-height: 0;\n  padding: calc(20px + var(--dsh-frame-top-clearance, 0px)) clamp(16px, 2.4vw, 30px) 14px;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 1.45;\n  background-image: radial-gradient(1200px 360px at 18% -8%, color-mix(in srgb, var(--dsw-alias-brand-primary) 6%, transparent), transparent 62%);\n}\n\n.atlas-root *,\n.atlas-root *::before,\n.atlas-root *::after {\n  box-sizing: border-box;\n}\n\n.atlas-root ::selection {\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 24%, transparent);\n}\n\n.atlas-root :focus-visible,\n.atlas-overlay :focus-visible {\n  outline: 2px solid var(--dsw-alias-brand-primary);\n  outline-offset: 2px;\n}\n\n.atlas-root button,\n.atlas-root input,\n.atlas-overlay button,\n.atlas-overlay input {\n  font: inherit;\n}\n\n/* ---- top bar ---------------------------------------------------------- */\n\n.atlas-topbar {\n  display: flex;\n  align-items: center;\n  gap: 18px;\n  flex: none;\n  min-height: 40px;\n  padding: 0 2px;\n}\n\n.atlas-brand {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  min-width: 0;\n  flex: none;\n}\n\n.atlas-brand-mark {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 34px;\n  height: 34px;\n  border-radius: 10px;\n  background: var(--atlas-brand-soft);\n  color: var(--dsw-alias-brand-primary);\n  border: 0.5px solid var(--atlas-brand-line);\n}\n\n.atlas-brand-text {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  line-height: 1.2;\n}\n\n.atlas-brand-title {\n  font-size: 15px;\n  font-weight: 650;\n  letter-spacing: -0.012em;\n  white-space: nowrap;\n}\n\n.atlas-brand-subtitle {\n  margin-top: 2px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11.5px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.atlas-lenses {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n  padding: 3px;\n  border-radius: 10px;\n  background: var(--dsw-alias-bg-layer-2);\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  flex: none;\n}\n\n.atlas-lens {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 26px;\n  padding: 0 10px;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12.5px;\n  font-weight: 550;\n  cursor: pointer;\n  white-space: nowrap;\n  transition: color 120ms ease, background-color 120ms ease;\n}\n\n.atlas-lens:hover {\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-lens[data-active='true'] {\n  color: var(--dsw-alias-label-primary);\n  background: var(--dsw-alias-bg-layer-1);\n  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--dsw-alias-label-primary) 10%, transparent), 0 1px 2px color-mix(in srgb, var(--dsw-alias-label-primary) 8%, transparent);\n}\n\n.atlas-lens-count {\n  min-width: 16px;\n  height: 15px;\n  padding: 0 4px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: 999px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n  font-variant-numeric: tabular-nums;\n}\n\n.atlas-lens[data-active='true'] .atlas-lens-count {\n  background: var(--atlas-brand-soft);\n  color: var(--dsw-alias-brand-primary);\n}\n\n.atlas-top-actions {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  margin-left: auto;\n  flex: none;\n}\n\n.atlas-install-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 28px;\n  padding: 0 9px;\n  border: 0.5px solid var(--atlas-brand-line);\n  border-radius: 8px;\n  background: var(--atlas-brand-soft);\n  color: var(--dsw-alias-brand-primary);\n  font-size: 11.5px;\n  font-weight: 550;\n  cursor: pointer;\n  white-space: nowrap;\n}\n\n.atlas-quickfind {\n  gap: 7px !important;\n  color: var(--dsw-alias-label-secondary) !important;\n}\n\n.atlas-quickfind-label {\n  font-size: 12px;\n}\n\n.atlas-kbd {\n  display: inline-flex;\n  align-items: center;\n  height: 18px;\n  padding: 0 5px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 5px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-secondary);\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 10px;\n  line-height: 1;\n  white-space: nowrap;\n}\n\n.atlas-filter-btn {\n  display: none !important;\n}\n\n/* ---- workspace -------------------------------------------------------- */\n\n.atlas-workspace {\n  position: relative;\n  display: grid;\n  grid-template-columns: var(--atlas-rail) minmax(0, 1fr) var(--atlas-inspector);\n  gap: var(--atlas-gap);\n  flex: 1;\n  min-height: 0;\n}\n\n.atlas-backdrop {\n  display: none;\n  position: absolute;\n  inset: -4px;\n  z-index: 5;\n  border-radius: 16px;\n  background: color-mix(in srgb, var(--dsw-alias-bg-base) 56%, transparent);\n  backdrop-filter: blur(3px);\n}\n\n/* ---- rail ------------------------------------------------------------- */\n\n.atlas-rail {\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n  padding: 13px 12px 14px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-layer-1);\n  scrollbar-width: thin;\n  scrollbar-color: color-mix(in srgb, var(--dsw-alias-label-primary) 16%, transparent) transparent;\n}\n\n.atlas-section {\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n  min-width: 0;\n}\n\n.atlas-section[data-muted='true'] {\n  opacity: 0.7;\n}\n\n.atlas-section-title {\n  margin: 0;\n  padding: 0 4px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n  font-weight: 650;\n  letter-spacing: 0.075em;\n  text-transform: uppercase;\n}\n\n.atlas-source {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 7px 8px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 9px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n  transition: background-color 120ms ease, border-color 120ms ease;\n}\n\n.atlas-source:hover {\n  background: var(--atlas-hover-strong);\n  border-color: var(--dsw-alias-border-l2);\n}\n\n.atlas-source-mark {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 26px;\n  height: 26px;\n  border-radius: 7px;\n  flex: none;\n  background: var(--atlas-brand-soft);\n  color: var(--dsw-alias-brand-primary);\n}\n\n.atlas-source-text {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  flex: 1;\n  line-height: 1.25;\n}\n\n.atlas-source-name {\n  font-size: 12px;\n  font-weight: 600;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.atlas-source-meta {\n  margin-top: 2px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10.5px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.atlas-source-chevron {\n  flex: none;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-rail-error {\n  margin: 0;\n  padding: 0 4px;\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 11px;\n  line-height: 1.4;\n}\n\n.atlas-rail-muted {\n  margin: 0;\n  padding: 0 4px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.atlas-nav-list {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n\n.atlas-nav-item {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  width: 100%;\n  min-height: 27px;\n  padding: 4px 7px;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  text-align: left;\n  cursor: pointer;\n  transition: background-color 110ms ease, color 110ms ease;\n}\n\n.atlas-nav-item:hover {\n  background: var(--atlas-hover);\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-nav-item[data-active='true'] {\n  background: var(--atlas-selected);\n  color: var(--dsw-alias-brand-primary);\n  font-weight: 600;\n}\n\n.atlas-nav-item > span:first-child {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.atlas-nav-item-icon,\n.atlas-nav-item-compact {\n  font-size: 11.5px;\n}\n\n.atlas-nav-count {\n  flex: none;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10.5px;\n  font-variant-numeric: tabular-nums;\n}\n\n.atlas-chips {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  padding: 1px 2px;\n}\n\n.atlas-chip {\n  max-width: 100%;\n  height: 22px;\n  padding: 0 8px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 999px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10.5px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  cursor: pointer;\n}\n\n.atlas-chip:hover {\n  border-color: var(--dsw-alias-border-l2);\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-chip[data-active='true'] {\n  border-color: var(--atlas-brand-line);\n  background: var(--atlas-brand-soft);\n  color: var(--dsw-alias-brand-primary);\n}\n\n.atlas-summary {\n  display: flex;\n  align-items: baseline;\n  gap: 7px;\n  padding: 2px 4px 4px;\n}\n\n.atlas-summary-number {\n  font-size: 24px;\n  font-weight: 650;\n  letter-spacing: -0.03em;\n  font-variant-numeric: tabular-nums;\n  line-height: 1;\n}\n\n.atlas-summary-label {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n}\n\n.atlas-ellipsis {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n/* ---- list pane -------------------------------------------------------- */\n\n.atlas-list-pane {\n  min-height: 0;\n  display: flex;\n  flex-direction: column;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-layer-1);\n  overflow: hidden;\n}\n\n.atlas-list-head {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 11px 13px 9px;\n  border-bottom: 0.5px solid var(--dsw-alias-border-l1);\n  flex: none;\n}\n\n.atlas-list-tools {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.atlas-search {\n  position: relative;\n  display: flex;\n  align-items: center;\n  flex: 1;\n  min-width: 0;\n}\n\n.atlas-search-icon {\n  position: absolute;\n  left: 9px;\n  color: var(--dsw-alias-label-secondary);\n  pointer-events: none;\n}\n\n.atlas-search-input {\n  width: 100%;\n  height: 30px;\n  padding: 0 30px 0 29px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-primary);\n  font-size: 12.5px;\n  outline: none;\n  transition: border-color 120ms ease, background-color 120ms ease;\n}\n\n.atlas-search-input::placeholder {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-search-input:focus {\n  border-color: var(--atlas-brand-line);\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.atlas-search-input::-webkit-search-cancel-button {\n  display: none;\n}\n\n.atlas-search-clear {\n  position: absolute;\n  right: 5px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 21px;\n  height: 21px;\n  border: 0;\n  border-radius: 6px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  cursor: pointer;\n}\n\n.atlas-search-clear:hover {\n  background: var(--atlas-hover);\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-segmented {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n  padding: 2px;\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-2);\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  flex: none;\n}\n\n.atlas-segmented-item {\n  height: 24px;\n  padding: 0 8px;\n  border: 0;\n  border-radius: 6px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  cursor: pointer;\n  white-space: nowrap;\n}\n\n.atlas-segmented-item:hover {\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-segmented-item[data-active='true'] {\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font-weight: 600;\n  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--dsw-alias-label-primary) 10%, transparent);\n}\n\n.atlas-list-sub {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-height: 18px;\n  flex-wrap: wrap;\n}\n\n.atlas-list-count {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n\n.atlas-active-filters {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  flex-wrap: wrap;\n}\n\n.atlas-filter-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  height: 19px;\n  padding: 0 6px;\n  border: 0.5px solid var(--atlas-brand-line);\n  border-radius: 999px;\n  background: var(--atlas-brand-soft);\n  color: var(--dsw-alias-brand-primary);\n  font-size: 10px;\n  cursor: pointer;\n}\n\n.atlas-filter-clear {\n  border: 0;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n  cursor: pointer;\n}\n\n.atlas-filter-clear:hover {\n  color: var(--dsw-alias-label-primary);\n  text-decoration: underline;\n}\n\n.atlas-inline-loading {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n}\n\n.atlas-list-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 6px;\n  scrollbar-width: thin;\n  scrollbar-color: color-mix(in srgb, var(--dsw-alias-label-primary) 16%, transparent) transparent;\n}\n\n.atlas-progress {\n  display: block;\n  height: 2px;\n  margin: 0 4px 4px;\n  border-radius: 2px;\n  background: linear-gradient(90deg, transparent, var(--dsw-alias-brand-primary), transparent);\n  background-size: 40% 100%;\n  animation: atlas-progress 1.2s ease-in-out infinite;\n}\n\n@keyframes atlas-progress {\n  from { background-position: -40% 0; }\n  to { background-position: 140% 0; }\n}\n\n.atlas-rows {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.atlas-row {\n  position: relative;\n  display: flex;\n  align-items: flex-start;\n  gap: 4px;\n  border-radius: 10px;\n  border: 0.5px solid transparent;\n  transition: background-color 110ms ease, border-color 110ms ease;\n}\n\n.atlas-row:hover {\n  background: var(--atlas-hover);\n}\n\n.atlas-row[data-selected='true'] {\n  background: var(--atlas-selected);\n  border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 20%, transparent);\n}\n\n.atlas-row[data-selected='true']::before {\n  content: '';\n  position: absolute;\n  left: -1px;\n  top: 12px;\n  bottom: 12px;\n  width: 2px;\n  border-radius: 2px;\n  background: var(--dsw-alias-brand-primary);\n}\n\n.atlas-row-main {\n  display: flex;\n  align-items: flex-start;\n  gap: 11px;\n  flex: 1;\n  min-width: 0;\n  padding: 9px 4px 9px 10px;\n  border: 0;\n  border-radius: 10px;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.atlas-row-main-static {\n  cursor: default;\n}\n\n.atlas-row-text {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  flex: 1;\n  min-width: 0;\n}\n\n.atlas-row-title-line {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  min-width: 0;\n}\n\n.atlas-row-title {\n  min-width: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  font-weight: 600;\n  line-height: 1.3;\n  overflow-wrap: anywhere;\n}\n\n.atlas-row-desc {\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11.5px;\n  line-height: 1.4;\n  overflow-wrap: anywhere;\n}\n\n.atlas-row-meta {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  flex-wrap: wrap;\n  min-width: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10.5px;\n  font-variant-numeric: tabular-nums;\n  line-height: 1.5;\n}\n\n.atlas-row-meta-sep::before {\n  content: '\xB7';\n  margin-right: 7px;\n  opacity: 0.6;\n}\n\n.atlas-row-label {\n  padding: 0 5px;\n  border-radius: 4px;\n  background: var(--dsw-alias-bg-layer-2);\n  font-size: 9.5px;\n  line-height: 15px;\n}\n\n.atlas-row-actions {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  flex: none;\n  padding: 12px 9px 0 0;\n}\n\n.atlas-row-note {\n  max-width: 110px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n  line-height: 1.35;\n  text-align: right;\n}\n\n.atlas-row-error {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 4%, transparent);\n}\n\n.atlas-row-skeleton {\n  gap: 11px;\n  padding: 10px;\n  pointer-events: none;\n}\n\n.atlas-skeleton-main {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  flex: 1;\n  padding-top: 3px;\n}\n\n.atlas-skeleton-block {\n  display: block;\n  border-radius: 6px;\n  background: linear-gradient(90deg, var(--dsw-alias-bg-layer-2) 25%, color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent) 50%, var(--dsw-alias-bg-layer-2) 75%);\n  background-size: 200% 100%;\n  animation: atlas-shimmer 1.4s ease-in-out infinite;\n}\n\n.atlas-skeleton-icon {\n  width: 36px;\n  height: 36px;\n  flex: none;\n  border-radius: 9px;\n}\n\n.atlas-skeleton-title { width: 36%; height: 10px; }\n.atlas-skeleton-line { width: 76%; height: 8px; }\n.atlas-skeleton-short { width: 28%; height: 7px; }\n\n@keyframes atlas-shimmer {\n  from { background-position: 100% 0; }\n  to { background-position: -100% 0; }\n}\n\n.atlas-load-more {\n  display: flex;\n  justify-content: center;\n  padding: 12px 0 8px;\n}\n\n.atlas-groups {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  padding: 2px 0;\n}\n\n.atlas-group-title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  margin: 4px 8px 3px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n  font-weight: 650;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n}\n\n.atlas-group-title span {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n  font-weight: 500;\n  letter-spacing: 0;\n  opacity: 0.75;\n}\n\n.atlas-list-error {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 14px;\n}\n\n.atlas-mono {\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 10px;\n}\n\n/* ---- primitives ------------------------------------------------------- */\n\n.atlas-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  height: 29px;\n  padding: 0 11px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font-size: 12px;\n  font-weight: 550;\n  line-height: 1;\n  white-space: nowrap;\n  cursor: pointer;\n  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;\n}\n\n.atlas-btn:hover:not(:disabled) {\n  background: var(--dsw-alias-bg-layer-2);\n  border-color: color-mix(in srgb, var(--dsw-alias-label-primary) 20%, transparent);\n}\n\n.atlas-btn:disabled {\n  opacity: 0.45;\n  cursor: default;\n}\n\n.atlas-btn-primary {\n  border-color: var(--dsw-alias-brand-primary);\n  background: var(--dsw-alias-brand-primary);\n  color: var(--dsw-alias-label-primary-foreground, #fff);\n}\n\n.atlas-btn-primary:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 88%, var(--dsw-alias-label-primary));\n  border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 88%, var(--dsw-alias-label-primary));\n}\n\n.atlas-btn-quiet {\n  border-color: transparent;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-btn-quiet:hover:not(:disabled) {\n  background: var(--dsw-alias-bg-layer-2);\n  border-color: transparent;\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-btn-outline {\n  background: transparent;\n}\n\n.atlas-btn-sm {\n  height: 25px;\n  padding: 0 9px;\n  font-size: 11.5px;\n}\n\n.atlas-btn-block {\n  width: 100%;\n}\n\n.atlas-btn-danger {\n  border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 55%, transparent);\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 8%, transparent);\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.atlas-btn-danger:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 14%, transparent);\n  border-color: var(--dsw-alias-state-error-primary);\n}\n\n.atlas-btn-danger-quiet {\n  border-color: transparent;\n  background: transparent;\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.atlas-btn-danger-quiet:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 8%, transparent);\n  border-color: transparent;\n}\n\n.atlas-icon-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 28px;\n  height: 28px;\n  padding: 0;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  cursor: pointer;\n  flex: none;\n  transition: background-color 110ms ease, color 110ms ease;\n}\n\n.atlas-icon-btn:hover:not(:disabled) {\n  background: var(--atlas-hover-strong);\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-icon-btn:disabled {\n  opacity: 0.45;\n  cursor: default;\n}\n\n.atlas-icon-btn-danger:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 10%, transparent);\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.atlas-star {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-star[data-on='true'] {\n  color: var(--dsw-alias-brand-primary);\n}\n\n.atlas-icon {\n  flex: none;\n  border-radius: 9px;\n  object-fit: cover;\n  background: var(--dsw-alias-bg-layer-2);\n}\n\n.atlas-icon-fallback {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  flex: none;\n  border-radius: 9px;\n  border: 0.5px solid var(--atlas-brand-line);\n  background: linear-gradient(145deg, color-mix(in srgb, var(--dsw-alias-brand-primary) 16%, transparent), color-mix(in srgb, var(--dsw-alias-brand-primary) 5%, transparent));\n  color: var(--dsw-alias-brand-primary);\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 0.02em;\n}\n\n.atlas-tag {\n  display: inline-flex;\n  align-items: center;\n  height: 18px;\n  padding: 0 6px;\n  border-radius: 999px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 9.5px;\n  font-weight: 550;\n  line-height: 1;\n  white-space: nowrap;\n}\n\n.atlas-tag[data-tone='success'] {\n  color: var(--dsw-alias-state-success-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 11%, transparent);\n}\n\n.atlas-tag[data-tone='info'] {\n  color: var(--dsw-alias-brand-primary);\n  background: var(--atlas-brand-soft);\n}\n\n.atlas-tag[data-tone='warning'] {\n  color: var(--dsw-alias-state-warn-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 11%, transparent);\n}\n\n.atlas-tag[data-tone='error'] {\n  color: var(--dsw-alias-state-error-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 11%, transparent);\n}\n\n.atlas-switch {\n  position: relative;\n  width: 34px;\n  height: 20px;\n  padding: 0;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 999px;\n  background: var(--dsw-alias-bg-layer-2);\n  cursor: pointer;\n  flex: none;\n  transition: background-color 140ms ease, border-color 140ms ease;\n}\n\n.atlas-switch[data-on='true'] {\n  border-color: var(--dsw-alias-state-success-primary);\n  background: var(--dsw-alias-state-success-primary);\n}\n\n.atlas-switch:disabled {\n  opacity: 0.45;\n  cursor: default;\n}\n\n.atlas-switch-knob {\n  position: absolute;\n  top: 1.5px;\n  left: 1.5px;\n  width: 15px;\n  height: 15px;\n  border-radius: 999px;\n  background: var(--dsw-alias-bg-layer-1);\n  box-shadow: 0 1px 2px color-mix(in srgb, var(--dsw-alias-label-primary) 22%, transparent);\n  transition: left 140ms cubic-bezier(0.16, 1, 0.3, 1);\n}\n\n.atlas-switch[data-on='true'] .atlas-switch-knob {\n  left: 15.5px;\n}\n\n.atlas-spinner {\n  display: inline-block;\n  width: 12px;\n  height: 12px;\n  flex: none;\n  border: 1.5px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 22%, transparent);\n  border-top-color: var(--dsw-alias-brand-primary);\n  border-radius: 50%;\n  animation: atlas-spin 700ms linear infinite;\n}\n\n.atlas-spin {\n  animation: atlas-spin 900ms linear infinite;\n}\n\n@keyframes atlas-spin {\n  to { transform: rotate(360deg); }\n}\n\n.atlas-link-btn {\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--dsw-alias-brand-primary);\n  font-size: 11px;\n  cursor: pointer;\n}\n\n.atlas-link-btn:hover {\n  text-decoration: underline;\n}\n\n.atlas-muted {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11.5px;\n  line-height: 1.5;\n}\n\n.atlas-wrap {\n  overflow-wrap: anywhere;\n}\n\n.atlas-warn-text {\n  color: var(--dsw-alias-state-warn-primary);\n}\n\n/* ---- empty states ----------------------------------------------------- */\n\n.atlas-empty {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  min-height: 240px;\n  padding: 28px 24px;\n  text-align: center;\n}\n\n.atlas-empty-icon,\n.atlas-empty-mark {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 48px;\n  height: 48px;\n  border-radius: 14px;\n  background: var(--atlas-brand-soft);\n  border: 0.5px solid var(--atlas-brand-line);\n  color: var(--dsw-alias-brand-primary);\n}\n\n.atlas-empty-mark {\n  width: 62px;\n  height: 62px;\n  border-radius: 18px;\n}\n\n.atlas-empty-title {\n  margin: 2px 0 0;\n  font-size: 14px;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n}\n\n.atlas-empty-body {\n  max-width: 360px;\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 1.55;\n}\n\n.atlas-empty-action {\n  margin-top: 4px;\n}\n\n.atlas-empty-buttons {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n}\n\n.atlas-empty-hints {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 14px;\n  margin-top: 12px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10.5px;\n  flex-wrap: wrap;\n}\n\n.atlas-empty-hints span {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n}\n\n.atlas-backdrop,\n.atlas-inspector-close {\n  display: none;\n}\n\n/* ---- inspector -------------------------------------------------------- */\n\n.atlas-inspector {\n  position: relative;\n  min-height: 0;\n  display: flex;\n  flex-direction: column;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-layer-1);\n  overflow: hidden;\n}\n\n.atlas-inspector-close {\n  position: absolute;\n  top: 9px;\n  left: 9px;\n  z-index: 2;\n  background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 85%, transparent);\n  backdrop-filter: blur(4px);\n}\n\n.atlas-console-focus {\n  min-height: 100%;\n  outline: none;\n}\n\n.atlas-console-focus:focus {\n  outline: none;\n}\n\n.atlas-inspector-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  scrollbar-width: thin;\n  scrollbar-color: color-mix(in srgb, var(--dsw-alias-label-primary) 16%, transparent) transparent;\n}\n\n.atlas-inspector-body {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  padding: 17px 16px 22px;\n}\n\n.atlas-inspector-empty {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 9px;\n  min-height: 100%;\n  padding: 36px 26px;\n  text-align: center;\n}\n\n.atlas-detail-hero {\n  display: flex;\n  align-items: flex-start;\n  gap: 12px;\n  min-width: 0;\n}\n\n.atlas-detail-heading {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n  flex: 1;\n}\n\n.atlas-detail-title-line {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  flex-wrap: wrap;\n  min-width: 0;\n}\n\n.atlas-detail-title {\n  margin: 0;\n  font-size: 18px;\n  font-weight: 650;\n  letter-spacing: -0.02em;\n  line-height: 1.25;\n  overflow-wrap: anywhere;\n}\n\n.atlas-detail-package {\n  color: var(--dsw-alias-label-secondary);\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 10.5px;\n  overflow-wrap: anywhere;\n}\n\n.atlas-detail-author {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n}\n\n.atlas-detail-author span + span::before {\n  content: '\xB7';\n  margin-right: 8px;\n  opacity: 0.6;\n}\n\n.atlas-detail-star {\n  margin-top: -2px;\n}\n\n.atlas-detail-actions {\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n}\n\n.atlas-detail-toggle-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 9px 11px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 9px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11.5px;\n}\n\n.atlas-detail-note {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.atlas-detail-desc {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12.5px;\n  line-height: 1.6;\n}\n\n.atlas-detail-section {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  min-width: 0;\n  padding-top: 2px;\n}\n\n.atlas-detail-section-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.atlas-detail-section-title {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n  font-weight: 650;\n  letter-spacing: 0.075em;\n  text-transform: uppercase;\n}\n\n.atlas-notice {\n  display: flex;\n  align-items: flex-start;\n  gap: 7px;\n  margin: 0;\n  padding: 8px 10px;\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.atlas-notice svg {\n  margin-top: 1px;\n  flex: none;\n}\n\n.atlas-notice[data-tone='success'] {\n  color: var(--dsw-alias-state-success-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 9%, transparent);\n}\n\n.atlas-error-box {\n  display: flex;\n  align-items: flex-start;\n  gap: 7px;\n  padding: 9px 10px;\n  border: 0.5px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 38%, transparent);\n  border-radius: 8px;\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 7%, transparent);\n  color: var(--dsw-alias-label-primary);\n  font-size: 11.5px;\n  line-height: 1.5;\n  overflow-wrap: anywhere;\n}\n\n.atlas-error-box svg {\n  margin-top: 1px;\n  flex: none;\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.atlas-facts {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 0;\n  margin: 0;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 9px;\n  overflow: hidden;\n}\n\n.atlas-fact {\n  display: grid;\n  grid-template-columns: 88px minmax(0, 1fr);\n  gap: 10px;\n  padding: 7px 10px;\n  border-top: 0.5px solid var(--dsw-alias-border-l1);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.atlas-fact:first-child {\n  border-top: 0;\n}\n\n.atlas-fact dt {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-fact dd {\n  margin: 0;\n  min-width: 0;\n  color: var(--dsw-alias-label-primary);\n  overflow-wrap: anywhere;\n}\n\n.atlas-fact code {\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 10px;\n  overflow-wrap: anywhere;\n}\n\n.atlas-fact-tags {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n.atlas-fact-dir {\n  display: inline-block;\n  margin-left: 6px;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-detail-link {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  color: var(--dsw-alias-brand-primary);\n  text-decoration: none;\n  overflow-wrap: anywhere;\n}\n\n.atlas-detail-link:hover {\n  text-decoration: underline;\n}\n\n.atlas-versions {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.atlas-version-row {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  min-height: 27px;\n  padding: 3px 7px;\n  border-radius: 6px;\n  font-size: 10.5px;\n}\n\n.atlas-version-row:hover {\n  background: var(--atlas-hover);\n}\n\n.atlas-version-id {\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 10.5px;\n  font-weight: 600;\n  margin-right: 2px;\n}\n\n.atlas-version-date {\n  margin-left: auto;\n  color: var(--dsw-alias-label-secondary);\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n\n.atlas-parts {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.atlas-part {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  padding: 7px 5px;\n  border-radius: 7px;\n}\n\n.atlas-part:hover {\n  background: var(--atlas-hover);\n}\n\n.atlas-part-dot {\n  width: 6px;\n  height: 6px;\n  margin-top: 5px;\n  flex: none;\n  border-radius: 99px;\n  background: var(--dsw-alias-label-secondary);\n  opacity: 0.4;\n}\n\n.atlas-part-dot[data-on='true'] {\n  background: var(--dsw-alias-state-success-primary);\n  opacity: 1;\n}\n\n.atlas-part-text {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 0;\n  flex: 1;\n}\n\n.atlas-part-title {\n  font-size: 11.5px;\n  font-weight: 550;\n  overflow-wrap: anywhere;\n}\n\n.atlas-part-meta {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  flex-wrap: wrap;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n}\n\n.atlas-part-meta code {\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 9.5px;\n  overflow-wrap: anywhere;\n}\n\n.atlas-part-diagnostic {\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 10px;\n  line-height: 1.4;\n}\n\n.atlas-danger {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 10px;\n  border: 0.5px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 26%, transparent);\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 4%, transparent);\n}\n\n.atlas-danger-text {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.atlas-danger-actions {\n  display: flex;\n  justify-content: flex-end;\n  gap: 6px;\n}\n\n/* ---- sheets (install / update / sources) ------------------------------ */\n\n.atlas-sheet {\n  padding: 0;\n}\n\n.atlas-sheet-head {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 14px 15px 10px;\n  border-bottom: 0.5px solid var(--dsw-alias-border-l1);\n}\n\n.atlas-sheet-heading {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n  flex: 1;\n}\n\n.atlas-sheet-eyebrow {\n  color: var(--dsw-alias-brand-primary);\n  font-size: 9.5px;\n  font-weight: 650;\n  letter-spacing: 0.07em;\n  text-transform: uppercase;\n}\n\n.atlas-sheet-title {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 650;\n  letter-spacing: -0.015em;\n  line-height: 1.3;\n  overflow-wrap: anywhere;\n}\n\n.atlas-sheet-body {\n  margin: 0;\n  padding: 12px 15px 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 1.55;\n}\n\n.atlas-sheet-note {\n  margin: 0;\n  padding: 0 15px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10.5px;\n  line-height: 1.5;\n}\n\n.atlas-sheet-actions {\n  display: flex;\n  justify-content: flex-end;\n  gap: 7px;\n  padding: 12px 15px 16px;\n}\n\n.atlas-sheet-facts {\n  margin: 10px 15px 0;\n}\n\n.atlas-sheet > .atlas-notice,\n.atlas-sheet > .atlas-error-box,\n.atlas-sheet > .atlas-builds,\n.atlas-sheet > .atlas-steps,\n.atlas-sheet > .atlas-checkbox,\n.atlas-sheet > .atlas-log,\n.atlas-sheet > .atlas-inline-loading {\n  margin-left: 15px;\n  margin-right: 15px;\n}\n\n.atlas-sheet > .atlas-inline-loading {\n  margin-top: 12px;\n}\n\n.atlas-steps {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  margin: 12px 15px 0;\n  padding: 0;\n  list-style: none;\n}\n\n.atlas-step {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-height: 25px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n}\n\n.atlas-step[data-state='active'] {\n  color: var(--dsw-alias-label-primary);\n  font-weight: 550;\n}\n\n.atlas-step[data-state='done'] {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-step-mark {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 15px;\n  height: 15px;\n  flex: none;\n  border: 1.5px solid var(--dsw-alias-border-l2);\n  border-radius: 99px;\n  color: var(--dsw-alias-label-primary-foreground, #fff);\n}\n\n.atlas-step[data-state='active'] .atlas-step-mark {\n  border-color: var(--dsw-alias-brand-primary);\n  background: var(--dsw-alias-brand-primary);\n}\n\n.atlas-step[data-state='done'] .atlas-step-mark {\n  border-color: var(--dsw-alias-state-success-primary);\n  background: var(--dsw-alias-state-success-primary);\n}\n\n.atlas-step-meta {\n  margin-left: auto;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 9.5px;\n}\n\n.atlas-spec-input {\n  width: calc(100% - 30px);\n  height: 32px;\n  margin: 10px 15px 0;\n  padding: 0 10px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-primary);\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 11px;\n  outline: none;\n}\n\n.atlas-spec-input:focus {\n  border-color: var(--atlas-brand-line);\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.atlas-builds {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  margin-top: 10px;\n}\n\n.atlas-builds .atlas-notice {\n  margin: 0;\n}\n\n.atlas-builds .atlas-btn {\n  align-self: flex-start;\n}\n\n.atlas-sheet > .atlas-checkbox {\n  margin-top: 10px;\n}\n\n.atlas-checkbox {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--dsw-alias-label-primary);\n  font-size: 11.5px;\n  cursor: pointer;\n  user-select: none;\n}\n\n.atlas-checkbox input {\n  position: absolute;\n  opacity: 0;\n  width: 1px;\n  height: 1px;\n}\n\n.atlas-checkbox-box {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 16px;\n  height: 16px;\n  flex: none;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 5px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary-foreground, #fff);\n}\n\n.atlas-checkbox input:checked + .atlas-checkbox-box {\n  border-color: var(--dsw-alias-brand-primary);\n  background: var(--dsw-alias-brand-primary);\n}\n\n.atlas-checkbox input:focus-visible + .atlas-checkbox-box {\n  outline: 2px solid var(--dsw-alias-brand-primary);\n  outline-offset: 2px;\n}\n\n.atlas-log {\n  margin-top: 4px;\n}\n\n.atlas-log-pre {\n  max-height: 180px;\n  margin: 7px 0 0;\n  padding: 9px 10px;\n  overflow: auto;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-secondary);\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 9.5px;\n  line-height: 1.5;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n/* ---- status bar ------------------------------------------------------- */\n\n.atlas-statusbar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  flex: none;\n  min-height: 20px;\n  padding: 0 3px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10.5px;\n  font-variant-numeric: tabular-nums;\n}\n\n.atlas-status-left,\n.atlas-status-right {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  min-width: 0;\n}\n\n.atlas-status-right {\n  justify-content: flex-end;\n}\n\n.atlas-status-sep {\n  opacity: 0.5;\n}\n\n.atlas-status-source {\n  max-width: 180px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.atlas-status-dot {\n  width: 5px;\n  height: 5px;\n  border-radius: 99px;\n  background: var(--dsw-alias-state-success-primary);\n  opacity: 0.7;\n}\n\n/* ---- overlays --------------------------------------------------------- */\n\n.atlas-overlay {\n  position: fixed;\n  inset: 0;\n  z-index: 2000;\n  display: flex;\n  align-items: flex-start;\n  justify-content: center;\n  padding: max(64px, calc(var(--dsh-frame-top-clearance, 0px) + 44px)) 18px 24px;\n  background: color-mix(in srgb, var(--dsw-alias-bg-base) 52%, transparent);\n  backdrop-filter: blur(5px);\n  animation: atlas-overlay-in 120ms ease-out;\n}\n\n@keyframes atlas-overlay-in {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n\n.atlas-palette {\n  width: min(620px, 100%);\n  max-height: min(70vh, 560px);\n  display: flex;\n  flex-direction: column;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-overlay, var(--dsw-alias-bg-layer-1));\n  box-shadow: 0 24px 70px color-mix(in srgb, var(--dsw-alias-label-primary) 24%, transparent), 0 2px 8px color-mix(in srgb, var(--dsw-alias-label-primary) 10%, transparent);\n  overflow: hidden;\n  animation: atlas-palette-in 150ms cubic-bezier(0.16, 1, 0.3, 1);\n}\n\n@keyframes atlas-palette-in {\n  from { opacity: 0; transform: translateY(-6px) scale(0.985); }\n  to { opacity: 1; transform: translateY(0) scale(1); }\n}\n\n.atlas-palette-head {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  padding: 11px 12px;\n  border-bottom: 0.5px solid var(--dsw-alias-border-l1);\n  flex: none;\n}\n\n.atlas-palette-search-icon {\n  color: var(--dsw-alias-label-secondary);\n  flex: none;\n}\n\n.atlas-palette-input {\n  flex: 1;\n  min-width: 0;\n  height: 26px;\n  border: 0;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13.5px;\n  outline: none;\n}\n\n.atlas-palette-input::placeholder {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-palette-results {\n  flex: 1;\n  min-height: 80px;\n  overflow-y: auto;\n  padding: 6px;\n  scrollbar-width: thin;\n  scrollbar-color: color-mix(in srgb, var(--dsw-alias-label-primary) 16%, transparent) transparent;\n}\n\n.atlas-palette-group {\n  padding: 3px 0 5px;\n}\n\n.atlas-palette-group-title {\n  margin: 3px 8px 4px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 9.5px;\n  font-weight: 650;\n  letter-spacing: 0.07em;\n  text-transform: uppercase;\n}\n\n.atlas-palette-group ul {\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.atlas-palette-row {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  min-height: 38px;\n  padding: 5px 8px;\n  border-radius: 8px;\n  cursor: pointer;\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-palette-row[data-active='true'] {\n  background: var(--atlas-selected);\n}\n\n.atlas-palette-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 24px;\n  height: 24px;\n  flex: none;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-palette-text {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  min-width: 0;\n  flex: 1;\n}\n\n.atlas-palette-title {\n  font-size: 12px;\n  font-weight: 550;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.atlas-palette-subtitle {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10.5px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.atlas-palette-badge {\n  flex: none;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 9.5px;\n}\n\n.atlas-palette-empty {\n  margin: 0;\n  padding: 28px 16px;\n  text-align: center;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n}\n\n.atlas-palette-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 7px 12px;\n  border-top: 0.5px solid var(--dsw-alias-border-l1);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 9.5px;\n  flex: none;\n}\n\n.atlas-palette-brand {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  color: var(--dsw-alias-brand-primary);\n}\n\n.atlas-sources {\n  width: min(560px, 100%);\n  max-height: min(78vh, 640px);\n  display: flex;\n  flex-direction: column;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-overlay, var(--dsw-alias-bg-layer-1));\n  box-shadow: 0 24px 70px color-mix(in srgb, var(--dsw-alias-label-primary) 24%, transparent);\n  overflow: auto;\n  animation: atlas-palette-in 150ms cubic-bezier(0.16, 1, 0.3, 1);\n}\n\n.atlas-sources-empty {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 9px;\n  padding: 12px 15px 4px;\n}\n\n.atlas-source-list {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  margin: 8px 0 0;\n  padding: 0 9px;\n  list-style: none;\n}\n\n.atlas-source-row {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  padding: 3px 3px;\n  border-radius: 8px;\n}\n\n.atlas-source-row:hover,\n.atlas-source-row[data-active='true'] {\n  background: var(--atlas-hover);\n}\n\n.atlas-source-row[data-active='true'] {\n  background: var(--atlas-selected);\n}\n\n.atlas-source-row-main {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex: 1;\n  min-width: 0;\n  padding: 5px 6px;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.atlas-source-radio {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 14px;\n  height: 14px;\n  flex: none;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 99px;\n  color: var(--dsw-alias-label-primary-foreground, #fff);\n}\n\n.atlas-source-radio[data-on='true'] {\n  border-color: var(--dsw-alias-brand-primary);\n  background: var(--dsw-alias-brand-primary);\n}\n\n.atlas-source-row-text {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 0;\n  flex: 1;\n}\n\n.atlas-source-row-active {\n  margin-left: 6px;\n  padding: 0 5px;\n  border-radius: 4px;\n  background: var(--atlas-brand-soft);\n  color: var(--dsw-alias-brand-primary);\n  font-size: 9px;\n  font-weight: 600;\n  line-height: 15px;\n  white-space: nowrap;\n}\n\n.atlas-source-remove-confirm {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n  flex: none;\n}\n\n.atlas-source-row-title {\n  font-size: 11.5px;\n  font-weight: 600;\n}\n\n.atlas-source-row-url {\n  color: var(--dsw-alias-label-secondary);\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 9.5px;\n  overflow-wrap: anywhere;\n}\n\n.atlas-source-row-error {\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 10px;\n}\n\n.atlas-source-wait {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 15px 0;\n}\n\n.atlas-source-wait .atlas-sheet-note {\n  padding: 0;\n}\n\n.atlas-source-form {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  padding: 10px 15px 0;\n}\n\n.atlas-source-form .atlas-spec-input {\n  width: auto;\n  flex: 1;\n  margin: 0;\n}\n\n.atlas-form-error {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  margin: 7px 15px 0;\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 10.5px;\n}\n\n.atlas-sources > .atlas-sheet-note {\n  padding-top: 9px;\n  padding-bottom: 13px;\n}\n\n/* ---- toast ------------------------------------------------------------ */\n\n.atlas-toast-layer {\n  position: fixed;\n  right: 22px;\n  bottom: 20px;\n  z-index: 2100;\n  pointer-events: none;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-end;\n  gap: 8px;\n}\n\n.atlas-toast {\n  pointer-events: auto;\n  display: flex;\n  align-items: flex-start;\n  gap: 9px;\n  width: min(340px, calc(100vw - 44px));\n  padding: 10px 11px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 11px;\n  background: var(--dsw-alias-bg-overlay, var(--dsw-alias-bg-layer-1));\n  box-shadow: 0 14px 40px color-mix(in srgb, var(--dsw-alias-label-primary) 20%, transparent), 0 2px 6px color-mix(in srgb, var(--dsw-alias-label-primary) 8%, transparent);\n  animation: atlas-toast-in 180ms cubic-bezier(0.16, 1, 0.3, 1);\n}\n\n@keyframes atlas-toast-in {\n  from { opacity: 0; transform: translateY(7px) scale(0.98); }\n  to { opacity: 1; transform: translateY(0) scale(1); }\n}\n\n.atlas-toast-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 22px;\n  height: 22px;\n  flex: none;\n  border-radius: 7px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-toast[data-tone='success'] .atlas-toast-icon {\n  color: var(--dsw-alias-state-success-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 11%, transparent);\n}\n\n.atlas-toast[data-tone='error'] .atlas-toast-icon {\n  color: var(--dsw-alias-state-error-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 11%, transparent);\n}\n\n.atlas-toast[data-tone='progress'] .atlas-toast-icon {\n  color: var(--dsw-alias-brand-primary);\n  background: var(--atlas-brand-soft);\n}\n\n.atlas-toast-text {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 0;\n  flex: 1;\n}\n\n.atlas-toast-title {\n  font-size: 11.5px;\n  font-weight: 600;\n  line-height: 1.4;\n  overflow-wrap: anywhere;\n}\n\n.atlas-toast-detail {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n  line-height: 1.4;\n  overflow-wrap: anywhere;\n}\n\n.atlas-toast-controls {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n  flex: none;\n}\n\n.atlas-toast-action {\n  padding: 2px 6px;\n  border: 0;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--dsw-alias-brand-primary);\n  font-size: 10.5px;\n  font-weight: 550;\n  cursor: pointer;\n}\n\n.atlas-toast-action:hover {\n  background: var(--atlas-brand-soft);\n}\n\n.atlas-toast-close {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 20px;\n  height: 20px;\n  border: 0;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  cursor: pointer;\n}\n\n.atlas-toast-close:hover {\n  background: var(--atlas-hover);\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-sr-only {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n/* ---- markdown --------------------------------------------------------- */\n\n.atlas-md {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  min-width: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11.5px;\n  line-height: 1.6;\n  overflow-wrap: anywhere;\n}\n\n.atlas-md-h {\n  margin: 8px 0 0;\n  color: var(--dsw-alias-label-primary);\n  font-weight: 650;\n  letter-spacing: -0.01em;\n  line-height: 1.35;\n}\n\n.atlas-md-h1 { font-size: 15px; }\n.atlas-md-h2 { font-size: 13.5px; }\n.atlas-md-h3 { font-size: 12.5px; }\n.atlas-md-h4,\n.atlas-md-h5,\n.atlas-md-h6 { font-size: 12px; }\n\n.atlas-md-p {\n  margin: 0;\n}\n\n.atlas-md-list {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  margin: 0;\n  padding-left: 17px;\n}\n\n.atlas-md-list li {\n  padding-left: 1px;\n}\n\n.atlas-md-task {\n  display: flex;\n  align-items: flex-start;\n  gap: 6px;\n  list-style: none;\n  margin-left: -15px;\n}\n\n.atlas-md-checkbox {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 13px;\n  height: 13px;\n  margin-top: 3px;\n  flex: none;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 3px;\n  color: var(--dsw-alias-label-primary-foreground, #fff);\n  font-size: 8px;\n  line-height: 1;\n}\n\n.atlas-md-checkbox-on {\n  border-color: var(--dsw-alias-brand-primary);\n  background: var(--dsw-alias-brand-primary);\n}\n\n.atlas-md-code {\n  padding: 1px 4px;\n  border-radius: 4px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-primary);\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 10px;\n}\n\n.atlas-md-pre {\n  margin: 2px 0;\n  padding: 9px 10px;\n  overflow-x: auto;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-2);\n}\n\n.atlas-md-pre code {\n  color: var(--dsw-alias-label-primary);\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 9.5px;\n  line-height: 1.55;\n  white-space: pre;\n}\n\n.atlas-md-table-wrap {\n  overflow-x: auto;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 8px;\n}\n\n.atlas-md-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 10.5px;\n}\n\n.atlas-md-table th,\n.atlas-md-table td {\n  padding: 5px 7px;\n  border-top: 0.5px solid var(--dsw-alias-border-l1);\n  border-left: 0.5px solid var(--dsw-alias-border-l1);\n  text-align: left;\n  vertical-align: top;\n}\n\n.atlas-md-table th:first-child,\n.atlas-md-table td:first-child {\n  border-left: 0;\n}\n\n.atlas-md-table thead th {\n  border-top: 0;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-primary);\n  font-weight: 600;\n}\n\n.atlas-md-quote {\n  margin: 2px 0;\n  padding: 6px 10px;\n  border-left: 2px solid var(--atlas-brand-line);\n  background: var(--dsw-alias-bg-layer-2);\n  border-radius: 0 6px 6px 0;\n}\n\n.atlas-md-hr {\n  width: 100%;\n  margin: 4px 0;\n  border: 0;\n  border-top: 0.5px solid var(--dsw-alias-border-l1);\n}\n\n.atlas-md-link {\n  color: var(--dsw-alias-brand-primary);\n  text-decoration: none;\n}\n\n.atlas-md-link:hover {\n  text-decoration: underline;\n}\n\n.atlas-md-link-plain {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-md-muted {\n  color: var(--dsw-alias-label-secondary);\n  font-style: italic;\n  opacity: 0.8;\n}\n\n.atlas-md-image {\n  display: block;\n  max-width: 100%;\n  height: auto;\n  border-radius: 8px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n}\n\n.atlas-md strong {\n  color: var(--dsw-alias-label-primary);\n}\n\n/* ---- responsive ------------------------------------------------------- */\n\n@media (max-width: 1360px) {\n  .atlas-root {\n    --atlas-rail: 194px;\n    --atlas-inspector: 330px;\n  }\n}\n\n@media (max-width: 1140px) {\n  .atlas-workspace {\n    grid-template-columns: 184px minmax(0, 1fr);\n  }\n\n  .atlas-inspector {\n    position: absolute;\n    inset: 0 0 0 auto;\n    z-index: 6;\n    width: min(400px, 92%);\n    display: none;\n    box-shadow: -18px 0 50px color-mix(in srgb, var(--dsw-alias-label-primary) 18%, transparent);\n  }\n\n  .atlas-root[data-inspector-open='true'] .atlas-inspector {\n    display: flex;\n  }\n\n  .atlas-root[data-inspector-open='true'] .atlas-backdrop,\n  .atlas-root[data-rail-open='true'] .atlas-backdrop {\n    display: block;\n  }\n\n  .atlas-inspector-close {\n    display: inline-flex;\n  }\n\n  .atlas-inspector-body {\n    padding-top: 44px;\n  }\n\n  .atlas-sheet .atlas-sheet-head {\n    padding-top: 44px;\n  }\n}\n\n@media (max-width: 880px) {\n  .atlas-workspace {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .atlas-rail {\n    position: absolute;\n    inset: 0 auto 0 0;\n    z-index: 7;\n    width: 254px;\n    display: none;\n    box-shadow: 18px 0 50px color-mix(in srgb, var(--dsw-alias-label-primary) 18%, transparent);\n  }\n\n  .atlas-root[data-rail-open='true'] .atlas-rail {\n    display: flex;\n  }\n\n  .atlas-filter-btn {\n    display: inline-flex !important;\n  }\n\n  .atlas-quickfind-label,\n  .atlas-add-label,\n  .atlas-brand-subtitle {\n    display: none;\n  }\n\n  .atlas-quickfind {\n    width: 30px;\n    padding: 0 !important;\n    justify-content: center;\n  }\n\n  .atlas-quickfind .atlas-kbd {\n    display: none;\n  }\n\n  .atlas-status-right .atlas-status-source,\n  .atlas-status-right span:not(:last-child) {\n    display: none;\n  }\n}\n\n@media (max-width: 620px) {\n  .atlas-root {\n    padding-left: 12px;\n    padding-right: 12px;\n  }\n\n  .atlas-topbar {\n    flex-wrap: wrap;\n    gap: 8px;\n  }\n\n  .atlas-brand {\n    flex: 1;\n  }\n\n  .atlas-lenses {\n    order: 3;\n    width: 100%;\n    justify-content: space-between;\n  }\n\n  .atlas-lens {\n    flex: 1;\n    justify-content: center;\n    padding: 0 7px;\n  }\n\n  .atlas-top-actions {\n    margin-left: 0;\n  }\n\n  .atlas-list-tools {\n    flex-wrap: wrap;\n  }\n\n  .atlas-segmented {\n    width: 100%;\n    justify-content: space-between;\n  }\n\n  .atlas-segmented-item {\n    flex: 1;\n  }\n\n  .atlas-row-actions .atlas-star {\n    display: none;\n  }\n\n  .atlas-statusbar {\n    font-size: 10px;\n  }\n\n  .atlas-status-left .atlas-status-sep,\n  .atlas-status-left span:nth-child(n + 3) {\n    display: none;\n  }\n\n  .atlas-toast-layer {\n    right: 12px;\n    left: 12px;\n    bottom: 12px;\n    align-items: stretch;\n  }\n\n  .atlas-toast {\n    width: auto;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .atlas-root *,\n  .atlas-overlay *,\n  .atlas-toast-layer * {\n    animation-duration: 0.01ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.01ms !important;\n  }\n}\n\n@media (pointer: coarse) {\n  .atlas-search-input,\n  .atlas-spec-input,\n  .atlas-palette-input {\n    font-size: 16px;\n  }\n}\n\n\n/* Detail-page entry under the plugin's long description. Lives on the Plugins\n   page, so it uses only theme tokens and the plugin's own button class. */\n.atlas-open-workbench {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 14px;\n  padding: 12px 14px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 10px;\n  background: var(--dsw-alias-bg-layer-2);\n}\n\n.atlas-open-workbench-text {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n\n.atlas-open-workbench-title {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  font-weight: 600;\n}\n\n.atlas-open-workbench-body {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11.5px;\n  line-height: 1.5;\n}\n\n.atlas-open-workbench .atlas-btn {\n  flex: none;\n}\n\n@media (max-width: 640px) {\n  .atlas-open-workbench {\n    flex-direction: column;\n    align-items: flex-start;\n  }\n}\n";
+var styles_default = "/*\n * Plugin Atlas styles. Every color comes from a --dsw-alias-* token; the only\n * literals are the transparent mixes and the primary-button foreground\n * fallback for hosts that do not publish a foreground token.\n */\n\n.atlas-root {\n  --atlas-rail: 216px;\n  --atlas-inspector: 370px;\n  --atlas-gap: 12px;\n  --atlas-hover: color-mix(in srgb, var(--dsw-alias-label-primary) 4%, transparent);\n  --atlas-hover-strong: color-mix(in srgb, var(--dsw-alias-label-primary) 6%, transparent);\n  --atlas-selected: color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, transparent);\n  --atlas-brand-soft: color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent);\n  --atlas-brand-line: color-mix(in srgb, var(--dsw-alias-brand-primary) 34%, transparent);\n  box-sizing: border-box;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  height: 100%;\n  min-height: 0;\n  padding: calc(20px + var(--dsh-frame-top-clearance, 0px)) clamp(16px, 2.4vw, 30px) 14px;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 1.45;\n  background-image: radial-gradient(1200px 360px at 18% -8%, color-mix(in srgb, var(--dsw-alias-brand-primary) 6%, transparent), transparent 62%);\n}\n\n.atlas-root *,\n.atlas-root *::before,\n.atlas-root *::after {\n  box-sizing: border-box;\n}\n\n.atlas-root ::selection {\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 24%, transparent);\n}\n\n.atlas-root :focus-visible,\n.atlas-overlay :focus-visible {\n  outline: 2px solid var(--dsw-alias-brand-primary);\n  outline-offset: 2px;\n}\n\n.atlas-root button,\n.atlas-root input,\n.atlas-overlay button,\n.atlas-overlay input {\n  font: inherit;\n}\n\n/* ---- top bar ---------------------------------------------------------- */\n\n.atlas-topbar {\n  display: flex;\n  align-items: center;\n  gap: 18px;\n  flex: none;\n  min-height: 40px;\n  padding: 0 2px;\n}\n\n.atlas-brand {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  min-width: 0;\n  flex: none;\n}\n\n.atlas-brand-mark {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 34px;\n  height: 34px;\n  border-radius: 10px;\n  background: var(--atlas-brand-soft);\n  color: var(--dsw-alias-brand-primary);\n  border: 0.5px solid var(--atlas-brand-line);\n}\n\n.atlas-brand-text {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  line-height: 1.2;\n}\n\n.atlas-brand-title {\n  font-size: 15px;\n  font-weight: 650;\n  letter-spacing: -0.012em;\n  white-space: nowrap;\n}\n\n.atlas-brand-subtitle {\n  margin-top: 2px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11.5px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.atlas-lenses {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n  padding: 3px;\n  border-radius: 10px;\n  background: var(--dsw-alias-bg-layer-2);\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  flex: none;\n}\n\n.atlas-lens {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 26px;\n  padding: 0 10px;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12.5px;\n  font-weight: 550;\n  cursor: pointer;\n  white-space: nowrap;\n  transition: color 120ms ease, background-color 120ms ease;\n}\n\n.atlas-lens:hover {\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-lens[data-active='true'] {\n  color: var(--dsw-alias-label-primary);\n  background: var(--dsw-alias-bg-layer-1);\n  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--dsw-alias-label-primary) 10%, transparent), 0 1px 2px color-mix(in srgb, var(--dsw-alias-label-primary) 8%, transparent);\n}\n\n.atlas-lens-count {\n  min-width: 16px;\n  height: 15px;\n  padding: 0 4px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: 999px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n  font-variant-numeric: tabular-nums;\n}\n\n.atlas-lens[data-active='true'] .atlas-lens-count {\n  background: var(--atlas-brand-soft);\n  color: var(--dsw-alias-brand-primary);\n}\n\n.atlas-top-actions {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  margin-left: auto;\n  flex: none;\n}\n\n.atlas-install-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 28px;\n  padding: 0 9px;\n  border: 0.5px solid var(--atlas-brand-line);\n  border-radius: 8px;\n  background: var(--atlas-brand-soft);\n  color: var(--dsw-alias-brand-primary);\n  font-size: 11.5px;\n  font-weight: 550;\n  cursor: pointer;\n  white-space: nowrap;\n}\n\n.atlas-quickfind {\n  gap: 7px !important;\n  color: var(--dsw-alias-label-secondary) !important;\n}\n\n.atlas-quickfind-label {\n  font-size: 12px;\n}\n\n.atlas-kbd {\n  display: inline-flex;\n  align-items: center;\n  height: 18px;\n  padding: 0 5px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 5px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-secondary);\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 10px;\n  line-height: 1;\n  white-space: nowrap;\n}\n\n.atlas-filter-btn {\n  display: none !important;\n}\n\n/* ---- workspace -------------------------------------------------------- */\n\n.atlas-workspace {\n  position: relative;\n  display: grid;\n  grid-template-columns: var(--atlas-rail) minmax(0, 1fr) var(--atlas-inspector);\n  gap: var(--atlas-gap);\n  flex: 1;\n  min-height: 0;\n}\n\n.atlas-backdrop {\n  display: none;\n  position: absolute;\n  inset: -4px;\n  z-index: 5;\n  border-radius: 16px;\n  background: color-mix(in srgb, var(--dsw-alias-bg-base) 56%, transparent);\n  backdrop-filter: blur(3px);\n}\n\n/* ---- rail ------------------------------------------------------------- */\n\n.atlas-rail {\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n  padding: 13px 12px 14px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-layer-1);\n  scrollbar-width: thin;\n  scrollbar-color: color-mix(in srgb, var(--dsw-alias-label-primary) 16%, transparent) transparent;\n}\n\n.atlas-section {\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n  min-width: 0;\n}\n\n.atlas-section[data-muted='true'] {\n  opacity: 0.7;\n}\n\n.atlas-section-title {\n  margin: 0;\n  padding: 0 4px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n  font-weight: 650;\n  letter-spacing: 0.075em;\n  text-transform: uppercase;\n}\n\n.atlas-source {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 7px 8px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 9px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n  transition: background-color 120ms ease, border-color 120ms ease;\n}\n\n.atlas-source:hover {\n  background: var(--atlas-hover-strong);\n  border-color: var(--dsw-alias-border-l2);\n}\n\n.atlas-source-mark {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 26px;\n  height: 26px;\n  border-radius: 7px;\n  flex: none;\n  background: var(--atlas-brand-soft);\n  color: var(--dsw-alias-brand-primary);\n}\n\n.atlas-source-text {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  flex: 1;\n  line-height: 1.25;\n}\n\n.atlas-source-name {\n  font-size: 12px;\n  font-weight: 600;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.atlas-source-meta {\n  margin-top: 2px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10.5px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.atlas-source-chevron {\n  flex: none;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-rail-error {\n  margin: 0;\n  padding: 0 4px;\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 11px;\n  line-height: 1.4;\n}\n\n.atlas-rail-muted {\n  margin: 0;\n  padding: 0 4px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.atlas-nav-list {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n\n.atlas-nav-item {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  width: 100%;\n  min-height: 27px;\n  padding: 4px 7px;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  text-align: left;\n  cursor: pointer;\n  transition: background-color 110ms ease, color 110ms ease;\n}\n\n.atlas-nav-item:hover {\n  background: var(--atlas-hover);\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-nav-item[data-active='true'] {\n  background: var(--atlas-selected);\n  color: var(--dsw-alias-brand-primary);\n  font-weight: 600;\n}\n\n.atlas-nav-item > span:first-child {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.atlas-nav-item-icon,\n.atlas-nav-item-compact {\n  font-size: 11.5px;\n}\n\n.atlas-nav-count {\n  flex: none;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10.5px;\n  font-variant-numeric: tabular-nums;\n}\n\n.atlas-chips {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n  padding: 1px 2px;\n}\n\n.atlas-chip {\n  max-width: 100%;\n  height: 22px;\n  padding: 0 8px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 999px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10.5px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  cursor: pointer;\n}\n\n.atlas-chip:hover {\n  border-color: var(--dsw-alias-border-l2);\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-chip[data-active='true'] {\n  border-color: var(--atlas-brand-line);\n  background: var(--atlas-brand-soft);\n  color: var(--dsw-alias-brand-primary);\n}\n\n.atlas-summary {\n  display: flex;\n  align-items: baseline;\n  gap: 7px;\n  padding: 2px 4px 4px;\n}\n\n.atlas-summary-number {\n  font-size: 24px;\n  font-weight: 650;\n  letter-spacing: -0.03em;\n  font-variant-numeric: tabular-nums;\n  line-height: 1;\n}\n\n.atlas-summary-label {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n}\n\n.atlas-ellipsis {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n/* ---- list pane -------------------------------------------------------- */\n\n.atlas-list-pane {\n  min-height: 0;\n  display: flex;\n  flex-direction: column;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-layer-1);\n  overflow: hidden;\n}\n\n.atlas-list-head {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 11px 13px 9px;\n  border-bottom: 0.5px solid var(--dsw-alias-border-l1);\n  flex: none;\n}\n\n.atlas-list-tools {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.atlas-search {\n  position: relative;\n  display: flex;\n  align-items: center;\n  flex: 1;\n  min-width: 0;\n}\n\n.atlas-search-icon {\n  position: absolute;\n  left: 9px;\n  color: var(--dsw-alias-label-secondary);\n  pointer-events: none;\n}\n\n.atlas-search-input {\n  width: 100%;\n  height: 30px;\n  padding: 0 30px 0 29px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-primary);\n  font-size: 12.5px;\n  outline: none;\n  transition: border-color 120ms ease, background-color 120ms ease;\n}\n\n.atlas-search-input::placeholder {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-search-input:focus {\n  border-color: var(--atlas-brand-line);\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.atlas-search-input::-webkit-search-cancel-button {\n  display: none;\n}\n\n.atlas-search-clear {\n  position: absolute;\n  right: 5px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 21px;\n  height: 21px;\n  border: 0;\n  border-radius: 6px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  cursor: pointer;\n}\n\n.atlas-search-clear:hover {\n  background: var(--atlas-hover);\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-segmented {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n  padding: 2px;\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-2);\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  flex: none;\n}\n\n.atlas-segmented-item {\n  height: 24px;\n  padding: 0 8px;\n  border: 0;\n  border-radius: 6px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  cursor: pointer;\n  white-space: nowrap;\n}\n\n.atlas-segmented-item:hover {\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-segmented-item[data-active='true'] {\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font-weight: 600;\n  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--dsw-alias-label-primary) 10%, transparent);\n}\n\n.atlas-list-sub {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-height: 18px;\n  flex-wrap: wrap;\n}\n\n.atlas-list-count {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n\n.atlas-active-filters {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  flex-wrap: wrap;\n}\n\n.atlas-filter-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  height: 19px;\n  padding: 0 6px;\n  border: 0.5px solid var(--atlas-brand-line);\n  border-radius: 999px;\n  background: var(--atlas-brand-soft);\n  color: var(--dsw-alias-brand-primary);\n  font-size: 10px;\n  cursor: pointer;\n}\n\n.atlas-filter-clear {\n  border: 0;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n  cursor: pointer;\n}\n\n.atlas-filter-clear:hover {\n  color: var(--dsw-alias-label-primary);\n  text-decoration: underline;\n}\n\n.atlas-inline-loading {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n}\n\n.atlas-list-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 6px;\n  scrollbar-width: thin;\n  scrollbar-color: color-mix(in srgb, var(--dsw-alias-label-primary) 16%, transparent) transparent;\n}\n\n.atlas-progress {\n  display: block;\n  height: 2px;\n  margin: 0 4px 4px;\n  border-radius: 2px;\n  background: linear-gradient(90deg, transparent, var(--dsw-alias-brand-primary), transparent);\n  background-size: 40% 100%;\n  animation: atlas-progress 1.2s ease-in-out infinite;\n}\n\n@keyframes atlas-progress {\n  from { background-position: -40% 0; }\n  to { background-position: 140% 0; }\n}\n\n.atlas-rows {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.atlas-row {\n  position: relative;\n  display: flex;\n  align-items: flex-start;\n  gap: 4px;\n  border-radius: 10px;\n  border: 0.5px solid transparent;\n  transition: background-color 110ms ease, border-color 110ms ease;\n}\n\n.atlas-row:hover {\n  background: var(--atlas-hover);\n}\n\n.atlas-row[data-selected='true'] {\n  background: var(--atlas-selected);\n  border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 20%, transparent);\n}\n\n.atlas-row[data-selected='true']::before {\n  content: '';\n  position: absolute;\n  left: -1px;\n  top: 12px;\n  bottom: 12px;\n  width: 2px;\n  border-radius: 2px;\n  background: var(--dsw-alias-brand-primary);\n}\n\n.atlas-row-main {\n  display: flex;\n  align-items: flex-start;\n  gap: 11px;\n  flex: 1;\n  min-width: 0;\n  padding: 9px 4px 9px 10px;\n  border: 0;\n  border-radius: 10px;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.atlas-row-main-static {\n  cursor: default;\n}\n\n.atlas-row-text {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  flex: 1;\n  min-width: 0;\n}\n\n.atlas-row-title-line {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  min-width: 0;\n}\n\n.atlas-row-title {\n  min-width: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  font-weight: 600;\n  line-height: 1.3;\n  overflow-wrap: anywhere;\n}\n\n.atlas-row-desc {\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11.5px;\n  line-height: 1.4;\n  overflow-wrap: anywhere;\n}\n\n.atlas-row-meta {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  flex-wrap: wrap;\n  min-width: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10.5px;\n  font-variant-numeric: tabular-nums;\n  line-height: 1.5;\n}\n\n.atlas-row-meta-sep::before {\n  content: '\xB7';\n  margin-right: 7px;\n  opacity: 0.6;\n}\n\n.atlas-row-label {\n  padding: 0 5px;\n  border-radius: 4px;\n  background: var(--dsw-alias-bg-layer-2);\n  font-size: 9.5px;\n  line-height: 15px;\n}\n\n.atlas-row-actions {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  flex: none;\n  padding: 12px 9px 0 0;\n}\n\n.atlas-row-note {\n  max-width: 110px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n  line-height: 1.35;\n  text-align: right;\n}\n\n.atlas-row-error {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 4%, transparent);\n}\n\n.atlas-row-skeleton {\n  gap: 11px;\n  padding: 10px;\n  pointer-events: none;\n}\n\n.atlas-skeleton-main {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  flex: 1;\n  padding-top: 3px;\n}\n\n.atlas-skeleton-block {\n  display: block;\n  border-radius: 6px;\n  background: linear-gradient(90deg, var(--dsw-alias-bg-layer-2) 25%, color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent) 50%, var(--dsw-alias-bg-layer-2) 75%);\n  background-size: 200% 100%;\n  animation: atlas-shimmer 1.4s ease-in-out infinite;\n}\n\n.atlas-skeleton-icon {\n  width: 36px;\n  height: 36px;\n  flex: none;\n  border-radius: 9px;\n}\n\n.atlas-skeleton-title { width: 36%; height: 10px; }\n.atlas-skeleton-line { width: 76%; height: 8px; }\n.atlas-skeleton-short { width: 28%; height: 7px; }\n\n@keyframes atlas-shimmer {\n  from { background-position: 100% 0; }\n  to { background-position: -100% 0; }\n}\n\n.atlas-load-more {\n  display: flex;\n  justify-content: center;\n  padding: 12px 0 8px;\n}\n\n.atlas-groups {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  padding: 2px 0;\n}\n\n.atlas-group-title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  margin: 4px 8px 3px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n  font-weight: 650;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n}\n\n.atlas-group-title span {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n  font-weight: 500;\n  letter-spacing: 0;\n  opacity: 0.75;\n}\n\n.atlas-list-error {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 14px;\n}\n\n.atlas-mono {\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 10px;\n}\n\n/* ---- primitives ------------------------------------------------------- */\n\n.atlas-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  height: 29px;\n  padding: 0 11px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font-size: 12px;\n  font-weight: 550;\n  line-height: 1;\n  white-space: nowrap;\n  cursor: pointer;\n  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;\n}\n\n.atlas-btn:hover:not(:disabled) {\n  background: var(--dsw-alias-bg-layer-2);\n  border-color: color-mix(in srgb, var(--dsw-alias-label-primary) 20%, transparent);\n}\n\n.atlas-btn:disabled {\n  opacity: 0.45;\n  cursor: default;\n}\n\n.atlas-btn-primary {\n  border-color: var(--dsw-alias-brand-primary);\n  background: var(--dsw-alias-brand-primary);\n  color: var(--dsw-alias-label-primary-foreground, #fff);\n}\n\n.atlas-btn-primary:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 88%, var(--dsw-alias-label-primary));\n  border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 88%, var(--dsw-alias-label-primary));\n}\n\n.atlas-btn-quiet {\n  border-color: transparent;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-btn-quiet:hover:not(:disabled) {\n  background: var(--dsw-alias-bg-layer-2);\n  border-color: transparent;\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-btn-outline {\n  background: transparent;\n}\n\n.atlas-btn-sm {\n  height: 25px;\n  padding: 0 9px;\n  font-size: 11.5px;\n}\n\n.atlas-btn-block {\n  width: 100%;\n}\n\n.atlas-btn-danger {\n  border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 55%, transparent);\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 8%, transparent);\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.atlas-btn-danger:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 14%, transparent);\n  border-color: var(--dsw-alias-state-error-primary);\n}\n\n.atlas-btn-danger-quiet {\n  border-color: transparent;\n  background: transparent;\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.atlas-btn-danger-quiet:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 8%, transparent);\n  border-color: transparent;\n}\n\n.atlas-icon-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 28px;\n  height: 28px;\n  padding: 0;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  cursor: pointer;\n  flex: none;\n  transition: background-color 110ms ease, color 110ms ease;\n}\n\n.atlas-icon-btn:hover:not(:disabled) {\n  background: var(--atlas-hover-strong);\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-icon-btn:disabled {\n  opacity: 0.45;\n  cursor: default;\n}\n\n.atlas-icon-btn-danger:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 10%, transparent);\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.atlas-star {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-star[data-on='true'] {\n  color: var(--dsw-alias-brand-primary);\n}\n\n.atlas-icon {\n  flex: none;\n  border-radius: 9px;\n  object-fit: cover;\n  background: var(--dsw-alias-bg-layer-2);\n}\n\n.atlas-icon-fallback {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  flex: none;\n  border-radius: 9px;\n  border: 0.5px solid var(--atlas-brand-line);\n  background: linear-gradient(145deg, color-mix(in srgb, var(--dsw-alias-brand-primary) 16%, transparent), color-mix(in srgb, var(--dsw-alias-brand-primary) 5%, transparent));\n  color: var(--dsw-alias-brand-primary);\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 0.02em;\n}\n\n.atlas-tag {\n  display: inline-flex;\n  align-items: center;\n  height: 18px;\n  padding: 0 6px;\n  border-radius: 999px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 9.5px;\n  font-weight: 550;\n  line-height: 1;\n  white-space: nowrap;\n}\n\n.atlas-tag[data-tone='success'] {\n  color: var(--dsw-alias-state-success-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 11%, transparent);\n}\n\n.atlas-tag[data-tone='info'] {\n  color: var(--dsw-alias-brand-primary);\n  background: var(--atlas-brand-soft);\n}\n\n.atlas-tag[data-tone='warning'] {\n  color: var(--dsw-alias-state-warn-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 11%, transparent);\n}\n\n.atlas-tag[data-tone='error'] {\n  color: var(--dsw-alias-state-error-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 11%, transparent);\n}\n\n.atlas-switch {\n  position: relative;\n  width: 34px;\n  height: 20px;\n  padding: 0;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 999px;\n  background: var(--dsw-alias-bg-layer-2);\n  cursor: pointer;\n  flex: none;\n  transition: background-color 140ms ease, border-color 140ms ease;\n}\n\n.atlas-switch[data-on='true'] {\n  border-color: var(--dsw-alias-state-success-primary);\n  background: var(--dsw-alias-state-success-primary);\n}\n\n.atlas-switch:disabled {\n  opacity: 0.45;\n  cursor: default;\n}\n\n.atlas-switch-knob {\n  position: absolute;\n  top: 1.5px;\n  left: 1.5px;\n  width: 15px;\n  height: 15px;\n  border-radius: 999px;\n  background: var(--dsw-alias-bg-layer-1);\n  box-shadow: 0 1px 2px color-mix(in srgb, var(--dsw-alias-label-primary) 22%, transparent);\n  transition: left 140ms cubic-bezier(0.16, 1, 0.3, 1);\n}\n\n.atlas-switch[data-on='true'] .atlas-switch-knob {\n  left: 15.5px;\n}\n\n.atlas-spinner {\n  display: inline-block;\n  width: 12px;\n  height: 12px;\n  flex: none;\n  border: 1.5px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 22%, transparent);\n  border-top-color: var(--dsw-alias-brand-primary);\n  border-radius: 50%;\n  animation: atlas-spin 700ms linear infinite;\n}\n\n.atlas-spin {\n  animation: atlas-spin 900ms linear infinite;\n}\n\n@keyframes atlas-spin {\n  to { transform: rotate(360deg); }\n}\n\n.atlas-link-btn {\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--dsw-alias-brand-primary);\n  font-size: 11px;\n  cursor: pointer;\n}\n\n.atlas-link-btn:hover {\n  text-decoration: underline;\n}\n\n.atlas-muted {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11.5px;\n  line-height: 1.5;\n}\n\n.atlas-wrap {\n  overflow-wrap: anywhere;\n}\n\n.atlas-warn-text {\n  color: var(--dsw-alias-state-warn-primary);\n}\n\n/* ---- empty states ----------------------------------------------------- */\n\n.atlas-empty {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  min-height: 240px;\n  padding: 28px 24px;\n  text-align: center;\n}\n\n.atlas-empty-icon,\n.atlas-empty-mark {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 48px;\n  height: 48px;\n  border-radius: 14px;\n  background: var(--atlas-brand-soft);\n  border: 0.5px solid var(--atlas-brand-line);\n  color: var(--dsw-alias-brand-primary);\n}\n\n.atlas-empty-mark {\n  width: 62px;\n  height: 62px;\n  border-radius: 18px;\n}\n\n.atlas-empty-title {\n  margin: 2px 0 0;\n  font-size: 14px;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n}\n\n.atlas-empty-body {\n  max-width: 360px;\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 1.55;\n}\n\n.atlas-empty-action {\n  margin-top: 4px;\n}\n\n.atlas-empty-buttons {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n}\n\n.atlas-empty-hints {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 14px;\n  margin-top: 12px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10.5px;\n  flex-wrap: wrap;\n}\n\n.atlas-empty-hints span {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n}\n\n.atlas-backdrop,\n.atlas-inspector-close {\n  display: none;\n}\n\n/* ---- inspector -------------------------------------------------------- */\n\n.atlas-inspector {\n  position: relative;\n  min-height: 0;\n  display: flex;\n  flex-direction: column;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-layer-1);\n  overflow: hidden;\n}\n\n.atlas-inspector-close {\n  position: absolute;\n  top: 9px;\n  left: 9px;\n  z-index: 2;\n  background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 85%, transparent);\n  backdrop-filter: blur(4px);\n}\n\n.atlas-console-focus {\n  min-height: 100%;\n  outline: none;\n}\n\n.atlas-console-focus:focus {\n  outline: none;\n}\n\n.atlas-inspector-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  scrollbar-width: thin;\n  scrollbar-color: color-mix(in srgb, var(--dsw-alias-label-primary) 16%, transparent) transparent;\n}\n\n.atlas-inspector-body {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  padding: 17px 16px 22px;\n}\n\n.atlas-inspector-empty {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 9px;\n  min-height: 100%;\n  padding: 36px 26px;\n  text-align: center;\n}\n\n.atlas-detail-hero {\n  display: flex;\n  align-items: flex-start;\n  gap: 12px;\n  min-width: 0;\n}\n\n.atlas-detail-heading {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n  flex: 1;\n}\n\n.atlas-detail-title-line {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  flex-wrap: wrap;\n  min-width: 0;\n}\n\n.atlas-detail-title {\n  margin: 0;\n  font-size: 18px;\n  font-weight: 650;\n  letter-spacing: -0.02em;\n  line-height: 1.25;\n  overflow-wrap: anywhere;\n}\n\n.atlas-detail-package {\n  color: var(--dsw-alias-label-secondary);\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 10.5px;\n  overflow-wrap: anywhere;\n}\n\n.atlas-detail-author {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n}\n\n.atlas-detail-author span + span::before {\n  content: '\xB7';\n  margin-right: 8px;\n  opacity: 0.6;\n}\n\n.atlas-detail-star {\n  margin-top: -2px;\n}\n\n.atlas-detail-actions {\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n}\n\n.atlas-detail-toggle-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 9px 11px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 9px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11.5px;\n}\n\n.atlas-detail-note {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.atlas-detail-desc {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12.5px;\n  line-height: 1.6;\n}\n\n.atlas-detail-section {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  min-width: 0;\n  padding-top: 2px;\n}\n\n.atlas-detail-section-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.atlas-detail-section-title {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n  font-weight: 650;\n  letter-spacing: 0.075em;\n  text-transform: uppercase;\n}\n\n.atlas-notice {\n  display: flex;\n  align-items: flex-start;\n  gap: 7px;\n  margin: 0;\n  padding: 8px 10px;\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.atlas-notice svg {\n  margin-top: 1px;\n  flex: none;\n}\n\n.atlas-notice[data-tone='success'] {\n  color: var(--dsw-alias-state-success-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 9%, transparent);\n}\n\n.atlas-error-box {\n  display: flex;\n  align-items: flex-start;\n  gap: 7px;\n  padding: 9px 10px;\n  border: 0.5px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 38%, transparent);\n  border-radius: 8px;\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 7%, transparent);\n  color: var(--dsw-alias-label-primary);\n  font-size: 11.5px;\n  line-height: 1.5;\n  overflow-wrap: anywhere;\n}\n\n.atlas-error-box svg {\n  margin-top: 1px;\n  flex: none;\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.atlas-facts {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 0;\n  margin: 0;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 9px;\n  overflow: hidden;\n}\n\n.atlas-fact {\n  display: grid;\n  grid-template-columns: 88px minmax(0, 1fr);\n  gap: 10px;\n  padding: 7px 10px;\n  border-top: 0.5px solid var(--dsw-alias-border-l1);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.atlas-fact:first-child {\n  border-top: 0;\n}\n\n.atlas-fact dt {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-fact dd {\n  margin: 0;\n  min-width: 0;\n  color: var(--dsw-alias-label-primary);\n  overflow-wrap: anywhere;\n}\n\n.atlas-fact code {\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 10px;\n  overflow-wrap: anywhere;\n}\n\n.atlas-fact-tags {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n.atlas-fact-dir {\n  display: inline-block;\n  margin-left: 6px;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-detail-link {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  color: var(--dsw-alias-brand-primary);\n  text-decoration: none;\n  overflow-wrap: anywhere;\n}\n\n.atlas-detail-link:hover {\n  text-decoration: underline;\n}\n\n.atlas-versions {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.atlas-version-row {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  min-height: 27px;\n  padding: 3px 7px;\n  border-radius: 6px;\n  font-size: 10.5px;\n}\n\n.atlas-version-row:hover {\n  background: var(--atlas-hover);\n}\n\n.atlas-version-id {\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 10.5px;\n  font-weight: 600;\n  margin-right: 2px;\n}\n\n.atlas-version-date {\n  margin-left: auto;\n  color: var(--dsw-alias-label-secondary);\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n\n.atlas-parts {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.atlas-part {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  padding: 7px 5px;\n  border-radius: 7px;\n}\n\n.atlas-part:hover {\n  background: var(--atlas-hover);\n}\n\n.atlas-part-dot {\n  width: 6px;\n  height: 6px;\n  margin-top: 5px;\n  flex: none;\n  border-radius: 99px;\n  background: var(--dsw-alias-label-secondary);\n  opacity: 0.4;\n}\n\n.atlas-part-dot[data-on='true'] {\n  background: var(--dsw-alias-state-success-primary);\n  opacity: 1;\n}\n\n.atlas-part-text {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 0;\n  flex: 1;\n}\n\n.atlas-part-title {\n  font-size: 11.5px;\n  font-weight: 550;\n  overflow-wrap: anywhere;\n}\n\n.atlas-part-meta {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  flex-wrap: wrap;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n}\n\n.atlas-part-meta code {\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 9.5px;\n  overflow-wrap: anywhere;\n}\n\n.atlas-part-diagnostic {\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 10px;\n  line-height: 1.4;\n}\n\n.atlas-danger {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 10px;\n  border: 0.5px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 26%, transparent);\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 4%, transparent);\n}\n\n.atlas-danger-text {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.atlas-danger-actions {\n  display: flex;\n  justify-content: flex-end;\n  gap: 6px;\n}\n\n/* ---- sheets (install / update / sources) ------------------------------ */\n\n.atlas-sheet {\n  padding: 0;\n}\n\n.atlas-sheet-head {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 14px 15px 10px;\n  border-bottom: 0.5px solid var(--dsw-alias-border-l1);\n}\n\n.atlas-sheet-heading {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n  flex: 1;\n}\n\n.atlas-sheet-eyebrow {\n  color: var(--dsw-alias-brand-primary);\n  font-size: 9.5px;\n  font-weight: 650;\n  letter-spacing: 0.07em;\n  text-transform: uppercase;\n}\n\n.atlas-sheet-title {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 650;\n  letter-spacing: -0.015em;\n  line-height: 1.3;\n  overflow-wrap: anywhere;\n}\n\n.atlas-sheet-body {\n  margin: 0;\n  padding: 12px 15px 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 1.55;\n}\n\n.atlas-sheet-note {\n  margin: 0;\n  padding: 0 15px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10.5px;\n  line-height: 1.5;\n}\n\n.atlas-sheet-actions {\n  display: flex;\n  justify-content: flex-end;\n  gap: 7px;\n  padding: 12px 15px 16px;\n}\n\n.atlas-sheet-facts {\n  margin: 10px 15px 0;\n}\n\n.atlas-sheet > .atlas-notice,\n.atlas-sheet > .atlas-error-box,\n.atlas-sheet > .atlas-builds,\n.atlas-sheet > .atlas-steps,\n.atlas-sheet > .atlas-checkbox,\n.atlas-sheet > .atlas-log,\n.atlas-sheet > .atlas-inline-loading {\n  margin-left: 15px;\n  margin-right: 15px;\n}\n\n.atlas-sheet > .atlas-inline-loading {\n  margin-top: 12px;\n}\n\n.atlas-steps {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  margin: 12px 15px 0;\n  padding: 0;\n  list-style: none;\n}\n\n.atlas-step {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-height: 25px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n}\n\n.atlas-step[data-state='active'] {\n  color: var(--dsw-alias-label-primary);\n  font-weight: 550;\n}\n\n.atlas-step[data-state='done'] {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-step-mark {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 15px;\n  height: 15px;\n  flex: none;\n  border: 1.5px solid var(--dsw-alias-border-l2);\n  border-radius: 99px;\n  color: var(--dsw-alias-label-primary-foreground, #fff);\n}\n\n.atlas-step[data-state='active'] .atlas-step-mark {\n  border-color: var(--dsw-alias-brand-primary);\n  background: var(--dsw-alias-brand-primary);\n}\n\n.atlas-step[data-state='done'] .atlas-step-mark {\n  border-color: var(--dsw-alias-state-success-primary);\n  background: var(--dsw-alias-state-success-primary);\n}\n\n.atlas-step-meta {\n  margin-left: auto;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 9.5px;\n}\n\n.atlas-spec-input {\n  width: calc(100% - 30px);\n  height: 32px;\n  margin: 10px 15px 0;\n  padding: 0 10px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-primary);\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 11px;\n  outline: none;\n}\n\n.atlas-spec-input:focus {\n  border-color: var(--atlas-brand-line);\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.atlas-builds {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  margin-top: 10px;\n}\n\n.atlas-builds .atlas-notice {\n  margin: 0;\n}\n\n.atlas-builds .atlas-btn {\n  align-self: flex-start;\n}\n\n.atlas-sheet > .atlas-checkbox {\n  margin-top: 10px;\n}\n\n.atlas-checkbox {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--dsw-alias-label-primary);\n  font-size: 11.5px;\n  cursor: pointer;\n  user-select: none;\n}\n\n.atlas-checkbox input {\n  position: absolute;\n  opacity: 0;\n  width: 1px;\n  height: 1px;\n}\n\n.atlas-checkbox-box {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 16px;\n  height: 16px;\n  flex: none;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 5px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary-foreground, #fff);\n}\n\n.atlas-checkbox input:checked + .atlas-checkbox-box {\n  border-color: var(--dsw-alias-brand-primary);\n  background: var(--dsw-alias-brand-primary);\n}\n\n.atlas-checkbox input:focus-visible + .atlas-checkbox-box {\n  outline: 2px solid var(--dsw-alias-brand-primary);\n  outline-offset: 2px;\n}\n\n.atlas-log {\n  margin-top: 4px;\n}\n\n.atlas-log-pre {\n  max-height: 180px;\n  margin: 7px 0 0;\n  padding: 9px 10px;\n  overflow: auto;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-secondary);\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 9.5px;\n  line-height: 1.5;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n/* ---- status bar ------------------------------------------------------- */\n\n.atlas-statusbar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  flex: none;\n  min-height: 20px;\n  padding: 0 3px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10.5px;\n  font-variant-numeric: tabular-nums;\n}\n\n.atlas-status-left,\n.atlas-status-right {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  min-width: 0;\n}\n\n.atlas-status-right {\n  justify-content: flex-end;\n}\n\n.atlas-status-sep {\n  opacity: 0.5;\n}\n\n.atlas-status-source {\n  max-width: 180px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.atlas-status-dot {\n  width: 5px;\n  height: 5px;\n  border-radius: 99px;\n  background: var(--dsw-alias-state-success-primary);\n  opacity: 0.7;\n}\n\n/* ---- overlays --------------------------------------------------------- */\n\n.atlas-overlay {\n  position: fixed;\n  inset: 0;\n  z-index: 2000;\n  display: flex;\n  align-items: flex-start;\n  justify-content: center;\n  padding: max(64px, calc(var(--dsh-frame-top-clearance, 0px) + 44px)) 18px 24px;\n  background: color-mix(in srgb, var(--dsw-alias-bg-base) 52%, transparent);\n  backdrop-filter: blur(5px);\n  animation: atlas-overlay-in 120ms ease-out;\n}\n\n@keyframes atlas-overlay-in {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n\n.atlas-palette {\n  width: min(620px, 100%);\n  max-height: min(70vh, 560px);\n  display: flex;\n  flex-direction: column;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-overlay, var(--dsw-alias-bg-layer-1));\n  box-shadow: 0 24px 70px color-mix(in srgb, var(--dsw-alias-label-primary) 24%, transparent), 0 2px 8px color-mix(in srgb, var(--dsw-alias-label-primary) 10%, transparent);\n  overflow: hidden;\n  animation: atlas-palette-in 150ms cubic-bezier(0.16, 1, 0.3, 1);\n}\n\n@keyframes atlas-palette-in {\n  from { opacity: 0; transform: translateY(-6px) scale(0.985); }\n  to { opacity: 1; transform: translateY(0) scale(1); }\n}\n\n.atlas-palette-head {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  padding: 11px 12px;\n  border-bottom: 0.5px solid var(--dsw-alias-border-l1);\n  flex: none;\n}\n\n.atlas-palette-search-icon {\n  color: var(--dsw-alias-label-secondary);\n  flex: none;\n}\n\n.atlas-palette-input {\n  flex: 1;\n  min-width: 0;\n  height: 26px;\n  border: 0;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13.5px;\n  outline: none;\n}\n\n.atlas-palette-input::placeholder {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-palette-results {\n  flex: 1;\n  min-height: 80px;\n  overflow-y: auto;\n  padding: 6px;\n  scrollbar-width: thin;\n  scrollbar-color: color-mix(in srgb, var(--dsw-alias-label-primary) 16%, transparent) transparent;\n}\n\n.atlas-palette-group {\n  padding: 3px 0 5px;\n}\n\n.atlas-palette-group-title {\n  margin: 3px 8px 4px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 9.5px;\n  font-weight: 650;\n  letter-spacing: 0.07em;\n  text-transform: uppercase;\n}\n\n.atlas-palette-group ul {\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.atlas-palette-row {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  min-height: 38px;\n  padding: 5px 8px;\n  border-radius: 8px;\n  cursor: pointer;\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-palette-row[data-active='true'] {\n  background: var(--atlas-selected);\n}\n\n.atlas-palette-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 24px;\n  height: 24px;\n  flex: none;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-palette-text {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  min-width: 0;\n  flex: 1;\n}\n\n.atlas-palette-title {\n  font-size: 12px;\n  font-weight: 550;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.atlas-palette-subtitle {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10.5px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.atlas-palette-badge {\n  flex: none;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 9.5px;\n}\n\n.atlas-palette-empty {\n  margin: 0;\n  padding: 28px 16px;\n  text-align: center;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n}\n\n.atlas-palette-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 7px 12px;\n  border-top: 0.5px solid var(--dsw-alias-border-l1);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 9.5px;\n  flex: none;\n}\n\n.atlas-palette-brand {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  color: var(--dsw-alias-brand-primary);\n}\n\n.atlas-sources {\n  width: min(560px, 100%);\n  max-height: min(78vh, 640px);\n  display: flex;\n  flex-direction: column;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-overlay, var(--dsw-alias-bg-layer-1));\n  box-shadow: 0 24px 70px color-mix(in srgb, var(--dsw-alias-label-primary) 24%, transparent);\n  overflow: auto;\n  animation: atlas-palette-in 150ms cubic-bezier(0.16, 1, 0.3, 1);\n}\n\n.atlas-sources-empty {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 9px;\n  padding: 12px 15px 4px;\n}\n\n.atlas-source-list {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  margin: 8px 0 0;\n  padding: 0 9px;\n  list-style: none;\n}\n\n.atlas-source-row {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  padding: 3px 3px;\n  border-radius: 8px;\n}\n\n.atlas-source-row:hover,\n.atlas-source-row[data-active='true'] {\n  background: var(--atlas-hover);\n}\n\n.atlas-source-row[data-active='true'] {\n  background: var(--atlas-selected);\n}\n\n.atlas-source-row-main {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex: 1;\n  min-width: 0;\n  padding: 5px 6px;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.atlas-source-radio {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 14px;\n  height: 14px;\n  flex: none;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 99px;\n  color: var(--dsw-alias-label-primary-foreground, #fff);\n}\n\n.atlas-source-radio[data-on='true'] {\n  border-color: var(--dsw-alias-brand-primary);\n  background: var(--dsw-alias-brand-primary);\n}\n\n.atlas-source-row-text {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 0;\n  flex: 1;\n}\n\n.atlas-source-row-active {\n  margin-left: 6px;\n  padding: 0 5px;\n  border-radius: 4px;\n  background: var(--atlas-brand-soft);\n  color: var(--dsw-alias-brand-primary);\n  font-size: 9px;\n  font-weight: 600;\n  line-height: 15px;\n  white-space: nowrap;\n}\n\n.atlas-source-remove-confirm {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n  flex: none;\n}\n\n.atlas-source-row-title {\n  font-size: 11.5px;\n  font-weight: 600;\n}\n\n.atlas-source-row-url {\n  color: var(--dsw-alias-label-secondary);\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 9.5px;\n  overflow-wrap: anywhere;\n}\n\n.atlas-source-row-error {\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 10px;\n}\n\n.atlas-source-wait {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 15px 0;\n}\n\n.atlas-source-wait .atlas-sheet-note {\n  padding: 0;\n}\n\n.atlas-source-form {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  padding: 10px 15px 0;\n}\n\n.atlas-source-form .atlas-spec-input {\n  width: auto;\n  flex: 1;\n  margin: 0;\n}\n\n.atlas-form-error {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  margin: 7px 15px 0;\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 10.5px;\n}\n\n.atlas-sources > .atlas-sheet-note {\n  padding-top: 9px;\n  padding-bottom: 13px;\n}\n\n/* ---- toast ------------------------------------------------------------ */\n\n.atlas-toast-layer {\n  position: fixed;\n  right: 22px;\n  bottom: 20px;\n  z-index: 2100;\n  pointer-events: none;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-end;\n  gap: 8px;\n}\n\n.atlas-toast {\n  pointer-events: auto;\n  display: flex;\n  align-items: flex-start;\n  gap: 9px;\n  width: min(340px, calc(100vw - 44px));\n  padding: 10px 11px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 11px;\n  background: var(--dsw-alias-bg-overlay, var(--dsw-alias-bg-layer-1));\n  box-shadow: 0 14px 40px color-mix(in srgb, var(--dsw-alias-label-primary) 20%, transparent), 0 2px 6px color-mix(in srgb, var(--dsw-alias-label-primary) 8%, transparent);\n  animation: atlas-toast-in 180ms cubic-bezier(0.16, 1, 0.3, 1);\n}\n\n@keyframes atlas-toast-in {\n  from { opacity: 0; transform: translateY(7px) scale(0.98); }\n  to { opacity: 1; transform: translateY(0) scale(1); }\n}\n\n.atlas-toast-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 22px;\n  height: 22px;\n  flex: none;\n  border-radius: 7px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-toast[data-tone='success'] .atlas-toast-icon {\n  color: var(--dsw-alias-state-success-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 11%, transparent);\n}\n\n.atlas-toast[data-tone='error'] .atlas-toast-icon {\n  color: var(--dsw-alias-state-error-primary);\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 11%, transparent);\n}\n\n.atlas-toast[data-tone='progress'] .atlas-toast-icon {\n  color: var(--dsw-alias-brand-primary);\n  background: var(--atlas-brand-soft);\n}\n\n.atlas-toast-text {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 0;\n  flex: 1;\n}\n\n.atlas-toast-title {\n  font-size: 11.5px;\n  font-weight: 600;\n  line-height: 1.4;\n  overflow-wrap: anywhere;\n}\n\n.atlas-toast-detail {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 10px;\n  line-height: 1.4;\n  overflow-wrap: anywhere;\n}\n\n.atlas-toast-controls {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n  flex: none;\n}\n\n.atlas-toast-action {\n  padding: 2px 6px;\n  border: 0;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--dsw-alias-brand-primary);\n  font-size: 10.5px;\n  font-weight: 550;\n  cursor: pointer;\n}\n\n.atlas-toast-action:hover {\n  background: var(--atlas-brand-soft);\n}\n\n.atlas-toast-close {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 20px;\n  height: 20px;\n  border: 0;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  cursor: pointer;\n}\n\n.atlas-toast-close:hover {\n  background: var(--atlas-hover);\n  color: var(--dsw-alias-label-primary);\n}\n\n.atlas-sr-only {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n/* ---- markdown --------------------------------------------------------- */\n\n.atlas-md {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  min-width: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11.5px;\n  line-height: 1.6;\n  overflow-wrap: anywhere;\n}\n\n.atlas-md-h {\n  margin: 8px 0 0;\n  color: var(--dsw-alias-label-primary);\n  font-weight: 650;\n  letter-spacing: -0.01em;\n  line-height: 1.35;\n}\n\n.atlas-md-h1 { font-size: 15px; }\n.atlas-md-h2 { font-size: 13.5px; }\n.atlas-md-h3 { font-size: 12.5px; }\n.atlas-md-h4,\n.atlas-md-h5,\n.atlas-md-h6 { font-size: 12px; }\n\n.atlas-md-p {\n  margin: 0;\n}\n\n.atlas-md-list {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  margin: 0;\n  padding-left: 17px;\n}\n\n.atlas-md-list li {\n  padding-left: 1px;\n}\n\n.atlas-md-task {\n  display: flex;\n  align-items: flex-start;\n  gap: 6px;\n  list-style: none;\n  margin-left: -15px;\n}\n\n.atlas-md-checkbox {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 13px;\n  height: 13px;\n  margin-top: 3px;\n  flex: none;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 3px;\n  color: var(--dsw-alias-label-primary-foreground, #fff);\n  font-size: 8px;\n  line-height: 1;\n}\n\n.atlas-md-checkbox-on {\n  border-color: var(--dsw-alias-brand-primary);\n  background: var(--dsw-alias-brand-primary);\n}\n\n.atlas-md-code {\n  padding: 1px 4px;\n  border-radius: 4px;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-primary);\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 10px;\n}\n\n.atlas-md-pre {\n  margin: 2px 0;\n  padding: 9px 10px;\n  overflow-x: auto;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-2);\n}\n\n.atlas-md-pre code {\n  color: var(--dsw-alias-label-primary);\n  font-family: var(--ds-font-family-code, ui-monospace, Menlo, Consolas, monospace);\n  font-size: 9.5px;\n  line-height: 1.55;\n  white-space: pre;\n}\n\n.atlas-md-table-wrap {\n  overflow-x: auto;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 8px;\n}\n\n.atlas-md-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 10.5px;\n}\n\n.atlas-md-table th,\n.atlas-md-table td {\n  padding: 5px 7px;\n  border-top: 0.5px solid var(--dsw-alias-border-l1);\n  border-left: 0.5px solid var(--dsw-alias-border-l1);\n  text-align: left;\n  vertical-align: top;\n}\n\n.atlas-md-table th:first-child,\n.atlas-md-table td:first-child {\n  border-left: 0;\n}\n\n.atlas-md-table thead th {\n  border-top: 0;\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-primary);\n  font-weight: 600;\n}\n\n.atlas-md-quote {\n  margin: 2px 0;\n  padding: 6px 10px;\n  border-left: 2px solid var(--atlas-brand-line);\n  background: var(--dsw-alias-bg-layer-2);\n  border-radius: 0 6px 6px 0;\n}\n\n.atlas-md-hr {\n  width: 100%;\n  margin: 4px 0;\n  border: 0;\n  border-top: 0.5px solid var(--dsw-alias-border-l1);\n}\n\n.atlas-md-link {\n  color: var(--dsw-alias-brand-primary);\n  text-decoration: none;\n}\n\n.atlas-md-link:hover {\n  text-decoration: underline;\n}\n\n.atlas-md-link-plain {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.atlas-md-muted {\n  color: var(--dsw-alias-label-secondary);\n  font-style: italic;\n  opacity: 0.8;\n}\n\n.atlas-md-image {\n  display: block;\n  max-width: 100%;\n  height: auto;\n  border-radius: 8px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n}\n\n.atlas-md strong {\n  color: var(--dsw-alias-label-primary);\n}\n\n/* ---- responsive ------------------------------------------------------- */\n\n@media (max-width: 1360px) {\n  .atlas-root {\n    --atlas-rail: 194px;\n    --atlas-inspector: 330px;\n  }\n}\n\n@media (max-width: 1140px) {\n  .atlas-workspace {\n    grid-template-columns: 184px minmax(0, 1fr);\n  }\n\n  .atlas-inspector {\n    position: absolute;\n    inset: 0 0 0 auto;\n    z-index: 6;\n    width: min(400px, 92%);\n    display: none;\n    box-shadow: -18px 0 50px color-mix(in srgb, var(--dsw-alias-label-primary) 18%, transparent);\n  }\n\n  .atlas-root[data-inspector-open='true'] .atlas-inspector {\n    display: flex;\n  }\n\n  .atlas-root[data-inspector-open='true'] .atlas-backdrop,\n  .atlas-root[data-rail-open='true'] .atlas-backdrop {\n    display: block;\n  }\n\n  .atlas-inspector-close {\n    display: inline-flex;\n  }\n\n  .atlas-inspector-body {\n    padding-top: 44px;\n  }\n\n  .atlas-sheet .atlas-sheet-head {\n    padding-top: 44px;\n  }\n}\n\n@media (max-width: 880px) {\n  .atlas-workspace {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .atlas-rail {\n    position: absolute;\n    inset: 0 auto 0 0;\n    z-index: 7;\n    width: 254px;\n    display: none;\n    box-shadow: 18px 0 50px color-mix(in srgb, var(--dsw-alias-label-primary) 18%, transparent);\n  }\n\n  .atlas-root[data-rail-open='true'] .atlas-rail {\n    display: flex;\n  }\n\n  .atlas-filter-btn {\n    display: inline-flex !important;\n  }\n\n  .atlas-quickfind-label,\n  .atlas-add-label,\n  .atlas-brand-subtitle {\n    display: none;\n  }\n\n  .atlas-quickfind {\n    width: 30px;\n    padding: 0 !important;\n    justify-content: center;\n  }\n\n  .atlas-quickfind .atlas-kbd {\n    display: none;\n  }\n\n  .atlas-status-right .atlas-status-source,\n  .atlas-status-right span:not(:last-child) {\n    display: none;\n  }\n}\n\n@media (max-width: 620px) {\n  .atlas-root {\n    padding-left: 12px;\n    padding-right: 12px;\n  }\n\n  .atlas-topbar {\n    flex-wrap: wrap;\n    gap: 8px;\n  }\n\n  .atlas-brand {\n    flex: 1;\n  }\n\n  .atlas-lenses {\n    order: 3;\n    width: 100%;\n    justify-content: space-between;\n  }\n\n  .atlas-lens {\n    flex: 1;\n    justify-content: center;\n    padding: 0 7px;\n  }\n\n  .atlas-top-actions {\n    margin-left: 0;\n  }\n\n  .atlas-list-tools {\n    flex-wrap: wrap;\n  }\n\n  .atlas-segmented {\n    width: 100%;\n    justify-content: space-between;\n  }\n\n  .atlas-segmented-item {\n    flex: 1;\n  }\n\n  .atlas-row-actions .atlas-star {\n    display: none;\n  }\n\n  .atlas-statusbar {\n    font-size: 10px;\n  }\n\n  .atlas-status-left .atlas-status-sep,\n  .atlas-status-left span:nth-child(n + 3) {\n    display: none;\n  }\n\n  .atlas-toast-layer {\n    right: 12px;\n    left: 12px;\n    bottom: 12px;\n    align-items: stretch;\n  }\n\n  .atlas-toast {\n    width: auto;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .atlas-root *,\n  .atlas-overlay *,\n  .atlas-toast-layer * {\n    animation-duration: 0.01ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.01ms !important;\n  }\n}\n\n@media (pointer: coarse) {\n  .atlas-search-input,\n  .atlas-spec-input,\n  .atlas-palette-input {\n    font-size: 16px;\n  }\n}\n\n\n/* Detail-page entry under the plugin's long description. Lives on the Plugins\n   page, so it uses only theme tokens and the plugin's own button class. */\n.atlas-open-workbench {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 14px;\n  padding: 12px 14px;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 10px;\n  background: var(--dsw-alias-bg-layer-2);\n}\n\n.atlas-open-workbench-text {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n\n.atlas-open-workbench-title {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  font-weight: 600;\n}\n\n.atlas-open-workbench-body {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11.5px;\n  line-height: 1.5;\n}\n\n.atlas-open-workbench .atlas-btn {\n  flex: none;\n}\n\n@media (max-width: 640px) {\n  .atlas-open-workbench {\n    flex-direction: column;\n    align-items: flex-start;\n  }\n}\n\n/* ---- crash fallback and diagnostics ---------------------------------- */\n\n.atlas-status-diagnostics {\n  padding: 0 2px;\n  border: 0;\n  background: none;\n  color: var(--dsw-alias-label-secondary);\n  font: inherit;\n  font-size: 10.5px;\n  cursor: pointer;\n}\n\n.atlas-status-diagnostics:hover {\n  color: var(--dsw-alias-label-primary);\n  text-decoration: underline;\n}\n\n.atlas-crash {\n  display: flex;\n  flex: 1;\n  align-items: center;\n  justify-content: center;\n  padding: 32px;\n}\n\n.atlas-crash-card {\n  width: min(640px, 100%);\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 20px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-layer-1);\n  box-shadow: 0 18px 50px color-mix(in srgb, var(--dsw-alias-label-primary) 14%, transparent);\n}\n\n.atlas-crash-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 34px;\n  height: 34px;\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 12%, transparent);\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.atlas-crash-title {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 16px;\n  font-weight: 600;\n}\n\n.atlas-crash-body {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 1.6;\n}\n\n.atlas-crash-stack {\n  max-height: 180px;\n  margin: 0;\n  padding: 9px 10px;\n  overflow: auto;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 7px;\n  background: var(--dsw-alias-bg-base);\n  color: var(--dsw-alias-label-secondary);\n  font: 10.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;\n  white-space: pre-wrap;\n  word-break: break-word;\n}\n\n.atlas-crash-actions {\n  display: flex;\n  gap: 8px;\n}\n\n.atlas-crash-meta {\n  margin: 2px 0 0;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 10px;\n}\n\n.atlas-diagnostics {\n  width: min(760px, 100%);\n  max-height: min(82vh, 760px);\n  display: flex;\n  flex-direction: column;\n  overflow: hidden;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-overlay, var(--dsw-alias-bg-layer-1));\n  box-shadow: 0 24px 70px color-mix(in srgb, var(--dsw-alias-label-primary) 24%, transparent);\n  animation: atlas-palette-in 150ms cubic-bezier(0.16, 1, 0.3, 1);\n}\n\n.atlas-diagnostics-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 14px 16px 10px;\n  border-bottom: 0.5px solid var(--dsw-alias-border-l1);\n}\n\n.atlas-diagnostics-title {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 14px;\n  font-weight: 600;\n}\n\n.atlas-diagnostics-note {\n  margin: 3px 0 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n}\n\n.atlas-diagnostics-body {\n  padding: 12px 16px;\n  overflow: auto;\n}\n\n.atlas-diagnostics-grid {\n  display: grid;\n  grid-template-columns: 92px minmax(0, 1fr);\n  gap: 5px 12px;\n  margin: 0 0 12px;\n  font-size: 11.5px;\n}\n\n.atlas-diagnostics-grid dt {\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.atlas-diagnostics-value {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  overflow-wrap: anywhere;\n}\n\n.atlas-diagnostics-pre {\n  max-height: 240px;\n  margin: 0;\n  padding: 9px 10px;\n  overflow: auto;\n  border: 0.5px solid var(--dsw-alias-border-l1);\n  border-radius: 7px;\n  background: var(--dsw-alias-bg-base);\n  color: var(--dsw-alias-label-secondary);\n  font: 10.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;\n  white-space: pre-wrap;\n  word-break: break-word;\n}\n\n.atlas-diagnostics-actions {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  padding: 10px 16px 14px;\n  border-top: 0.5px solid var(--dsw-alias-border-l1);\n}\n\n@media (max-width: 640px) {\n  .atlas-diagnostics-grid {\n    grid-template-columns: 1fr;\n    gap: 2px 0;\n  }\n\n  .atlas-diagnostics-grid dt {\n    margin-top: 6px;\n  }\n\n  .atlas-diagnostics-actions {\n    flex-wrap: wrap;\n  }\n}\n";
 
 // src/client/ui.jsx
-var import_react6 = require("react");
+var import_react7 = require("react");
 
 // src/client/icons.jsx
 var import_jsx_runtime = require("react/jsx-runtime");
@@ -731,6 +731,11 @@ function AtlasMarkdown({ markdown, resolveImage, truncatedLabel }) {
   return h("div", { className: "atlas-md" }, ...nodes);
 }
 
+// src/client/meta.js
+var PLUGIN_ID = "dsh-plugin-atlas";
+var VERSION = "1.0.3";
+var MARKET_BUNDLE = "@deepseek-ai/dsh-experimental-plugin-market-bundle";
+
 // src/client/store.js
 var PANEL_ID = "atlas";
 var DEFAULT_COMMUNITY_INDEX = "https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json";
@@ -742,7 +747,7 @@ var SEARCH_DELAY_MS = 260;
 var INITIAL = Object.freeze({
   booted: false,
   lens: "discover",
-  sources: { status: "idle", indexes: [], selected: null, error: null, saving: false },
+  sources: { status: "idle", indexes: [], selected: null, error: null, saving: false, enabling: false },
   listing: null,
   queryDraft: "",
   filterText: "",
@@ -928,6 +933,99 @@ var AtlasController = class {
       return { ok: false, error };
     }
   }
+  /** One remote service, or undefined when the optional peer is absent. */
+  service(name) {
+    try {
+      return this.ctx.remote?.[name];
+    } catch {
+      return void 0;
+    }
+  }
+  hasMarket() {
+    return Boolean(this.service("pluginMarket"));
+  }
+  marketService() {
+    return this.service("pluginMarket");
+  }
+  /** A safe, copyable snapshot for the diagnostics dialog. */
+  diagnostics() {
+    let pluginManager = false;
+    try {
+      pluginManager = Boolean(this.ctx.remote?.pluginManager);
+    } catch {
+      pluginManager = false;
+    }
+    let panelActive = null;
+    try {
+      panelActive = this.ctx.layout?.panelInfo?.getSnapshot?.().activePanelId ?? null;
+    } catch {
+      panelActive = null;
+    }
+    const listing = this.state.listing;
+    return {
+      plugin: PLUGIN_ID,
+      version: VERSION,
+      panelActive,
+      locale: this.language(),
+      booted: this.booted,
+      window: typeof window === "undefined" ? null : { href: window.location.href, width: window.innerWidth, height: window.innerHeight },
+      userAgent: typeof navigator === "undefined" ? null : navigator.userAgent,
+      services: { pluginManager, pluginMarket: this.hasMarket() },
+      sources: {
+        status: this.state.sources.status,
+        selected: this.state.sources.selected,
+        count: this.state.sources.indexes.length,
+        enabling: this.state.sources.enabling,
+        error: this.state.sources.error
+      },
+      profile: {
+        status: this.state.profile.status,
+        bundles: this.state.profile.bundles.length,
+        plugins: this.state.profile.plugins.length,
+        error: this.state.profile.error
+      },
+      listing: listing === null ? null : {
+        url: listing.url,
+        status: listing.status,
+        entries: listing.entries.length,
+        failure: listing.failure
+      },
+      details: Object.keys(this.state.details).length,
+      updates: { status: this.state.updates.status, checkedAt: this.state.updates.checkedAt },
+      install: this.state.install?.phase ?? null,
+      logTail: this.logBuffer.slice(-2e3)
+    };
+  }
+  /** Enable the official market bundle and wait briefly for its Remote to appear. */
+  async enableMarket() {
+    if (this.state.sources.enabling) return;
+    if (this.hasMarket()) {
+      await this.loadSources();
+      return;
+    }
+    const manager = this.service("pluginManager");
+    if (!manager) {
+      this.patchSources({ error: { kind: "service", message: "pluginManager is not available" } });
+      return;
+    }
+    this.patchSources({ enabling: true, error: null });
+    const answer = await this.callRemote(() => manager.setBundleEnabled(MARKET_BUNDLE, true));
+    if (this.gone()) return;
+    if (!answer.ok) {
+      this.patchSources({ enabling: false, error: { kind: "service", message: failureOf(answer.error).message } });
+      return;
+    }
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      if (this.gone()) return;
+      if (this.hasMarket()) {
+        this.patchSources({ enabling: false, status: "idle", error: null });
+        await this.loadSources();
+        return;
+      }
+    }
+    this.patchSources({ enabling: false, status: "unavailable", error: { kind: "restart", message: "" } });
+  }
   /** Load the workspace once; repeated calls share one boot. */
   boot() {
     if (this.booted || this.disposed) return;
@@ -973,8 +1071,14 @@ var AtlasController = class {
   // ---- sources -----------------------------------------------------------
   async loadSources(select) {
     const run = ++this.epochs.sources;
+    const market = this.marketService();
+    if (!market) {
+      this.patchSources({ status: "unavailable", indexes: [], selected: null, error: null, saving: false });
+      this.patch({ listing: null, lastReadAt: null });
+      return;
+    }
     if (this.state.sources.status === "idle") this.patchSources({ status: "loading", error: null });
-    const answer = await this.callRemote(() => this.ctx.remote.pluginMarket.listIndexes());
+    const answer = await this.callRemote(() => market.listIndexes());
     if (this.gone() || run !== this.epochs.sources) return;
     if (!answer.ok) {
       this.patchSources({ status: "error", error: failureOf(answer.error) });
@@ -995,6 +1099,10 @@ var AtlasController = class {
     await this.loadListing(selected, this.query(), true);
   }
   async addSource(url) {
+    if (!this.hasMarket()) {
+      this.patchSources({ error: { kind: "service", message: "pluginMarket is not available" } });
+      return;
+    }
     if (this.state.sources.status !== "ready" || this.state.sources.saving) return;
     const trimmed = String(url ?? "").trim();
     if (!isHttpUrl(trimmed)) {
@@ -1007,7 +1115,7 @@ var AtlasController = class {
     }
     this.patchSources({ saving: true, error: null });
     const urls = [...this.state.sources.indexes.map((index) => index.url), trimmed];
-    const answer = await this.callRemote(() => this.ctx.remote.pluginMarket.setIndexes(urls));
+    const answer = await this.callRemote(() => this.marketService().setIndexes(urls));
     if (this.gone()) return;
     if (!answer.ok) {
       this.patchSources({ saving: false, error: this.sourceFailure(answer.error) });
@@ -1017,10 +1125,14 @@ var AtlasController = class {
     if (!this.gone()) this.patchSources({ saving: false });
   }
   async removeSource(url) {
+    if (!this.hasMarket()) {
+      this.patchSources({ error: { kind: "service", message: "pluginMarket is not available" } });
+      return;
+    }
     if (this.state.sources.status !== "ready" || this.state.sources.saving) return;
     this.patchSources({ saving: true, error: null });
     const urls = this.state.sources.indexes.map((index) => index.url).filter((item) => item !== url);
-    const answer = await this.callRemote(() => this.ctx.remote.pluginMarket.setIndexes(urls));
+    const answer = await this.callRemote(() => this.marketService().setIndexes(urls));
     if (this.gone()) return;
     if (!answer.ok) {
       this.patchSources({ saving: false, error: this.sourceFailure(answer.error) });
@@ -1118,6 +1230,8 @@ var AtlasController = class {
   }
   async loadListing(url, query, refresh) {
     const run = ++this.epochs.listing;
+    const market = this.marketService();
+    if (!market) return;
     const previous = this.state.listing?.url === url ? this.state.listing : null;
     this.patch({
       listing: {
@@ -1133,7 +1247,7 @@ var AtlasController = class {
       }
     });
     if (previous !== null && previous.entries.length > 0) this.patchListing({ status: "loading" });
-    const answer = await this.callRemote(() => this.ctx.remote.pluginMarket.search(url, {
+    const answer = await this.callRemote(() => market.search(url, {
       ...query.text === "" ? {} : { text: query.text },
       ...query.category === null ? {} : { category: query.category },
       ...query.labels.length === 0 ? {} : { labels: query.labels },
@@ -1178,11 +1292,13 @@ var AtlasController = class {
   async loadMore() {
     const listing = this.state.listing;
     if (listing === null || listing.nextOffset === null) return;
+    const market = this.marketService();
+    if (!market) return;
     if (listing.status !== "ready" && listing.status !== "error") return;
     if (listing.failure !== null) return;
     const run = this.epochs.listing;
     this.patchListing({ status: "more", failure: null });
-    const answer = await this.callRemote(() => this.ctx.remote.pluginMarket.search(listing.url, {
+    const answer = await this.callRemote(() => market.search(listing.url, {
       ...listing.query.text === "" ? {} : { text: listing.query.text },
       ...listing.query.category === null ? {} : { category: listing.query.category },
       ...listing.query.labels.length === 0 ? {} : { labels: listing.query.labels },
@@ -1382,6 +1498,7 @@ var AtlasController = class {
   }
   // ---- detail documents --------------------------------------------------
   async ensureDetail(kind, name, language) {
+    if (kind === "market" && !this.hasMarket()) return;
     const entry = kind === "market" ? this.entry(name) : void 0;
     const bundle = kind === "installed" ? this.bundle(name) : void 0;
     if (kind === "market" && entry === void 0) return;
@@ -1395,7 +1512,7 @@ var AtlasController = class {
     const seq = (this.detailSeq.get(key) ?? 0) + 1;
     this.detailSeq.set(key, seq);
     this.patch({ details: { ...this.state.details, [key]: { status: "loading" } } });
-    const answer = kind === "market" ? await this.callRemote(() => this.ctx.remote.pluginMarket.readEntryDetail(this.state.listing.url, name, version, language, void 0)) : await this.callRemote(() => this.ctx.remote.pluginManager.readBundleDetail(name, language, void 0));
+    const answer = kind === "market" ? await this.callRemote(() => this.marketService().readEntryDetail(this.state.listing.url, name, version, language, void 0)) : await this.callRemote(() => this.ctx.remote.pluginManager.readBundleDetail(name, language, void 0));
     if (this.gone() || this.detailSeq.get(key) !== seq) return;
     let next;
     if (!answer.ok) {
@@ -3174,36 +3291,157 @@ function SourcesDialog({ t, controller, sources, resolveText }) {
   ] }) });
 }
 
-// src/client/ui.jsx
+// src/client/diagnostics.jsx
+var import_react6 = require("react");
+
+// src/client/clipboard.js
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const copied = document.execCommand("copy");
+      area.remove();
+      return copied;
+    } catch {
+      return false;
+    }
+  }
+}
+
+// src/client/diagnostics.jsx
 var import_jsx_runtime6 = require("react/jsx-runtime");
+function Value({ children }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dd", { className: "atlas-diagnostics-value", children });
+}
+function DiagnosticsDialog({ t, controller, sources, onClose }) {
+  const [copied, setCopied] = (0, import_react6.useState)(false);
+  const data = controller.diagnostics();
+  const text = JSON.stringify(data, null, 2);
+  (0, import_react6.useEffect)(() => {
+    const onKey = (event) => {
+      if (event.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
+  const copy = async () => {
+    const ok = await copyText(text);
+    if (!ok) return;
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1600);
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "atlas-overlay", onMouseDown: (event) => {
+    if (event.target === event.currentTarget) onClose();
+  }, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "atlas-diagnostics", role: "dialog", "aria-modal": "true", "aria-labelledby": "atlas-diagnostics-title", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("header", { className: "atlas-diagnostics-head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "atlas-diagnostics-title", id: "atlas-diagnostics-title", children: t("diagnosticsTitle") }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "atlas-diagnostics-note", children: t("diagnosticsBody") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-icon-btn", onClick: onClose, "aria-label": t("close"), children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconClose, { size: 13 }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-diagnostics-body", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("dl", { className: "atlas-diagnostics-grid", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dt", { children: "Plugin" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Value, { children: [
+          data.plugin,
+          " \xB7 v",
+          data.version
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dt", { children: "Panel" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Value, { children: data.panelActive ?? "unknown" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dt", { children: "Locale" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Value, { children: data.locale }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dt", { children: "Services" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Value, { children: [
+          "manager ",
+          data.services.pluginManager ? "yes" : "no",
+          " \xB7 market ",
+          data.services.pluginMarket ? "yes" : "no"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dt", { children: "Sources" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Value, { children: [
+          data.sources.status,
+          " \xB7 ",
+          data.sources.count,
+          " configured"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dt", { children: "Profile" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Value, { children: [
+          data.profile.status,
+          " \xB7 ",
+          data.profile.bundles,
+          " bundles \xB7 ",
+          data.profile.plugins,
+          " plugins"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dt", { children: "Catalog" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Value, { children: data.listing === null ? "not loaded" : `${data.listing.status} \xB7 ${data.listing.entries} entries` }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dt", { children: "Details" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Value, { children: [
+          data.details,
+          " cached"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dt", { children: "Updates" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Value, { children: data.updates.status }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dt", { children: "Install" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Value, { children: data.install ?? "idle" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("pre", { className: "atlas-diagnostics-pre", children: text })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("footer", { className: "atlas-diagnostics-actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-btn", onClick: () => {
+        controller.profileChanged();
+        void controller.sourcesChanged();
+      }, children: t("retryLoad") }),
+      data.services.pluginMarket ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-btn atlas-btn-primary", onClick: () => {
+        void controller.enableMarket();
+      }, disabled: sources.enabling, children: sources.enabling ? t("enablingMarket") : t("enableMarket") }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-btn", onClick: copy, children: copied ? t("copied") : t("copyDiagnostics") }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-btn atlas-btn-primary", onClick: onClose, children: t("close") })
+    ] })
+  ] }) });
+}
+
+// src/client/ui.jsx
+var import_jsx_runtime7 = require("react/jsx-runtime");
 function Section2({ title, children, muted = false }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "atlas-section", "data-muted": muted ? "true" : void 0, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "atlas-section-title", children: title }),
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "atlas-section", "data-muted": muted ? "true" : void 0, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { className: "atlas-section-title", children: title }),
     children
   ] });
 }
 function SkeletonRows({ count = 5 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("ul", { className: "atlas-rows atlas-skeleton", "aria-hidden": "true", children: Array.from({ length: count }, (_, index) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("li", { className: "atlas-row atlas-row-skeleton", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-skeleton-block atlas-skeleton-icon" }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-skeleton-main", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-skeleton-block atlas-skeleton-title" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-skeleton-block atlas-skeleton-line" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-skeleton-block atlas-skeleton-short" })
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("ul", { className: "atlas-rows atlas-skeleton", "aria-hidden": "true", children: Array.from({ length: count }, (_, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("li", { className: "atlas-row atlas-row-skeleton", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-skeleton-block atlas-skeleton-icon" }),
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-skeleton-main", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-skeleton-block atlas-skeleton-title" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-skeleton-block atlas-skeleton-line" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-skeleton-block atlas-skeleton-short" })
     ] })
   ] }, index)) });
 }
 function EmptyState({ icon, title, body, action }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-empty", children: [
-    icon === void 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-empty-icon", children: icon }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { className: "atlas-empty-title", children: title }),
-    body === void 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "atlas-empty-body", children: body }),
-    action === void 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "atlas-empty-action", children: action })
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-empty", children: [
+    icon === void 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-empty-icon", children: icon }),
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { className: "atlas-empty-title", children: title }),
+    body === void 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "atlas-empty-body", children: body }),
+    action === void 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "atlas-empty-action", children: action })
   ] });
 }
 function SearchField({ value, onChange, placeholder, onClear, t }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-search", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconSearch, { size: 14, className: "atlas-search-icon" }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-search", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconSearch, { size: 14, className: "atlas-search-icon" }),
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
       "input",
       {
         className: "atlas-search-input",
@@ -3224,11 +3462,11 @@ function SearchField({ value, onChange, placeholder, onClear, t }) {
         }
       }
     ),
-    value === "" ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-search-clear", "aria-label": t("clearSearch"), onClick: onClear, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconClose, { size: 11 }) })
+    value === "" ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-search-clear", "aria-label": t("clearSearch"), onClick: onClear, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconClose, { size: 11 }) })
   ] });
 }
 function Segmented({ value, onChange, options, label }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "atlas-segmented", role: "group", "aria-label": label, children: options.map((option) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "atlas-segmented", role: "group", "aria-label": label, children: options.map((option) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
     "button",
     {
       type: "button",
@@ -3247,9 +3485,9 @@ function InstallChip({ t, install, onOpen }) {
   if (install === null) return null;
   const active = ["starting", "running", "applying", "cancelling"].includes(install.phase);
   if (!active) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "atlas-install-chip", onClick: onOpen, "aria-label": t("installing"), children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-spinner", "aria-hidden": "true" }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("installing") })
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "atlas-install-chip", onClick: onOpen, "aria-label": t("installing"), children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-spinner", "aria-hidden": "true" }),
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("installing") })
   ] });
 }
 function Topbar({ t, controller, lens, listing, profile, updates, updateCount, install, railOpen }) {
@@ -3266,18 +3504,18 @@ function Topbar({ t, controller, lens, listing, profile, updates, updateCount, i
     else void controller.checkUpdates();
   };
   const refreshBusy = lens === "updates" ? updates.status === "loading" : false;
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("header", { className: "atlas-topbar", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-brand", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-brand-mark", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(AtlasMark, { size: 26 }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-brand-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-brand-title", children: t("title") }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-brand-subtitle", children: t("subtitle") })
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("header", { className: "atlas-topbar", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-brand", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-brand-mark", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(AtlasMark, { size: 26 }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-brand-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-brand-title", children: t("title") }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-brand-subtitle", children: t("subtitle") })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("nav", { className: "atlas-lenses", "aria-label": t("title"), children: ["discover", "installed", "updates"].map((id) => {
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("nav", { className: "atlas-lenses", "aria-label": t("title"), children: ["discover", "installed", "updates"].map((id) => {
       const label = id === "discover" ? "lensDiscover" : id === "installed" ? "lensInstalled" : "lensUpdates";
       const count = counts[id];
-      return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
         "button",
         {
           type: "button",
@@ -3288,35 +3526,35 @@ function Topbar({ t, controller, lens, listing, profile, updates, updateCount, i
             controller.setLens(id);
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t(label) }),
-            count === void 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-lens-count", children: count > 999 ? "999+" : count })
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t(label) }),
+            count === void 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-lens-count", children: count > 999 ? "999+" : count })
           ]
         },
         id
       );
     }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-top-actions", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(InstallChip, { t, install, onOpen: () => {
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-top-actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(InstallChip, { t, install, onOpen: () => {
         controller.openInstall();
       } }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-quiet atlas-quickfind", onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-quiet atlas-quickfind", onClick: () => {
         controller.openPalette();
       }, "aria-label": t("quickFind"), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconSearch, { size: 14 }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-quickfind-label", children: t("quickFind") }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("kbd", { className: "atlas-kbd", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconSearch, { size: 14 }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-quickfind-label", children: t("quickFind") }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("kbd", { className: "atlas-kbd", children: [
           modifierKey(t),
           " K"
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-icon-btn", "aria-label": t("refresh"), title: t("refresh"), onClick: refresh, disabled: refreshBusy, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconRefresh, { size: 15, className: refreshBusy ? "atlas-spin" : void 0 }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-primary atlas-add-btn", onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-icon-btn", "aria-label": t("refresh"), title: t("refresh"), onClick: refresh, disabled: refreshBusy, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconRefresh, { size: 15, className: refreshBusy ? "atlas-spin" : void 0 }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-primary atlas-add-btn", onClick: () => {
         controller.beginManualInstall();
       }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconPlus, { size: 14 }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-add-label", children: t("installFromSpec") })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconPlus, { size: 14 }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-add-label", children: t("installFromSpec") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         "button",
         {
           type: "button",
@@ -3327,7 +3565,7 @@ function Topbar({ t, controller, lens, listing, profile, updates, updateCount, i
           onClick: () => {
             controller.toggleRail();
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconSliders, { size: 15 })
+          children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconSliders, { size: 15 })
         }
       )
     ] })
@@ -3344,36 +3582,36 @@ function Rail({ t, controller, lens, sources, listing, profile, updates, updateC
     ["available", t("groupAvailable"), profile.bundles.filter((bundle) => isListableBundle(bundle) && bundleStatus(bundle) === "available").length],
     ["problems", t("groupProblems"), profile.bundles.filter((bundle) => isListableBundle(bundle) && bundleStatus(bundle) === "error").length]
   ];
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("aside", { className: "atlas-rail", "aria-label": t("filters"), children: [
-    lens === "discover" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Section2, { title: t("selectedSource"), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "atlas-source", onClick: () => {
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("aside", { className: "atlas-rail", "aria-label": t("filters"), children: [
+    lens === "discover" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(Section2, { title: t("selectedSource"), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "atlas-source", onClick: () => {
           controller.openSources();
         }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-source-mark", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconGrid, { size: 14 }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-source-text", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-source-name", children: selectedIndex === void 0 ? t("noSources") : indexLabel(selectedIndex, resolveText) }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-source-meta", children: sources.status === "loading" ? t("checking") : t("sourceCount", { count: sources.indexes.length }) })
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-source-mark", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconGrid, { size: 14 }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-source-text", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-source-name", children: selectedIndex === void 0 ? t("noSources") : indexLabel(selectedIndex, resolveText) }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-source-meta", children: sources.status === "loading" ? t("checking") : t("sourceCount", { count: sources.indexes.length }) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconChevronDown, { size: 13, className: "atlas-source-chevron" })
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconChevronDown, { size: 13, className: "atlas-source-chevron" })
         ] }),
-        sources.error === null ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "atlas-rail-error", role: "alert", children: sources.error.kind === "invalid" ? t("sourceInvalid") : sources.error.kind === "duplicate" ? t("sourceDuplicate") : sources.error.kind === "unavailable" ? t("sourceUnavailable") : t("sourceFailed") }),
-        sources.indexes.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-primary atlas-btn-block", onClick: () => {
+        sources.error === null ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "atlas-rail-error", role: "alert", children: sources.error.kind === "invalid" ? t("sourceInvalid") : sources.error.kind === "duplicate" ? t("sourceDuplicate") : sources.error.kind === "unavailable" ? t("sourceUnavailable") : t("sourceFailed") }),
+        sources.indexes.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-primary atlas-btn-block", onClick: () => {
           void controller.addCommunitySource();
         }, disabled: sources.status !== "ready" || sources.saving, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconPlus, { size: 13 }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconPlus, { size: 13 }),
           t("addCommunity")
         ] }) : null
       ] }),
-      Object.keys(categories).length === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Section2, { title: t("categories"), children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-nav-list", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-nav-item", "data-active": listing?.query.category === null ? "true" : void 0, "aria-current": listing?.query.category === null ? "true" : void 0, onClick: () => {
+      Object.keys(categories).length === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Section2, { title: t("categories"), children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-nav-list", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-nav-item", "data-active": listing?.query.category === null ? "true" : void 0, "aria-current": listing?.query.category === null ? "true" : void 0, onClick: () => {
           controller.setCategory(null);
-        }, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("allCategories") }) }),
-        Object.entries(categories).map(([id, declaration]) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-nav-item", "data-active": listing?.query.category === id ? "true" : void 0, "aria-current": listing?.query.category === id ? "true" : void 0, onClick: () => {
+        }, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("allCategories") }) }),
+        Object.entries(categories).map(([id, declaration]) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-nav-item", "data-active": listing?.query.category === id ? "true" : void 0, "aria-current": listing?.query.category === id ? "true" : void 0, onClick: () => {
           controller.setCategory(id);
-        }, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: resolveText(declaration.title) }) }, id))
+        }, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: resolveText(declaration.title) }) }, id))
       ] }) }),
-      Object.keys(labels).length === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Section2, { title: t("labels"), children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "atlas-chips", children: Object.entries(labels).map(([id, declaration]) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+      Object.keys(labels).length === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Section2, { title: t("labels"), children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "atlas-chips", children: Object.entries(labels).map(([id, declaration]) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         "button",
         {
           type: "button",
@@ -3387,48 +3625,48 @@ function Rail({ t, controller, lens, sources, listing, profile, updates, updateC
         },
         id
       )) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Section2, { title: t("favorites"), children: preferences.favorites.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "atlas-rail-muted", children: t("favoritesEmpty") }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "atlas-nav-list", children: preferences.favorites.map((name) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "atlas-nav-item atlas-nav-item-icon", onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Section2, { title: t("favorites"), children: preferences.favorites.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "atlas-rail-muted", children: t("favoritesEmpty") }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "atlas-nav-list", children: preferences.favorites.map((name) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "atlas-nav-item atlas-nav-item-icon", onClick: () => {
         controller.openFavorite(name);
       }, title: name, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconStar, { size: 12, filled: true }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-ellipsis", children: name })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconStar, { size: 12, filled: true }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-ellipsis", children: name })
       ] }, name)) }) }),
-      preferences.recent.length === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Section2, { title: t("recent"), children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "atlas-nav-list", children: preferences.recent.map((name) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-nav-item atlas-nav-item-compact", onClick: () => {
+      preferences.recent.length === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Section2, { title: t("recent"), children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "atlas-nav-list", children: preferences.recent.map((name) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-nav-item atlas-nav-item-compact", onClick: () => {
         controller.openFavorite(name);
-      }, title: name, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-ellipsis", children: name }) }, name)) }) })
+      }, title: name, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-ellipsis", children: name }) }, name)) }) })
     ] }) : null,
-    lens === "installed" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Section2, { title: t("lensInstalled"), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-summary", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-summary-number", children: profile.bundles.filter((bundle) => bundle.installed && isListableBundle(bundle)).length }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-summary-label", children: t("installed") })
+    lens === "installed" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(Section2, { title: t("lensInstalled"), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-summary", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-summary-number", children: profile.bundles.filter((bundle) => bundle.installed && isListableBundle(bundle)).length }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-summary-label", children: t("installed") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "atlas-nav-list", children: groups.map(([id, label, count]) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "atlas-nav-item", "data-active": profileGroup === id ? "true" : void 0, "aria-current": profileGroup === id ? "true" : void 0, onClick: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "atlas-nav-list", children: groups.map(([id, label, count]) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "atlas-nav-item", "data-active": profileGroup === id ? "true" : void 0, "aria-current": profileGroup === id ? "true" : void 0, onClick: () => {
           setProfileGroup(id);
         }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: label }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-nav-count", children: count })
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: label }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-nav-count", children: count })
         ] }, id)) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Section2, { title: t("lensUpdates"), children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-block", onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Section2, { title: t("lensUpdates"), children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-block", onClick: () => {
         controller.setLens("updates");
       }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconDownload, { size: 13 }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconDownload, { size: 13 }),
         updateCount > 0 ? t("updateAvailable", { count: updateCount }) : t("checkUpdates")
       ] }) })
     ] }) : null,
-    lens === "updates" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_jsx_runtime6.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Section2, { title: t("updatesTitle"), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-summary", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-summary-number", children: updateCount }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-summary-label", children: t("update") })
+    lens === "updates" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_jsx_runtime7.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(Section2, { title: t("updatesTitle"), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-summary", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-summary-number", children: updateCount }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-summary-label", children: t("update") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-block", onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-block", onClick: () => {
         void controller.checkUpdates();
       }, disabled: updates.status === "loading", children: [
-        updates.status === "loading" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-spinner", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconRefresh, { size: 13 }),
+        updates.status === "loading" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-spinner", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconRefresh, { size: 13 }),
         updates.status === "loading" ? t("checking") : t("checkUpdates")
       ] }),
-      updates.checkedAt === null ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "atlas-rail-muted", children: t("checkedAt", { when: formatRelative(updates.checkedAt, controller.language()) }) })
+      updates.checkedAt === null ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "atlas-rail-muted", children: t("checkedAt", { when: formatRelative(updates.checkedAt, controller.language()) }) })
     ] }) }) : null
   ] });
 }
@@ -3447,27 +3685,27 @@ function MarketRow({ t, controller, entry, listing, language, selected, favorite
   const isSelected = selected?.kind === "market" && selected.name === entry.name;
   const installed = entry.installation.status !== "not-installed";
   const compatible = version === void 0 || versionCompatible(version);
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("li", { className: "atlas-row", "data-selected": isSelected ? "true" : void 0, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "atlas-row-main", onClick: () => {
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("li", { className: "atlas-row", "data-selected": isSelected ? "true" : void 0, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "atlas-row-main", onClick: () => {
       controller.select("market", entry.name);
     }, "aria-current": isSelected ? "true" : void 0, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(PluginIcon, { src: entry.icon, title }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-row-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-row-title-line", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-row-title", children: title }),
-          installed ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Tag, { tone: entry.installation.status === "update-available" ? "warning" : "success", children: t(entry.installation.status === "update-available" ? "update" : entry.installation.status === "provided" ? "providedByDsh" : entry.installation.status === "different-version" ? "differentVersion" : "installed") }) : null,
-          compatible ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Tag, { tone: "warning", children: t("incompatible", { runtime: version.compatibility.runtimeVersion }) })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PluginIcon, { src: entry.icon, title }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-row-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-row-title-line", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-row-title", children: title }),
+          installed ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Tag, { tone: entry.installation.status === "update-available" ? "warning" : "success", children: t(entry.installation.status === "update-available" ? "update" : entry.installation.status === "provided" ? "providedByDsh" : entry.installation.status === "different-version" ? "differentVersion" : "installed") }) : null,
+          compatible ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Tag, { tone: "warning", children: t("incompatible", { runtime: version.compatibility.runtimeVersion }) })
         ] }),
-        description === "" ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-row-desc", children: truncate(description, 190) }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-row-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: meta }),
-          category === void 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-row-meta-sep", children: resolveText(category.title) }),
-          labelNames.map((label) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-row-label", children: label }, label))
+        description === "" ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-row-desc", children: truncate(description, 190) }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-row-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: meta }),
+          category === void 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-row-meta-sep", children: resolveText(category.title) }),
+          labelNames.map((label) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-row-label", children: label }, label))
         ] })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-row-actions", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-row-actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         "button",
         {
           type: "button",
@@ -3478,12 +3716,12 @@ function MarketRow({ t, controller, entry, listing, language, selected, favorite
           onClick: () => {
             controller.toggleFavorite(entry.name);
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconStar, { size: 13, filled: favorites.includes(entry.name) })
+          children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconStar, { size: 13, filled: favorites.includes(entry.name) })
         }
       ),
-      update !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-btn atlas-btn-sm atlas-btn-outline", onClick: () => {
+      update !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-btn atlas-btn-sm atlas-btn-outline", onClick: () => {
         controller.beginUpdate(entry.name, update.version);
-      }, children: t("update") }) : installed ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+      }, children: t("update") }) : installed ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         "button",
         {
           type: "button",
@@ -3508,30 +3746,30 @@ function BundleRow({ t, controller, bundle, updates, busy, selected, language, f
   const isSelected = selected?.kind === "installed" && selected.name === bundle.name;
   const update = updates.items[bundle.name];
   const rows = bundle.rows?.length ?? 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("li", { className: "atlas-row", "data-selected": isSelected ? "true" : void 0, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "atlas-row-main", onClick: () => {
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("li", { className: "atlas-row", "data-selected": isSelected ? "true" : void 0, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "atlas-row-main", onClick: () => {
       controller.select("installed", bundle.name);
     }, "aria-current": isSelected ? "true" : void 0, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(PluginIcon, { src: bundle.meta?.icon, title }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-row-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-row-title-line", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-row-title", children: title }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Tag, { tone: status === "active" ? "success" : status === "available" ? "info" : status === "error" ? "error" : "neutral", children: t(statusLabelKey(status)) }),
-          update?.status === "listed" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Tag, { tone: "warning", children: t("update") }) : null
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PluginIcon, { src: bundle.meta?.icon, title }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-row-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-row-title-line", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-row-title", children: title }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Tag, { tone: status === "active" ? "success" : status === "available" ? "info" : status === "error" ? "error" : "neutral", children: t(statusLabelKey(status)) }),
+          update?.status === "listed" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Tag, { tone: "warning", children: t("update") }) : null
         ] }),
-        description === "" ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-row-desc", children: truncate(description, 190) }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-row-meta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-mono", children: bundle.name }),
-          bundle.version === void 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { children: [
+        description === "" ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-row-desc", children: truncate(description, 190) }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-row-meta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-mono", children: bundle.name }),
+          bundle.version === void 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
             "v",
             bundle.version
           ] }),
-          rows === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("rowCount", { count: rows }) })
+          rows === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("rowCount", { count: rows }) })
         ] })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-row-actions", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-row-actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         "button",
         {
           type: "button",
@@ -3542,10 +3780,10 @@ function BundleRow({ t, controller, bundle, updates, busy, selected, language, f
           onClick: () => {
             controller.toggleFavorite(bundle.name);
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconStar, { size: 13, filled: favorites.includes(bundle.name) })
+          children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconStar, { size: 13, filled: favorites.includes(bundle.name) })
         }
       ),
-      readOnly ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-row-note", children: t("managedElsewhere") }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+      readOnly ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-row-note", children: t("managedElsewhere") }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         Switch,
         {
           checked: bundle.enabled,
@@ -3563,22 +3801,22 @@ function UpdateRow({ t, controller, bundle, item, selected, language, resolveTex
   const title = bundleTitle(bundle, resolveText);
   const candidate = item?.status === "listed" ? item.candidate : void 0;
   const isSelected = selected?.kind === "installed" && selected.name === bundle.name;
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("li", { className: "atlas-row", "data-selected": isSelected ? "true" : void 0, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "atlas-row-main", onClick: () => {
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("li", { className: "atlas-row", "data-selected": isSelected ? "true" : void 0, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "atlas-row-main", onClick: () => {
       controller.select("installed", bundle.name);
     }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(PluginIcon, { src: bundle.meta?.icon, title }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-row-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-row-title-line", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-row-title", children: title }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Tag, { tone: "warning", children: t("update") }),
-          candidate === void 0 ? null : isPrerelease(candidate.version) ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Tag, { tone: "neutral", children: t("prerelease") }) : null
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PluginIcon, { src: bundle.meta?.icon, title }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-row-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-row-title-line", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-row-title", children: title }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Tag, { tone: "warning", children: t("update") }),
+          candidate === void 0 ? null : isPrerelease(candidate.version) ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Tag, { tone: "neutral", children: t("prerelease") }) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-row-desc", children: candidate === void 0 ? t("updateCheckFailed") : `${bundle.version ?? "\u2014"} \u2192 ${candidate.version}${candidate.publishedAt === void 0 ? "" : ` \xB7 ${formatIsoDate(candidate.publishedAt, language)}`}` }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-row-meta", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-mono", children: bundle.name }) })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-row-desc", children: candidate === void 0 ? t("updateCheckFailed") : `${bundle.version ?? "\u2014"} \u2192 ${candidate.version}${candidate.publishedAt === void 0 ? "" : ` \xB7 ${formatIsoDate(candidate.publishedAt, language)}`}` }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-row-meta", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-mono", children: bundle.name }) })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-row-actions", children: candidate === void 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-btn atlas-btn-sm atlas-btn-primary", onClick: () => {
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-row-actions", children: candidate === void 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-btn atlas-btn-sm atlas-btn-primary", onClick: () => {
       controller.beginUpdate(bundle.name, candidate.version);
     }, children: t("updateNow") }) })
   ] });
@@ -3609,9 +3847,9 @@ function ListHead({ t, controller, lens, listing, queryDraft, filterText, sort, 
       } });
     }
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-list-head", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-list-tools", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-list-head", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-list-tools", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         SearchField,
         {
           value: searchValue,
@@ -3621,7 +3859,7 @@ function ListHead({ t, controller, lens, listing, queryDraft, filterText, sort, 
           t
         }
       ),
-      isDiscover ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+      isDiscover ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         Segmented,
         {
           value: sort,
@@ -3633,100 +3871,114 @@ function ListHead({ t, controller, lens, listing, queryDraft, filterText, sort, 
         }
       ) : null
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-list-sub", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-list-count", children: isDiscover ? t("resultsCount", { count: resultCount }) : lens === "installed" ? t("installedCount", { count: resultCount }) : t("updateAvailable", { count: resultCount }) }),
-      chips.length === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-active-filters", children: [
-        chips.map((chip) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "atlas-filter-chip", onClick: chip.remove, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-list-sub", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-list-count", children: isDiscover ? t("resultsCount", { count: resultCount }) : lens === "installed" ? t("installedCount", { count: resultCount }) : t("updateAvailable", { count: resultCount }) }),
+      chips.length === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-active-filters", children: [
+        chips.map((chip) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "atlas-filter-chip", onClick: chip.remove, children: [
           chip.label,
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconClose, { size: 9 })
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconClose, { size: 9 })
         ] }, chip.key)),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-filter-clear", onClick: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-filter-clear", onClick: () => {
           controller.clearFilters();
         }, children: t("clearFilters") })
       ] }),
-      isDiscover && listing?.status === "loading" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-inline-loading", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-spinner", "aria-hidden": "true" }),
+      isDiscover && listing?.status === "loading" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-inline-loading", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-spinner", "aria-hidden": "true" }),
         t("loadingCatalog")
       ] }) : null
     ] })
   ] });
 }
 function DiscoverList({ t, controller, listing, sources, language, selected, favorites, resolveText, queryDraft, filterText, sort, category, labels }) {
-  if (sources.status === "loading" && listing === null) return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SkeletonRows, {});
-  if (sources.status === "error") {
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+  if (sources.status === "unavailable") {
+    const restart = sources.error?.kind === "restart";
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
       EmptyState,
       {
-        icon: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconAlert, { size: 22 }),
+        icon: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconAlert, { size: 22 }),
+        title: t("marketUnavailableTitle"),
+        body: restart ? t("marketRestart") : sources.error?.kind === "service" ? sources.error.message : t("marketUnavailableBody"),
+        action: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-btn atlas-btn-primary", onClick: () => {
+          void controller.enableMarket();
+        }, disabled: sources.enabling, children: sources.enabling ? t("enablingMarket") : t("enableMarket") })
+      }
+    );
+  }
+  if (sources.status === "loading" && listing === null) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SkeletonRows, {});
+  if (sources.status === "error") {
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+      EmptyState,
+      {
+        icon: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconAlert, { size: 22 }),
         title: t("indexError"),
         body: sources.error?.message ?? t("errorFetchFailed"),
-        action: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-btn atlas-btn-primary", onClick: () => {
+        action: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-btn atlas-btn-primary", onClick: () => {
           void controller.loadSources();
         }, children: t("retry") })
       }
     );
   }
   if (sources.selected === null) {
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
       EmptyState,
       {
-        icon: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(AtlasGlyph, { size: 30 }),
+        icon: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(AtlasGlyph, { size: 30 }),
         title: t("catalogEmpty"),
         body: t("catalogEmptyBody"),
-        action: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-empty-buttons", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-primary", onClick: () => {
+        action: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-empty-buttons", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-primary", onClick: () => {
             void controller.addCommunitySource();
           }, disabled: sources.status !== "ready" || sources.saving, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconPlus, { size: 13 }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconPlus, { size: 13 }),
             t("addCommunity")
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-btn", onClick: () => {
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-btn", onClick: () => {
             controller.openSources();
           }, children: t("addSource") })
         ] })
       }
     );
   }
-  if (listing === null) return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SkeletonRows, {});
-  if (listing.status === "loading" && listing.entries.length === 0) return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SkeletonRows, {});
+  if (listing === null) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SkeletonRows, {});
+  if (listing.status === "loading" && listing.entries.length === 0) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SkeletonRows, {});
   if (listing.failure !== null) {
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-list-error", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-error-box", role: "alert", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconAlert, { size: 15 }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: listing.failure.message ?? t("errorFetchFailed") })
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-list-error", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-error-box", role: "alert", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconAlert, { size: 15 }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: listing.failure.message ?? t("errorFetchFailed") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-btn", onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-btn", onClick: () => {
         controller.retryListing();
       }, children: t("retry") })
     ] });
   }
   if (listing.total === 0) {
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
       EmptyState,
       {
-        icon: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconSearch, { size: 22 }),
+        icon: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconSearch, { size: 22 }),
         title: t("noResults"),
         body: t("noResultsBody"),
-        action: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-btn", onClick: () => {
+        action: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-btn", onClick: () => {
           controller.clearFilters();
         }, children: t("clearFilters") })
       }
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-    listing.status === "loading" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-progress", "aria-hidden": "true" }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("ul", { className: "atlas-rows", "aria-busy": listing.status === "loading", children: listing.entries.map((entry) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(MarketRow, { t, controller, entry, listing, language, selected, favorites, resolveText }, entry.name)) }),
-    listing.nextOffset === null ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "atlas-load-more", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "atlas-btn", onClick: () => {
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+    listing.status === "loading" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-progress", "aria-hidden": "true" }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("ul", { className: "atlas-rows", "aria-busy": listing.status === "loading", children: listing.entries.map((entry) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(MarketRow, { t, controller, entry, listing, language, selected, favorites, resolveText }, entry.name)) }),
+    listing.nextOffset === null ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "atlas-load-more", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "atlas-btn", onClick: () => {
       void controller.loadMore();
     }, disabled: listing.status !== "ready", children: [
-      listing.status === "more" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-spinner", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconChevronDown, { size: 13 }),
+      listing.status === "more" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-spinner", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconChevronDown, { size: 13 }),
       listing.status === "more" ? t("loadingMore") : t("loadMore")
     ] }) })
   ] });
 }
 function InstalledList({ t, controller, profile, updates, busy, language, selected, favorites, resolveText, filterText, profileGroup, setProfileGroup }) {
-  const deferred = (0, import_react6.useDeferredValue)(filterText);
-  const groups = (0, import_react6.useMemo)(() => {
+  const deferred = (0, import_react7.useDeferredValue)(filterText);
+  const groups = (0, import_react7.useMemo)(() => {
     const query = deferred.trim().toLowerCase();
     const matches = profile.bundles.filter((bundle) => {
       if (!isListableBundle(bundle)) return false;
@@ -3745,28 +3997,28 @@ function InstalledList({ t, controller, profile, updates, busy, language, select
     }
     return buckets;
   }, [profile.bundles, profileGroup, deferred, resolveText]);
-  if (profile.status === "loading" && profile.bundles.filter(isListableBundle).length === 0) return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SkeletonRows, {});
+  if (profile.status === "loading" && profile.bundles.filter(isListableBundle).length === 0) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SkeletonRows, {});
   if (profile.status === "error") {
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
       EmptyState,
       {
-        icon: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconAlert, { size: 22 }),
+        icon: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconAlert, { size: 22 }),
         title: t("profileError"),
         body: profile.error?.message ?? t("errorUnknown"),
-        action: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-btn atlas-btn-primary", onClick: () => {
+        action: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-btn atlas-btn-primary", onClick: () => {
           void controller.loadProfile();
         }, children: t("retry") })
       }
     );
   }
   if (profile.bundles.filter(isListableBundle).length === 0) {
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
       EmptyState,
       {
-        icon: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(AtlasGlyph, { size: 30 }),
+        icon: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(AtlasGlyph, { size: 30 }),
         title: t("noInstalled"),
         body: t("noInstalledBody"),
-        action: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-btn atlas-btn-primary", onClick: () => {
+        action: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-btn atlas-btn-primary", onClick: () => {
           controller.setLens("discover");
         }, children: t("lensDiscover") })
       }
@@ -3774,34 +4026,34 @@ function InstalledList({ t, controller, profile, updates, busy, language, select
   }
   const total = Object.values(groups).reduce((sum, items) => sum + items.length, 0);
   if (total === 0) {
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
       EmptyState,
       {
-        icon: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconSearch, { size: 22 }),
+        icon: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconSearch, { size: 22 }),
         title: t("noResults"),
         body: t("noResultsBody"),
-        action: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-btn", onClick: () => {
+        action: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-btn", onClick: () => {
           controller.setFilterText("");
           setProfileGroup("all");
         }, children: t("clearFilters") })
       }
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "atlas-groups", children: ["active", "inactive", "available", "problems"].map((group) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "atlas-groups", children: ["active", "inactive", "available", "problems"].map((group) => {
     const items = groups[group];
     if (items.length === 0) return null;
     const title = group === "active" ? t("groupActive") : group === "inactive" ? t("groupInactive") : group === "available" ? t("groupAvailable") : t("groupProblems");
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "atlas-group", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("h3", { className: "atlas-group-title", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "atlas-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("h3", { className: "atlas-group-title", children: [
         title,
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: items.length })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: items.length })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("ul", { className: "atlas-rows", children: items.map((bundle) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(BundleRow, { t, controller, bundle, updates, busy, selected, language, favorites, resolveText }, bundle.name)) })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("ul", { className: "atlas-rows", children: items.map((bundle) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(BundleRow, { t, controller, bundle, updates, busy, selected, language, favorites, resolveText }, bundle.name)) })
     ] }, group);
   }) });
 }
 function UpdatesList({ t, controller, profile, updates, language, selected, resolveText, filterText }) {
-  const deferred = (0, import_react6.useDeferredValue)(filterText);
+  const deferred = (0, import_react7.useDeferredValue)(filterText);
   const targets = controller.updateTargets();
   const items = updates.items;
   const query = deferred.trim().toLowerCase();
@@ -3818,50 +4070,50 @@ function UpdatesList({ t, controller, profile, updates, language, selected, reso
     return true;
   });
   if (updates.status === "error") {
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
       EmptyState,
       {
-        icon: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconAlert, { size: 22 }),
+        icon: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconAlert, { size: 22 }),
         title: t("updatesUnavailable"),
         body: updates.error?.message ?? t("errorUnknown"),
-        action: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-btn atlas-btn-primary", onClick: () => {
+        action: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-btn atlas-btn-primary", onClick: () => {
           void controller.checkUpdates();
         }, children: t("retry") })
       }
     );
   }
-  if (updates.status === "loading" && Object.keys(items).length === 0) return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SkeletonRows, {});
+  if (updates.status === "loading" && Object.keys(items).length === 0) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SkeletonRows, {});
   if (targets.length === 0) {
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(EmptyState, { icon: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconDownload, { size: 22 }), title: t("noUpdateTargets"), body: t("gitUpdateHint") });
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(EmptyState, { icon: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconDownload, { size: 22 }), title: t("noUpdateTargets"), body: t("gitUpdateHint") });
   }
   if (withUpdates.length === 0 && failures.length === 0 && updates.status === "ready") {
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
       EmptyState,
       {
-        icon: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconStar, { size: 22, filled: true }),
+        icon: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconStar, { size: 22, filled: true }),
         title: t("updatesEmpty"),
         body: t("updatesEmptyBody", { count: String(updates.checkedCount ?? targets.length) }),
-        action: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "atlas-btn", onClick: () => {
+        action: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-btn", onClick: () => {
           void controller.checkUpdates();
         }, children: t("checkUpdates") })
       }
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-groups", children: [
-    withUpdates.length === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "atlas-group", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { className: "atlas-group-title", children: t("updateAvailable", { count: withUpdates.length }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("ul", { className: "atlas-rows", children: withUpdates.map((bundle) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(UpdateRow, { t, controller, bundle, item: items[bundle.name], selected, language, resolveText }, bundle.name)) })
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-groups", children: [
+    withUpdates.length === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "atlas-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { className: "atlas-group-title", children: t("updateAvailable", { count: withUpdates.length }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("ul", { className: "atlas-rows", children: withUpdates.map((bundle) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(UpdateRow, { t, controller, bundle, item: items[bundle.name], selected, language, resolveText }, bundle.name)) })
     ] }),
-    failures.length === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "atlas-group", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("h3", { className: "atlas-group-title", children: [
+    failures.length === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "atlas-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("h3", { className: "atlas-group-title", children: [
         t("updateCheckFailed"),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: failures.length })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: failures.length })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("ul", { className: "atlas-rows", children: failures.map((bundle) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("li", { className: "atlas-row atlas-row-error", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-row-main atlas-row-main-static", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(PluginIcon, { src: bundle.meta?.icon, title: bundleTitle(bundle, resolveText) }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-row-text", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-row-title", children: bundleTitle(bundle, resolveText) }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-row-desc", children: items[bundle.name]?.failure?.message ?? t("errorUnknown") })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("ul", { className: "atlas-rows", children: failures.map((bundle) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("li", { className: "atlas-row atlas-row-error", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-row-main atlas-row-main-static", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PluginIcon, { src: bundle.meta?.icon, title: bundleTitle(bundle, resolveText) }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-row-text", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-row-title", children: bundleTitle(bundle, resolveText) }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-row-desc", children: items[bundle.name]?.failure?.message ?? t("errorUnknown") })
         ] })
       ] }) }, bundle.name)) })
     ] })
@@ -3880,8 +4132,8 @@ function ListPane({ t, controller, lens, sources, listing, profile, updates, bus
     rows[next]?.focus();
   };
   const resultCount = lens === "discover" ? listing?.total ?? 0 : lens === "installed" ? installedCount : Object.values(updates.items).filter((item) => item.status === "listed").length;
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("main", { className: "atlas-list-pane", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("main", { className: "atlas-list-pane", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
       ListHead,
       {
         t,
@@ -3897,31 +4149,32 @@ function ListPane({ t, controller, lens, sources, listing, profile, updates, bus
         resultCount
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "atlas-list-scroll", onKeyDown: onListKeyDown, children: lens === "discover" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(DiscoverList, { t, controller, listing, sources, language, selected, favorites, resolveText, queryDraft, filterText, sort, category, labels }) : lens === "installed" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(InstalledList, { t, controller, profile, updates, busy, language, selected, favorites, resolveText, filterText, profileGroup, setProfileGroup }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(UpdatesList, { t, controller, profile, updates, language, selected, resolveText, filterText }) })
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "atlas-list-scroll", onKeyDown: onListKeyDown, children: lens === "discover" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(DiscoverList, { t, controller, listing, sources, language, selected, favorites, resolveText, queryDraft, filterText, sort, category, labels }) : lens === "installed" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(InstalledList, { t, controller, profile, updates, busy, language, selected, favorites, resolveText, filterText, profileGroup, setProfileGroup }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(UpdatesList, { t, controller, profile, updates, language, selected, resolveText, filterText }) })
   ] });
 }
-function Statusbar({ t, lens, listing, profile, updates, sources, resolveText, language }) {
+function Statusbar({ t, lens, listing, profile, updates, sources, resolveText, language, onDiagnostics }) {
   const listable = profile.bundles.filter(isListableBundle);
   const installed = listable.filter((bundle) => bundle.installed).length;
   const active = listable.filter((bundle) => bundleStatus(bundle) === "active").length;
   const updateCount = Object.values(updates.items).filter((item) => item.status === "listed").length;
   const selectedIndex = sources.indexes.find((index) => index.url === sources.selected);
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("footer", { className: "atlas-statusbar", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-status-left", children: lens === "discover" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("resultsCount", { count: listing?.total ?? 0 }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-status-sep", children: "\xB7" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("profileCount", { installed, active }) }),
-      updateCount === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-status-sep", children: "\xB7" }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("updateAvailable", { count: updateCount }) })
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("footer", { className: "atlas-statusbar", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-status-left", children: lens === "discover" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("resultsCount", { count: listing?.total ?? 0 }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-status-sep", children: "\xB7" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("profileCount", { installed, active }) }),
+      updateCount === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-status-sep", children: "\xB7" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("updateAvailable", { count: updateCount }) })
       ] })
-    ] }) : lens === "installed" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("profileCount", { installed, active }) }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("updateAvailable", { count: updateCount }) }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "atlas-status-right", children: [
-      lens === "discover" && listing?.fetchedAt !== void 0 && listing?.fetchedAt !== null ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("lastUpdated", { when: formatRelative(listing.fetchedAt, language) }) }) : null,
-      lens === "updates" && updates.checkedAt !== null ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("checkedAt", { when: formatRelative(updates.checkedAt, language) }) }) : null,
-      lens === "installed" || selectedIndex === void 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-status-source", children: resolveText(selectedIndex.title ?? selectedIndex.url) }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "atlas-status-dot", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("managedBy") })
+    ] }) : lens === "installed" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("profileCount", { installed, active }) }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("updateAvailable", { count: updateCount }) }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "atlas-status-right", children: [
+      lens === "discover" && listing?.fetchedAt !== void 0 && listing?.fetchedAt !== null ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("lastUpdated", { when: formatRelative(listing.fetchedAt, language) }) }) : null,
+      lens === "updates" && updates.checkedAt !== null ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("checkedAt", { when: formatRelative(updates.checkedAt, language) }) }) : null,
+      lens === "installed" || selectedIndex === void 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-status-source", children: resolveText(selectedIndex.title ?? selectedIndex.url) }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-status-diagnostics", onClick: onDiagnostics, children: t("diagnostics") }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-status-dot", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("managedBy") })
     ] })
   ] });
 }
@@ -3948,21 +4201,22 @@ function AtlasPanel(props) {
   const preferences = props.useAtlas((state) => state.preferences);
   const busy = props.useAtlas((state) => state.busy);
   const details = props.useAtlas((state) => state.details);
-  const updateCount = (0, import_react6.useMemo)(() => Object.values(updates.items).filter((item) => item.status === "listed").length, [updates.items]);
+  const updateCount = (0, import_react7.useMemo)(() => Object.values(updates.items).filter((item) => item.status === "listed").length, [updates.items]);
   const language = props.useLocale((state) => state.active);
-  const [profileGroup, setProfileGroup] = (0, import_react6.useState)("all");
+  const [profileGroup, setProfileGroup] = (0, import_react7.useState)("all");
+  const [diagnosticsOpen, setDiagnosticsOpen] = (0, import_react7.useState)(false);
   const hasUpdate = update !== null;
-  (0, import_react6.useEffect)(() => {
+  (0, import_react7.useEffect)(() => {
     controller.boot();
   }, [controller]);
-  (0, import_react6.useEffect)(() => {
+  (0, import_react7.useEffect)(() => {
     if (lens !== "installed" && profileGroup !== "all") setProfileGroup("all");
   }, [lens, profileGroup]);
-  (0, import_react6.useEffect)(() => {
+  (0, import_react7.useEffect)(() => {
     if (selected === null) return;
     controller.ensureDetail(selected.kind, selected.name, language);
   }, [controller, selected, language, listing?.fetchedAt, profile.bundles]);
-  (0, import_react6.useEffect)(() => {
+  (0, import_react7.useEffect)(() => {
     const onKey = (event) => {
       if (event.key !== "Escape") return;
       if (paletteOpen || sourcesOpen || installOpen || hasUpdate) return;
@@ -3977,7 +4231,7 @@ function AtlasPanel(props) {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [paletteOpen, sourcesOpen, installOpen, hasUpdate, railOpen, inspectorOpen, controller]);
-  (0, import_react6.useEffect)(() => {
+  (0, import_react7.useEffect)(() => {
     if (!inspectorOpen) return void 0;
     const narrow = typeof window.matchMedia === "function" && window.matchMedia("(max-width: 1140px)").matches;
     if (!narrow || installOpen || hasUpdate) return void 0;
@@ -3986,7 +4240,7 @@ function AtlasPanel(props) {
     });
     return () => cancelAnimationFrame(frame);
   }, [inspectorOpen, selected, installOpen, hasUpdate]);
-  (0, import_react6.useEffect)(() => {
+  (0, import_react7.useEffect)(() => {
     if (!railOpen) return void 0;
     const narrow = typeof window.matchMedia === "function" && window.matchMedia("(max-width: 880px)").matches;
     if (!narrow) return void 0;
@@ -3995,14 +4249,14 @@ function AtlasPanel(props) {
     });
     return () => cancelAnimationFrame(frame);
   }, [railOpen]);
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-root", "data-atlas-root": true, "data-rail-open": railOpen ? "true" : void 0, "data-inspector-open": inspectorOpen ? "true" : void 0, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Topbar, { t, controller, lens, listing, profile, updates, updateCount, install, railOpen }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas-workspace", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "atlas-backdrop", "aria-hidden": "true", onClick: () => {
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-root", "data-atlas-root": true, "data-rail-open": railOpen ? "true" : void 0, "data-inspector-open": inspectorOpen ? "true" : void 0, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Topbar, { t, controller, lens, listing, profile, updates, updateCount, install, railOpen }),
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-workspace", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "atlas-backdrop", "aria-hidden": "true", onClick: () => {
         controller.toggleRail(false);
         controller.closeInspector();
       } }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         Rail,
         {
           t,
@@ -4019,7 +4273,7 @@ function AtlasPanel(props) {
           setProfileGroup
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         ListPane,
         {
           t,
@@ -4043,7 +4297,7 @@ function AtlasPanel(props) {
           setProfileGroup
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         AtlasInspector,
         {
           t,
@@ -4068,30 +4322,31 @@ function AtlasPanel(props) {
         }
       )
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Statusbar, { t, lens, listing, profile, updates, sources, resolveText, language }),
-    paletteOpen ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(AtlasPalette, { t, controller, listing, profile, preferences, resolveText, language }) : null,
-    sourcesOpen ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SourcesDialog, { t, controller, sources, resolveText }) : null
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Statusbar, { t, lens, listing, profile, updates, sources, resolveText, language, onDiagnostics: () => setDiagnosticsOpen(true) }),
+    paletteOpen ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(AtlasPalette, { t, controller, listing, profile, preferences, resolveText, language }) : null,
+    sourcesOpen ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SourcesDialog, { t, controller, sources, resolveText }) : null,
+    diagnosticsOpen ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(DiagnosticsDialog, { t, controller, sources, onClose: () => setDiagnosticsOpen(false) }) : null
   ] });
 }
 function AtlasPanelIcon({ size = 18, active = false }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(AtlasGlyph, { size, active });
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(AtlasGlyph, { size, active });
 }
 
 // src/client/toast.jsx
-var import_react7 = require("react");
-var import_jsx_runtime7 = require("react/jsx-runtime");
+var import_react8 = require("react");
+var import_jsx_runtime8 = require("react/jsx-runtime");
 var ACTIVE = ["starting", "running", "applying", "cancelling"];
 function toneIcon(tone) {
-  if (tone === "success") return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconCheck, { size: 14 });
-  if (tone === "error") return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconAlert, { size: 14 });
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconInfo, { size: 14 });
+  if (tone === "success") return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(IconCheck, { size: 14 });
+  if (tone === "error") return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(IconAlert, { size: 14 });
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(IconInfo, { size: 14 });
 }
 function AtlasToast({ t, controller, useAtlas }) {
   const toast = useAtlas((state) => state.toast);
   const install = useAtlas((state) => state.install);
   const installOpen = useAtlas((state) => state.installOpen);
   const activeInstall = install !== null && ACTIVE.includes(install.phase) ? install : null;
-  (0, import_react7.useEffect)(() => {
+  (0, import_react8.useEffect)(() => {
     if (toast === null || toast.tone !== "success") return void 0;
     const timer = setTimeout(() => {
       controller.dismissToast();
@@ -4106,40 +4361,103 @@ function AtlasToast({ t, controller, useAtlas }) {
     const name = activeInstall.subject?.title === void 0 ? activeInstall.subject?.name ?? "" : controller.resolveText(activeInstall.subject.title);
     const phase = activeInstall.phase === "applying" ? t("installPhaseApplying") : activeInstall.phase === "cancelling" ? t("installPhaseCancelling") : t("installPhaseInstalling");
     announcement = `${t("toastInstalling", { name })} ${phase}`;
-    card = /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-toast", "data-tone": "progress", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-toast-icon", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-spinner", "aria-hidden": "true" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-toast-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-toast-title", children: t("toastInstalling", { name }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-toast-detail", children: phase })
+    card = /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "atlas-toast", "data-tone": "progress", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "atlas-toast-icon", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "atlas-spinner", "aria-hidden": "true" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "atlas-toast-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "atlas-toast-title", children: t("toastInstalling", { name }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "atlas-toast-detail", children: phase })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-toast-action", onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "atlas-toast-action", onClick: () => {
         controller.openInstall();
       }, children: t("toastAction") })
     ] });
   } else if (toast !== null) {
     announcement = t(toast.textKey, toast.params);
-    card = /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-toast", "data-tone": toast.tone, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-toast-icon", children: toneIcon(toast.tone) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-toast-text", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-toast-title", children: t(toast.textKey, toast.params) }),
-        toast.detail === null || toast.detail === void 0 || toast.detail === "" ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-toast-detail", children: toast.detail }),
-        toast.hint === "restart" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-toast-detail", children: t("toastRestart") }) : null,
-        toast.hint === "overridden" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-toast-detail", children: t("overriddenHint") }) : null
+    card = /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "atlas-toast", "data-tone": toast.tone, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "atlas-toast-icon", children: toneIcon(toast.tone) }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "atlas-toast-text", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "atlas-toast-title", children: t(toast.textKey, toast.params) }),
+        toast.detail === null || toast.detail === void 0 || toast.detail === "" ? null : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "atlas-toast-detail", children: toast.detail }),
+        toast.hint === "restart" ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "atlas-toast-detail", children: t("toastRestart") }) : null,
+        toast.hint === "overridden" ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "atlas-toast-detail", children: t("overriddenHint") }) : null
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-toast-controls", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-toast-action", onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "atlas-toast-controls", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "atlas-toast-action", onClick: () => {
           controller.openToast();
         }, children: t("toastAction") }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "atlas-toast-close", "aria-label": t("toastDismiss"), onClick: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "atlas-toast-close", "aria-label": t("toastDismiss"), onClick: () => {
           controller.dismissToast();
-        }, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(IconClose, { size: 11 }) })
+        }, children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(IconClose, { size: 11 }) })
       ] })
     ] });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "atlas-toast-layer", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "atlas-sr-only", role: "status", "aria-live": "polite", children: announcement }),
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "atlas-toast-layer", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "atlas-sr-only", role: "status", "aria-live": "polite", children: announcement }),
     card
   ] });
+}
+
+// src/client/boundary.jsx
+var import_react9 = __toESM(require("react"), 1);
+var import_jsx_runtime9 = require("react/jsx-runtime");
+var AtlasBoundary = class extends import_react9.default.Component {
+  state = { error: null, info: null, copied: false };
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  componentDidCatch(error, info) {
+    this.setState({ info });
+    console.error("[plugin-atlas] workbench crashed", error, info);
+  }
+  retry = () => {
+    this.setState({ error: null, info: null, copied: false });
+  };
+  copy = async () => {
+    const copied = await copyText(JSON.stringify(this.report(), null, 2));
+    if (!copied) return;
+    this.setState({ copied: true });
+    setTimeout(() => {
+      if (!this.unmounted) this.setState({ copied: false });
+    }, 1600);
+  };
+  componentWillUnmount() {
+    this.unmounted = true;
+  }
+  report() {
+    const { error, info } = this.state;
+    return {
+      plugin: PLUGIN_ID,
+      version: VERSION,
+      message: String(error?.message ?? error ?? "unknown error"),
+      stack: String(error?.stack ?? ""),
+      componentStack: String(info?.componentStack ?? ""),
+      location: typeof window === "undefined" ? "" : window.location.href,
+      userAgent: typeof navigator === "undefined" ? "" : navigator.userAgent
+    };
+  }
+  render() {
+    if (this.state.error === null) return this.props.children;
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(CrashFallback, { t: this.props.t, report: this.report(), copied: this.state.copied, onRetry: this.retry, onCopy: this.copy });
+  }
+};
+function CrashFallback({ t, report, copied, onRetry, onCopy }) {
+  const label = (key) => typeof t === "function" ? t(key) : key;
+  const details = [report.stack, report.componentStack].filter(Boolean).join("\n\n").slice(0, 6e3);
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "atlas-root", "data-atlas-crash": "true", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "atlas-crash", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "atlas-crash-card", role: "alert", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "atlas-crash-icon", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(AtlasGlyph, { size: 22 }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h1", { className: "atlas-crash-title", children: label("crashTitle") }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "atlas-crash-body", children: label("crashBody") }),
+    details === "" ? null : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("pre", { className: "atlas-crash-stack", children: details }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "atlas-crash-actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "atlas-btn atlas-btn-primary", onClick: onRetry, children: label("retry") }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "atlas-btn", onClick: onCopy, children: copied ? label("copied") : label("copyDiagnostics") })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("p", { className: "atlas-crash-meta", children: [
+      PLUGIN_ID,
+      " \xB7 v",
+      VERSION
+    ] })
+  ] }) }) });
 }
 
 // src/client/locale.js
@@ -4149,6 +4467,18 @@ var en = {
   openWorkbench: "Open workbench",
   openWorkbenchTitle: "Open the Plugin Atlas workbench",
   openWorkbenchBody: "Discover, install, and manage plugins in one three-pane workspace.",
+  diagnostics: "Diagnostics",
+  diagnosticsTitle: "Plugin Atlas diagnostics",
+  diagnosticsBody: "A read-only snapshot of the panel, services, sources, and last read.",
+  retryLoad: "Reload data",
+  copyDiagnostics: "Copy diagnostics",
+  marketUnavailableTitle: "Custom plugin indexes is not enabled",
+  marketUnavailableBody: "Plugin Atlas uses the official plugin market. Enable Custom plugin indexes to browse connected catalogs; installed plugins still work.",
+  enableMarket: "Enable and retry",
+  enablingMarket: "Enabling\u2026",
+  marketRestart: "Enabled. If Discover is still empty, restart DSH once.",
+  crashTitle: "The workbench failed to load",
+  crashBody: "An unexpected error stopped this panel. Retry, or copy diagnostics and report it.",
   title: "Plugin Atlas",
   subtitle: "One calm place for every plugin.",
   lensDiscover: "Discover",
@@ -4419,6 +4749,18 @@ var zh = {
   openWorkbench: "\u6253\u5F00\u5DE5\u4F5C\u53F0",
   openWorkbenchTitle: "\u6253\u5F00\u63D2\u4EF6\u56FE\u8C31\u5DE5\u4F5C\u53F0",
   openWorkbenchBody: "\u5728\u4E00\u4E2A\u4E09\u680F\u5DE5\u4F5C\u53F0\u91CC\u53D1\u73B0\u3001\u5B89\u88C5\u5E76\u7BA1\u7406\u63D2\u4EF6\u3002",
+  diagnostics: "\u8BCA\u65AD",
+  diagnosticsTitle: "\u63D2\u4EF6\u56FE\u8C31\u8BCA\u65AD",
+  diagnosticsBody: "\u9762\u677F\u3001\u670D\u52A1\u3001\u7D22\u5F15\u6E90\u548C\u6700\u8FD1\u4E00\u6B21\u8BFB\u53D6\u7684\u53EA\u8BFB\u5FEB\u7167\u3002",
+  retryLoad: "\u91CD\u65B0\u8BFB\u53D6",
+  copyDiagnostics: "\u590D\u5236\u8BCA\u65AD",
+  marketUnavailableTitle: "\u672A\u542F\u7528\u81EA\u5B9A\u4E49\u63D2\u4EF6\u7D22\u5F15",
+  marketUnavailableBody: "\u63D2\u4EF6\u56FE\u8C31\u4F7F\u7528\u5B98\u65B9\u63D2\u4EF6\u5E02\u573A\u3002\u542F\u7528 Custom plugin indexes \u540E\u5373\u53EF\u6D4F\u89C8\u5DF2\u8FDE\u63A5\u7684\u76EE\u5F55\uFF1B\u5DF2\u5B89\u88C5\u63D2\u4EF6\u4E0D\u53D7\u5F71\u54CD\u3002",
+  enableMarket: "\u542F\u7528\u5E76\u91CD\u8BD5",
+  enablingMarket: "\u542F\u7528\u4E2D\u2026",
+  marketRestart: "\u5DF2\u542F\u7528\u3002\u5982\u679C Discover \u4ECD\u4E3A\u7A7A\uFF0C\u8BF7\u91CD\u542F\u4E00\u6B21 DSH\u3002",
+  crashTitle: "\u5DE5\u4F5C\u53F0\u52A0\u8F7D\u5931\u8D25",
+  crashBody: "\u9762\u677F\u9047\u5230\u610F\u5916\u9519\u8BEF\u3002\u53EF\u4EE5\u91CD\u8BD5\uFF0C\u6216\u590D\u5236\u8BCA\u65AD\u4FE1\u606F\u53CD\u9988\u3002",
   title: "\u63D2\u4EF6\u56FE\u8C31",
   subtitle: "\u4E00\u4E2A\u5B89\u9759\u7684\u5730\u65B9\uFF0C\u7BA1\u597D\u6240\u6709\u63D2\u4EF6\u3002",
   lensDiscover: "\u53D1\u73B0",
@@ -4686,26 +5028,29 @@ var zh = {
 };
 
 // src/client/index.jsx
-var import_jsx_runtime8 = require("react/jsx-runtime");
-var inject = ["slots", "locale", "remote", "remote.pluginManager", "remote.pluginMarket", "layout", "remoteAccess"];
+var import_jsx_runtime10 = require("react/jsx-runtime");
+var inject = ["slots", "locale", "remote", "remote.pluginManager", "layout", "remoteAccess"];
+function AtlasPanelEntry(props) {
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(AtlasBoundary, { t: props.t, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(AtlasPanel, { ...props }) });
+}
 function OpenWorkbenchButton({ t, subject, open }) {
   if (subject?.pkg?.name !== "dsh-plugin-atlas") return null;
   if (subject.kind !== "bundle" && subject.kind !== "row") return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-sm", onClick: open, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(AtlasGlyph, { size: 13 }),
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-sm", onClick: open, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(AtlasGlyph, { size: 13 }),
     t("openWorkbench")
   ] });
 }
 function OpenWorkbenchSection({ t, subject, open }) {
   if (subject?.pkg?.name !== "dsh-plugin-atlas") return null;
   if (subject.kind !== "bundle" && subject.kind !== "row") return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { className: "atlas-detail-section atlas-open-workbench", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "atlas-open-workbench-text", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { className: "atlas-open-workbench-title", children: t("openWorkbenchTitle") }),
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "atlas-open-workbench-body", children: t("openWorkbenchBody") })
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "atlas-detail-section atlas-open-workbench", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "atlas-open-workbench-text", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { className: "atlas-open-workbench-title", children: t("openWorkbenchTitle") }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "atlas-open-workbench-body", children: t("openWorkbenchBody") })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-primary", onClick: open, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(AtlasGlyph, { size: 14 }),
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("button", { type: "button", className: "atlas-btn atlas-btn-primary", onClick: open, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(AtlasGlyph, { size: 14 }),
       t("openWorkbench")
     ] })
   ] });
@@ -4781,7 +5126,7 @@ function apply(ctx) {
       key: PANEL_ID,
       locale: NS,
       inject: face
-    }, AtlasPanel));
+    }, AtlasPanelEntry));
     yield ctx.slots.inject("sidebar.panellist", () => ctx.slots.register({
       name: "sidebar.panellist",
       id: PANEL_ID,

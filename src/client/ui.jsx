@@ -5,6 +5,7 @@ import { AtlasGlyph, AtlasMark, IconAlert, IconChevronDown, IconClose, IconDownl
 import { AtlasInspector } from './inspector.jsx'
 import { AtlasPalette } from './palette.jsx'
 import { SourcesDialog } from './sources.jsx'
+import { DiagnosticsDialog } from './diagnostics.jsx'
 import { PluginIcon, Switch, Tag } from './common.jsx'
 import {
   bundleDescription, bundleHaystack, bundleStatus, bundleTitle, entryDescription, entryHaystack, entryTitle, isListableBundle,
@@ -539,6 +540,21 @@ function ListHead({ t, controller, lens, listing, queryDraft, filterText, sort, 
 }
 
 function DiscoverList({ t, controller, listing, sources, language, selected, favorites, resolveText, queryDraft, filterText, sort, category, labels }) {
+  if (sources.status === 'unavailable') {
+    const restart = sources.error?.kind === 'restart'
+    return (
+      <EmptyState
+        icon={<IconAlert size={22} />}
+        title={t('marketUnavailableTitle')}
+        body={restart ? t('marketRestart') : sources.error?.kind === 'service' ? sources.error.message : t('marketUnavailableBody')}
+        action={(
+          <button type="button" className="atlas-btn atlas-btn-primary" onClick={() => { void controller.enableMarket() }} disabled={sources.enabling}>
+            {sources.enabling ? t('enablingMarket') : t('enableMarket')}
+          </button>
+        )}
+      />
+    )
+  }
   if (sources.status === 'loading' && listing === null) return <SkeletonRows />
   if (sources.status === 'error') {
     return (
@@ -801,7 +817,7 @@ function ListPane({ t, controller, lens, sources, listing, profile, updates, bus
   )
 }
 
-function Statusbar({ t, lens, listing, profile, updates, sources, resolveText, language }) {
+function Statusbar({ t, lens, listing, profile, updates, sources, resolveText, language, onDiagnostics }) {
   const listable = profile.bundles.filter(isListableBundle)
   const installed = listable.filter(bundle => bundle.installed).length
   const active = listable.filter(bundle => bundleStatus(bundle) === 'active').length
@@ -829,6 +845,7 @@ function Statusbar({ t, lens, listing, profile, updates, sources, resolveText, l
         ) : null}
         {lens === 'updates' && updates.checkedAt !== null ? <span>{t('checkedAt', { when: formatRelative(updates.checkedAt, language) })}</span> : null}
         {lens === 'installed' || selectedIndex === undefined ? null : <span className="atlas-status-source">{resolveText(selectedIndex.title ?? selectedIndex.url)}</span>}
+        <button type="button" className="atlas-status-diagnostics" onClick={onDiagnostics}>{t('diagnostics')}</button>
         <span className="atlas-status-dot" aria-hidden="true" />
         <span>{t('managedBy')}</span>
       </span>
@@ -867,6 +884,7 @@ export function AtlasPanel(props) {
   const updateCount = useMemo(() => Object.values(updates.items).filter(item => item.status === 'listed').length, [updates.items])
   const language = props.useLocale(state => state.active)
   const [profileGroup, setProfileGroup] = useState('all')
+  const [diagnosticsOpen, setDiagnosticsOpen] = useState(false)
   const hasUpdate = update !== null
 
   useEffect(() => { controller.boot() }, [controller])
@@ -932,9 +950,10 @@ export function AtlasPanel(props) {
           preferences={preferences} details={details} onClose={() => { controller.closeInspector() }} busy={busy}
         />
       </div>
-      <Statusbar t={t} lens={lens} listing={listing} profile={profile} updates={updates} sources={sources} resolveText={resolveText} language={language} />
+      <Statusbar t={t} lens={lens} listing={listing} profile={profile} updates={updates} sources={sources} resolveText={resolveText} language={language} onDiagnostics={() => setDiagnosticsOpen(true)} />
       {paletteOpen ? <AtlasPalette t={t} controller={controller} listing={listing} profile={profile} preferences={preferences} resolveText={resolveText} language={language} /> : null}
       {sourcesOpen ? <SourcesDialog t={t} controller={controller} sources={sources} resolveText={resolveText} /> : null}
+      {diagnosticsOpen ? <DiagnosticsDialog t={t} controller={controller} sources={sources} onClose={() => setDiagnosticsOpen(false)} /> : null}
     </div>
   )
 }

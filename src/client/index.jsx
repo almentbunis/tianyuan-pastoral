@@ -12,10 +12,20 @@ import styles from './styles.css'
 import { AtlasPanel, AtlasPanelIcon } from './ui.jsx'
 import { AtlasGlyph } from './icons.jsx'
 import { AtlasToast } from './toast.jsx'
+import { AtlasBoundary } from './boundary.jsx'
 import { AtlasController, PANEL_ID } from './store.js'
 import { NS, en, zh } from './locale.js'
 
-export const inject = ['slots', 'locale', 'remote', 'remote.pluginManager', 'remote.pluginMarket', 'layout', 'remoteAccess']
+export const inject = ['slots', 'locale', 'remote', 'remote.pluginManager', 'layout', 'remoteAccess']
+
+/** The main panel always explains a render failure instead of leaving a blank slot. */
+function AtlasPanelEntry(props) {
+  return (
+    <AtlasBoundary t={props.t}>
+      <AtlasPanel {...props} />
+    </AtlasBoundary>
+  )
+}
 
 /** A detail-page action that appears only for this bundle or one of its rows. */
 function OpenWorkbenchButton({ t, subject, open }) {
@@ -117,7 +127,7 @@ export function apply(ctx) {
       key: PANEL_ID,
       locale: NS,
       inject: face,
-    }, AtlasPanel))
+    }, AtlasPanelEntry))
 
     yield ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
       name: 'sidebar.panellist',

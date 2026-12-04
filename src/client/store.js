@@ -8,6 +8,8 @@
  * panels keeps a search, an install, or an update alive.
  */
 
+import { MARKET_BUNDLE, PLUGIN_ID, VERSION } from './meta.js'
+
 export const PANEL_ID = 'atlas'
 export const DEFAULT_COMMUNITY_INDEX = 'https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json'
 
@@ -20,7 +22,7 @@ const SEARCH_DELAY_MS = 260
 const INITIAL = Object.freeze({
   booted: false,
   lens: 'discover',
-  sources: { status: 'idle', indexes: [], selected: null, error: null, saving: false },
+  sources: { status: 'idle', indexes: [], selected: null, error: null, saving: false, enabling: false },
   listing: null,
   queryDraft: '',
   filterText: '',
@@ -234,6 +236,104 @@ export class AtlasController {
     }
   }
 
+  /** One remote service, or undefined when the optional peer is absent. */
+  service(name) {
+    try {
+      return this.ctx.remote?.[name]
+    } catch {
+      return undefined
+    }
+  }
+
+  hasMarket() {
+    return Boolean(this.service('pluginMarket'))
+  }
+
+  marketService() {
+    return this.service('pluginMarket')
+  }
+
+  /** A safe, copyable snapshot for the diagnostics dialog. */
+  diagnostics() {
+    let pluginManager = false
+    try {
+      pluginManager = Boolean(this.ctx.remote?.pluginManager)
+    } catch {
+      pluginManager = false
+    }
+    let panelActive = null
+    try {
+      panelActive = this.ctx.layout?.panelInfo?.getSnapshot?.().activePanelId ?? null
+    } catch {
+      panelActive = null
+    }
+    const listing = this.state.listing
+    return {
+      plugin: PLUGIN_ID,
+      version: VERSION,
+      panelActive,
+      locale: this.language(),
+      booted: this.booted,
+      window: typeof window === 'undefined' ? null : { href: window.location.href, width: window.innerWidth, height: window.innerHeight },
+      userAgent: typeof navigator === 'undefined' ? null : navigator.userAgent,
+      services: { pluginManager, pluginMarket: this.hasMarket() },
+      sources: {
+        status: this.state.sources.status,
+        selected: this.state.sources.selected,
+        count: this.state.sources.indexes.length,
+        enabling: this.state.sources.enabling,
+        error: this.state.sources.error,
+      },
+      profile: {
+        status: this.state.profile.status,
+        bundles: this.state.profile.bundles.length,
+        plugins: this.state.profile.plugins.length,
+        error: this.state.profile.error,
+      },
+      listing: listing === null ? null : {
+        url: listing.url,
+        status: listing.status,
+        entries: listing.entries.length,
+        failure: listing.failure,
+      },
+      details: Object.keys(this.state.details).length,
+      updates: { status: this.state.updates.status, checkedAt: this.state.updates.checkedAt },
+      install: this.state.install?.phase ?? null,
+      logTail: this.logBuffer.slice(-2000),
+    }
+  }
+
+  /** Enable the official market bundle and wait briefly for its Remote to appear. */
+  async enableMarket() {
+    if (this.state.sources.enabling) return
+    if (this.hasMarket()) {
+      await this.loadSources()
+      return
+    }
+    const manager = this.service('pluginManager')
+    if (!manager) {
+      this.patchSources({ error: { kind: 'service', message: 'pluginManager is not available' } })
+      return
+    }
+    this.patchSources({ enabling: true, error: null })
+    const answer = await this.callRemote(() => manager.setBundleEnabled(MARKET_BUNDLE, true))
+    if (this.gone()) return
+    if (!answer.ok) {
+      this.patchSources({ enabling: false, error: { kind: 'service', message: failureOf(answer.error).message } })
+      return
+    }
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      await new Promise(resolve => setTimeout(resolve, 300))
+      if (this.gone()) return
+      if (this.hasMarket()) {
+        this.patchSources({ enabling: false, status: 'idle', error: null })
+        await this.loadSources()
+        return
+      }
+    }
+    this.patchSources({ enabling: false, status: 'unavailable', error: { kind: 'restart', message: '' } })
+  }
+
   /** Load the workspace once; repeated calls share one boot. */
   boot() {
     if (this.booted || this.disposed) return
@@ -287,8 +387,14 @@ export class AtlasController {
 
   async loadSources(select) {
     const run = ++this.epochs.sources
+    const market = this.marketService()
+    if (!market) {
+      this.patchSources({ status: 'unavailable', indexes: [], selected: null, error: null, saving: false })
+      this.patch({ listing: null, lastReadAt: null })
+      return
+    }
     if (this.state.sources.status === 'idle') this.patchSources({ status: 'loading', error: null })
-    const answer = await this.callRemote(() => this.ctx.remote.pluginMarket.listIndexes())
+    const answer = await this.callRemote(() => market.listIndexes())
     if (this.gone() || run !== this.epochs.sources) return
     if (!answer.ok) {
       this.patchSources({ status: 'error', error: failureOf(answer.error) })
@@ -312,6 +418,10 @@ export class AtlasController {
   }
 
   async addSource(url) {
+    if (!this.hasMarket()) {
+      this.patchSources({ error: { kind: 'service', message: 'pluginMarket is not available' } })
+      return
+    }
     if (this.state.sources.status !== 'ready' || this.state.sources.saving) return
     const trimmed = String(url ?? '').trim()
     if (!isHttpUrl(trimmed)) {
@@ -324,7 +434,7 @@ export class AtlasController {
     }
     this.patchSources({ saving: true, error: null })
     const urls = [...this.state.sources.indexes.map(index => index.url), trimmed]
-    const answer = await this.callRemote(() => this.ctx.remote.pluginMarket.setIndexes(urls))
+    const answer = await this.callRemote(() => this.marketService().setIndexes(urls))
     if (this.gone()) return
     if (!answer.ok) {
       this.patchSources({ saving: false, error: this.sourceFailure(answer.error) })
@@ -335,10 +445,14 @@ export class AtlasController {
   }
 
   async removeSource(url) {
+    if (!this.hasMarket()) {
+      this.patchSources({ error: { kind: 'service', message: 'pluginMarket is not available' } })
+      return
+    }
     if (this.state.sources.status !== 'ready' || this.state.sources.saving) return
     this.patchSources({ saving: true, error: null })
     const urls = this.state.sources.indexes.map(index => index.url).filter(item => item !== url)
-    const answer = await this.callRemote(() => this.ctx.remote.pluginMarket.setIndexes(urls))
+    const answer = await this.callRemote(() => this.marketService().setIndexes(urls))
     if (this.gone()) return
     if (!answer.ok) {
       this.patchSources({ saving: false, error: this.sourceFailure(answer.error) })
@@ -452,6 +566,8 @@ export class AtlasController {
 
   async loadListing(url, query, refresh) {
     const run = ++this.epochs.listing
+    const market = this.marketService()
+    if (!market) return
     const previous = this.state.listing?.url === url ? this.state.listing : null
     this.patch({
       listing: {
@@ -467,7 +583,7 @@ export class AtlasController {
       },
     })
     if (previous !== null && previous.entries.length > 0) this.patchListing({ status: 'loading' })
-    const answer = await this.callRemote(() => this.ctx.remote.pluginMarket.search(url, {
+    const answer = await this.callRemote(() => market.search(url, {
       ...(query.text === '' ? {} : { text: query.text }),
       ...(query.category === null ? {} : { category: query.category }),
       ...(query.labels.length === 0 ? {} : { labels: query.labels }),
@@ -511,11 +627,13 @@ export class AtlasController {
   async loadMore() {
     const listing = this.state.listing
     if (listing === null || listing.nextOffset === null) return
+    const market = this.marketService()
+    if (!market) return
     if (listing.status !== 'ready' && listing.status !== 'error') return
     if (listing.failure !== null) return
     const run = this.epochs.listing
     this.patchListing({ status: 'more', failure: null })
-    const answer = await this.callRemote(() => this.ctx.remote.pluginMarket.search(listing.url, {
+    const answer = await this.callRemote(() => market.search(listing.url, {
       ...(listing.query.text === '' ? {} : { text: listing.query.text }),
       ...(listing.query.category === null ? {} : { category: listing.query.category }),
       ...(listing.query.labels.length === 0 ? {} : { labels: listing.query.labels }),
@@ -731,6 +849,7 @@ export class AtlasController {
   // ---- detail documents --------------------------------------------------
 
   async ensureDetail(kind, name, language) {
+    if (kind === 'market' && !this.hasMarket()) return
     const entry = kind === 'market' ? this.entry(name) : undefined
     const bundle = kind === 'installed' ? this.bundle(name) : undefined
     if (kind === 'market' && entry === undefined) return
@@ -745,7 +864,7 @@ export class AtlasController {
     this.detailSeq.set(key, seq)
     this.patch({ details: { ...this.state.details, [key]: { status: 'loading' } } })
     const answer = kind === 'market'
-      ? await this.callRemote(() => this.ctx.remote.pluginMarket.readEntryDetail(this.state.listing.url, name, version, language, undefined))
+      ? await this.callRemote(() => this.marketService().readEntryDetail(this.state.listing.url, name, version, language, undefined))
       : await this.callRemote(() => this.ctx.remote.pluginManager.readBundleDetail(name, language, undefined))
     if (this.gone() || this.detailSeq.get(key) !== seq) return
     let next
