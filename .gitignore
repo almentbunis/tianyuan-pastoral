@@ -2,3 +2,5 @@ release/
 .npm-cache/
 node_modules/
 .deploy/
+market/local/
+market/source-bootstrap/
