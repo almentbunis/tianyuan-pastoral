@@ -50,12 +50,12 @@
       },
       "versions": [
         {
-          "version": "1.0.3",
-          "publishTimestamp": 1796393509,
+          "version": "1.0.4",
+          "publishTimestamp": 1796394038,
           "source": {
             "type": "git",
             "url": "https://github.com/almentbunis/tianyuan-pastoral",
-            "commit": "a3a896ed10bda53286816551b2c5f19d68ea891c"
+            "commit": "89671ebbe670b4186ae3dd9b4652f3714045b4f4"
           }
         }
       ]
