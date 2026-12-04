@@ -745,8 +745,8 @@ export class AtlasController {
     this.detailSeq.set(key, seq)
     this.patch({ details: { ...this.state.details, [key]: { status: 'loading' } } })
     const answer = kind === 'market'
-      ? await this.callRemote(() => this.ctx.remote.pluginMarket.readEntryDetail(this.state.listing.url, name, version, language))
-      : await this.callRemote(() => this.ctx.remote.pluginManager.readBundleDetail(name, language))
+      ? await this.callRemote(() => this.ctx.remote.pluginMarket.readEntryDetail(this.state.listing.url, name, version, language, undefined))
+      : await this.callRemote(() => this.ctx.remote.pluginManager.readBundleDetail(name, language, undefined))
     if (this.gone() || this.detailSeq.get(key) !== seq) return
     let next
     if (!answer.ok) {
@@ -946,7 +946,7 @@ export class AtlasController {
     const worker = async () => {
       while (index < targets.length) {
         const target = targets[index++]
-        const answer = await this.callRemote(() => this.ctx.remote.pluginManager.listVersions(target.name))
+        const answer = await this.callRemote(() => this.ctx.remote.pluginManager.listVersions(target.name, undefined, undefined))
         if (this.gone() || run !== this.epochs.updates) return
         if (!answer.ok) {
           items[target.name] = { status: 'error', failure: failureOf(answer.error) }
@@ -1188,7 +1188,7 @@ export class AtlasController {
     if (spec === '') return
     this.patchInstall({ phase: 'inspecting', error: null })
     const request = this.state.install
-    const answer = await this.callRemote(() => this.ctx.remote.pluginManager.inspect(spec))
+    const answer = await this.callRemote(() => this.ctx.remote.pluginManager.inspect(spec, undefined, undefined))
     if (this.gone() || this.state.install !== request) return
     if (!answer.ok) {
       this.patchInstall({ phase: 'input', error: { kind: 'failed', message: failureOf(answer.error).message } })
