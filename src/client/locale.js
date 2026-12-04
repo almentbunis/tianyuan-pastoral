@@ -10,6 +10,8 @@ export const NS = 'pluginAtlas'
 export const en = {
   panel: 'Plugin Atlas',
   openWorkbench: 'Open workbench',
+  openWorkbenchTitle: 'Open the Plugin Atlas workbench',
+  openWorkbenchBody: 'Discover, install, and manage plugins in one three-pane workspace.',
   title: 'Plugin Atlas',
   subtitle: 'One calm place for every plugin.',
   lensDiscover: 'Discover',
@@ -289,6 +291,8 @@ export const en = {
 export const zh = {
   panel: '插件图谱',
   openWorkbench: '打开工作台',
+  openWorkbenchTitle: '打开插件图谱工作台',
+  openWorkbenchBody: '在一个三栏工作台里发现、安装并管理插件。',
   title: '插件图谱',
   subtitle: '一个安静的地方，管好所有插件。',
   lensDiscover: '发现',

@@ -2758,3 +2758,49 @@
     font-size: 16px;
   }
 }
+
+
+/* Detail-page entry under the plugin's long description. Lives on the Plugins
+   page, so it uses only theme tokens and the plugin's own button class. */
+.atlas-open-workbench {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 0.5px solid var(--dsw-alias-border-l1);
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-2);
+}
+
+.atlas-open-workbench-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.atlas-open-workbench-title {
+  margin: 0;
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.atlas-open-workbench-body {
+  margin: 0;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.atlas-open-workbench .atlas-btn {
+  flex: none;
+}
+
+@media (max-width: 640px) {
+  .atlas-open-workbench {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

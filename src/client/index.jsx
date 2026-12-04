@@ -29,6 +29,24 @@ function OpenWorkbenchButton({ t, subject, open }) {
   )
 }
 
+/** A larger, unmissable workbench entry under the detail content. */
+function OpenWorkbenchSection({ t, subject, open }) {
+  if (subject?.pkg?.name !== 'dsh-plugin-atlas') return null
+  if (subject.kind !== 'bundle' && subject.kind !== 'row') return null
+  return (
+    <section className="atlas-detail-section atlas-open-workbench">
+      <div className="atlas-open-workbench-text">
+        <h3 className="atlas-open-workbench-title">{t('openWorkbenchTitle')}</h3>
+        <p className="atlas-open-workbench-body">{t('openWorkbenchBody')}</p>
+      </div>
+      <button type="button" className="atlas-btn atlas-btn-primary" onClick={open}>
+        <AtlasGlyph size={14} />
+        {t('openWorkbench')}
+      </button>
+    </section>
+  )
+}
+
 export function apply(ctx) {
   const t = ctx.locale.bind(NS)
   ctx.effect(() => ctx.locale.register(NS, { en, zh }), 'plugin-atlas: dictionaries')
@@ -124,5 +142,12 @@ export function apply(ctx) {
       locale: NS,
       inject: () => ({ open: () => { ctx.layout.selectPanel(PANEL_ID) } }),
     }, OpenWorkbenchButton))
+
+    yield ctx.slots.inject('plugins.detail.section', () => ctx.slots.register({
+      name: 'plugins.detail.section',
+      id: 'dsh-plugin-atlas.open-workbench-section',
+      locale: NS,
+      inject: () => ({ open: () => { ctx.layout.selectPanel(PANEL_ID) } }),
+    }, OpenWorkbenchSection))
   })
 }
