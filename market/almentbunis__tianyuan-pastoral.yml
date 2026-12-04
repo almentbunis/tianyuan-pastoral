@@ -1,0 +1,7 @@
+url: https://github.com/almentbunis/tianyuan-pastoral
+name: almentbunis/tianyuan-pastoral
+category: market
+icon: https://raw.githubusercontent.com/almentbunis/tianyuan-pastoral/main/assets/icon-180.png
+description:
+  en: 'A keyboard-first plugin workspace for discovering, installing, and managing DeepSeek Harness plugins from the left sidebar.'
+  zh: '左侧栏里的插件工作台：发现、安装并管理 DeepSeek Harness 插件。'

@@ -1,5 +1,5 @@
-url: https://github.com/<GITHUB_OWNER>/dsh-plugin-atlas
-name: <GITHUB_OWNER>/dsh-plugin-atlas
+url: https://github.com/almentbunis/tianyuan-pastoral
+name: almentbunis/tianyuan-pastoral
 category: market
 description:
   en: 'A keyboard-first plugin workspace for discovering, installing, and managing DeepSeek Harness plugins from the left sidebar.'

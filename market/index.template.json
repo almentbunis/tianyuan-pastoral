@@ -1,30 +1,50 @@
 {
   "format": 1,
-  "title": { "en": "Plugin Atlas", "zh": "插件图谱" },
+  "title": {
+    "en": "Plugin Atlas",
+    "zh": "\u63d2\u4ef6\u56fe\u8c31"
+  },
   "description": {
     "en": "A keyboard-first plugin workspace for discovering, installing, and managing DeepSeek Harness plugins.",
-    "zh": "左侧栏里的插件工作台：发现、安装并管理 DeepSeek Harness 插件。"
+    "zh": "\u5de6\u4fa7\u680f\u91cc\u7684\u63d2\u4ef6\u5de5\u4f5c\u53f0\uff1a\u53d1\u73b0\u3001\u5b89\u88c5\u5e76\u7ba1\u7406 DeepSeek Harness \u63d2\u4ef6\u3002"
   },
   "metadata": {
-    "categories": { "market": { "title": { "en": "Plugin management", "zh": "插件管理" } } },
+    "categories": {
+      "market": {
+        "title": {
+          "en": "Plugin management",
+          "zh": "\u63d2\u4ef6\u7ba1\u7406"
+        }
+      }
+    },
     "labels": {},
     "sortKeys": {}
   },
   "plugins": [
     {
       "name": "dsh-plugin-atlas",
-      "title": { "en": "Plugin Atlas", "zh": "插件图谱" },
+      "title": {
+        "en": "Plugin Atlas",
+        "zh": "\u63d2\u4ef6\u56fe\u8c31"
+      },
       "description": {
         "en": "A keyboard-first plugin workspace for discovering, installing, and managing DeepSeek Harness plugins from the left sidebar.",
-        "zh": "左侧栏里的插件工作台：发现、安装并管理 DeepSeek Harness 插件。"
+        "zh": "\u5de6\u4fa7\u680f\u91cc\u7684\u63d2\u4ef6\u5de5\u4f5c\u53f0\uff1a\u53d1\u73b0\u3001\u5b89\u88c5\u5e76\u7ba1\u7406 DeepSeek Harness \u63d2\u4ef6\u3002"
       },
       "icon": "icon.svg",
-      "author": "<GITHUB_OWNER>",
-      "homepage": "https://github.com/<GITHUB_OWNER>/dsh-plugin-atlas#readme",
-      "repository": { "url": "https://github.com/<GITHUB_OWNER>/dsh-plugin-atlas" },
+      "author": "almentbunis",
+      "homepage": "https://github.com/almentbunis/tianyuan-pastoral#readme",
+      "repository": {
+        "url": "https://github.com/almentbunis/tianyuan-pastoral"
+      },
       "metadata": {
         "category": "market",
-        "keywords": ["dsh-plugin", "plugin-market", "plugin-manager", "workspace"],
+        "keywords": [
+          "dsh-plugin",
+          "plugin-market",
+          "plugin-manager",
+          "workspace"
+        ],
         "labels": [],
         "sortKeys": {}
       },
@@ -32,7 +52,9 @@
         {
           "version": "1.0.0",
           "publishTimestamp": 1796365217,
-          "source": { "type": "npm" }
+          "source": {
+            "type": "npm"
+          }
         }
       ]
     }
