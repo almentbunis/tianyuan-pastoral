@@ -249,3 +249,45 @@ export function safeExternalUrl(value) {
 export function countLabel(count, t, key, params) {
   return t(key, { count: String(count), ...params })
 }
+
+/** The actionable issues of one bundle, in severity order. */
+export function bundleHealth(bundle, update) {
+  const issues = []
+  if (bundle.error !== undefined) {
+    issues.push({ kind: 'error', detail: bundle.error.diagnostic ?? bundle.error.code })
+  }
+  if (bundle.installed && bundle.availability === 'missing') {
+    issues.push({ kind: 'missing' })
+  }
+  if (bundle.installed && !bundle.enabled && !bundle.official && bundle.readOnlyReason === undefined) {
+    issues.push({ kind: 'disabled' })
+  }
+  if (update?.status === 'listed') {
+    issues.push({ kind: 'update', candidate: update.candidate })
+  }
+  if (update?.status === 'error') {
+    issues.push({ kind: 'update-error', detail: update.failure?.message })
+  }
+  return issues
+}
+
+/** Every listable bundle that has something to act on, plus its issues. */
+export function healthEntries(profile, updates) {
+  return profile.bundles
+    .filter(isListableBundle)
+    .map(bundle => ({ bundle, issues: bundleHealth(bundle, updates.items[bundle.name]) }))
+    .filter(entry => entry.issues.length > 0)
+}
+
+/** Counts for the health cards and the topbar badge. */
+export function healthCounts(profile, updates) {
+  const listable = profile.bundles.filter(isListableBundle)
+  const entries = healthEntries(profile, updates)
+  return {
+    attention: entries.length,
+    active: listable.filter(bundle => bundleStatus(bundle) === 'active').length,
+    disabled: listable.filter(bundle => bundle.installed && !bundle.enabled && !bundle.official && bundle.readOnlyReason === undefined).length,
+    problems: entries.filter(entry => entry.issues.some(issue => issue.kind === 'error' || issue.kind === 'missing' || issue.kind === 'update-error')).length,
+    updates: listable.filter(bundle => updates.items[bundle.name]?.status === 'listed').length,
+  }
+}

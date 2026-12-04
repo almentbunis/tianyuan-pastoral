@@ -6,10 +6,11 @@ import { AtlasInspector } from './inspector.jsx'
 import { AtlasPalette } from './palette.jsx'
 import { SourcesDialog } from './sources.jsx'
 import { DiagnosticsDialog } from './diagnostics.jsx'
+import { copyText } from './clipboard.js'
 import { PluginIcon, Switch, Tag } from './common.jsx'
 import {
   bundleDescription, bundleHaystack, bundleStatus, bundleTitle, entryDescription, entryHaystack, entryTitle, isListableBundle,
-  formatDate, formatIsoDate, formatRelative, indexLabel, modifierKey, presentedVersion, statusLabelKey, truncate, updateCandidate,
+  formatDate, formatIsoDate, formatRelative, healthCounts, healthEntries, indexLabel, modifierKey, presentedVersion, statusLabelKey, truncate, updateCandidate,
   versionCompatible, isPrerelease,
 } from './helpers.js'
 
@@ -112,18 +113,23 @@ function InstallChip({ t, install, onOpen }) {
 
 function Topbar({ t, controller, lens, listing, profile, updates, updateCount, install, railOpen }) {
   const installedCount = profile.bundles.filter(bundle => bundle.installed && isListableBundle(bundle)).length
+  const health = healthCounts(profile, updates)
   const counts = {
     discover: listing?.total,
     installed: installedCount,
+    health: health.attention > 0 ? health.attention : undefined,
     updates: updateCount > 0 ? updateCount : undefined,
   }
   const activeLens = lens
   const refresh = () => {
     if (lens === 'discover') controller.refreshMarket()
     else if (lens === 'installed') void controller.loadProfile()
-    else void controller.checkUpdates()
+    else if (lens === 'health') {
+      void controller.loadProfile()
+      void controller.checkUpdates()
+    } else void controller.checkUpdates()
   }
-  const refreshBusy = lens === 'updates' ? updates.status === 'loading' : false
+  const refreshBusy = lens === 'updates' || lens === 'health' ? updates.status === 'loading' : false
   return (
     <header className="atlas-topbar">
       <div className="atlas-brand">
@@ -134,8 +140,8 @@ function Topbar({ t, controller, lens, listing, profile, updates, updateCount, i
         </span>
       </div>
       <nav className="atlas-lenses" aria-label={t('title')}>
-        {['discover', 'installed', 'updates'].map((id) => {
-          const label = id === 'discover' ? 'lensDiscover' : id === 'installed' ? 'lensInstalled' : 'lensUpdates'
+        {['discover', 'installed', 'health', 'updates'].map((id) => {
+          const label = id === 'discover' ? 'lensDiscover' : id === 'installed' ? 'lensInstalled' : id === 'health' ? 'lensHealth' : 'lensUpdates'
           const count = counts[id]
           return (
             <button
@@ -505,7 +511,7 @@ function ListHead({ t, controller, lens, listing, queryDraft, filterText, sort, 
       <div className="atlas-list-tools">
         <SearchField
           value={searchValue}
-          placeholder={isDiscover ? t('searchCatalog') : lens === 'installed' ? t('searchInstalled') : t('searchUpdates')}
+          placeholder={isDiscover ? t('searchCatalog') : lens === 'installed' ? t('searchInstalled') : lens === 'health' ? t('searchHealth') : t('searchUpdates')}
           onChange={onSearch}
           onClear={onClearSearch}
           t={t}
@@ -521,7 +527,7 @@ function ListHead({ t, controller, lens, listing, queryDraft, filterText, sort, 
       </div>
       <div className="atlas-list-sub">
         <span className="atlas-list-count">
-          {isDiscover ? t('resultsCount', { count: resultCount }) : lens === 'installed' ? t('installedCount', { count: resultCount }) : t('updateAvailable', { count: resultCount })}
+          {isDiscover ? t('resultsCount', { count: resultCount }) : lens === 'installed' ? t('installedCount', { count: resultCount }) : lens === 'health' ? t('attentionCount', { count: resultCount }) : t('updateAvailable', { count: resultCount })}
         </span>
         {chips.length === 0 ? null : (
           <span className="atlas-active-filters">
@@ -700,6 +706,158 @@ function InstalledList({ t, controller, profile, updates, busy, language, select
   )
 }
 
+function HealthCard({ label, value, tone }) {
+  return (
+    <div className="atlas-health-card" data-tone={tone}>
+      <span className="atlas-health-value">{value}</span>
+      <span className="atlas-health-label">{label}</span>
+    </div>
+  )
+}
+
+function healthIssueLabel(issue, t) {
+  switch (issue.kind) {
+    case 'error': return t('issueError')
+    case 'missing': return t('issueMissing')
+    case 'disabled': return t('issueDisabled')
+    case 'update': return t('issueUpdate')
+    case 'update-error': return t('issueUpdateError')
+    default: return issue.kind
+  }
+}
+
+function HealthRow({ t, controller, bundle, issues, busy, bulk, selected, resolveText }) {
+  const title = bundleTitle(bundle, resolveText)
+  const status = bundleStatus(bundle)
+  const rowBusy = busy[bundle.name] !== undefined || bulk !== null
+  const readOnly = bundle.readOnlyReason !== undefined
+  const isSelected = selected?.kind === 'installed' && selected.name === bundle.name
+  const updateIssue = issues.find(issue => issue.kind === 'update')
+  const updateErrorIssue = issues.find(issue => issue.kind === 'update-error')
+  const disabledIssue = issues.find(issue => issue.kind === 'disabled')
+  const errorIssue = issues.find(issue => issue.kind === 'error' || issue.kind === 'missing')
+  return (
+    <li className="atlas-health-row" data-selected={isSelected ? 'true' : undefined}>
+      <button type="button" className="atlas-health-main" onClick={() => { controller.select('installed', bundle.name) }} aria-current={isSelected ? 'true' : undefined}>
+        <PluginIcon src={bundle.meta?.icon} title={title} />
+        <span className="atlas-health-text">
+          <span className="atlas-health-title-line">
+            <span className="atlas-health-title">{title}</span>
+            <Tag tone={status === 'active' ? 'success' : status === 'error' ? 'error' : 'neutral'}>{t(statusLabelKey(status))}</Tag>
+          </span>
+          <span className="atlas-health-meta">
+            <span className="atlas-mono">{bundle.name}</span>
+            {bundle.version === undefined ? null : <span>v{bundle.version}</span>}
+            {readOnly ? <span>{t('managedElsewhere')}</span> : null}
+          </span>
+          <span className="atlas-health-issues">
+            {issues.map(issue => (
+              <span key={issue.kind} className="atlas-health-issue" data-kind={issue.kind}>
+                {healthIssueLabel(issue, t)}
+                {issue.detail === undefined ? null : <span className="atlas-health-detail">{truncate(issue.detail, 120)}</span>}
+                {issue.candidate === undefined ? null : <span className="atlas-health-detail">{issue.candidate.version}</span>}
+              </span>
+            ))}
+          </span>
+        </span>
+      </button>
+      <span className="atlas-health-actions">
+        {updateIssue?.candidate === undefined ? null : (
+          <button type="button" className="atlas-btn atlas-btn-sm atlas-btn-primary" disabled={rowBusy} onClick={() => { controller.beginUpdate(bundle.name, updateIssue.candidate.version) }}>
+            {t('updateNow')}
+          </button>
+        )}
+        {disabledIssue === undefined ? null : (
+          <button type="button" className="atlas-btn atlas-btn-sm" disabled={readOnly || rowBusy} onClick={() => { void controller.setBundleEnabled(bundle.name, true) }}>
+            {t('enable')}
+          </button>
+        )}
+        {errorIssue === undefined ? null : (
+          <button type="button" className="atlas-btn atlas-btn-sm" disabled={rowBusy} onClick={() => { controller.select('installed', bundle.name) }}>
+            {t('openDetails')}
+          </button>
+        )}
+        {updateErrorIssue === undefined ? null : (
+          <button type="button" className="atlas-btn atlas-btn-sm" disabled={rowBusy} onClick={() => { void controller.checkUpdates() }}>
+            {t('retry')}
+          </button>
+        )}
+      </span>
+    </li>
+  )
+}
+
+function HealthList({ t, controller, profile, updates, busy, bulk, language, selected, resolveText, filterText }) {
+  const [copied, setCopied] = useState(false)
+  const counts = healthCounts(profile, updates)
+  const entries = healthEntries(profile, updates)
+  const query = filterText.trim().toLowerCase()
+  const visible = query === ''
+    ? entries
+    : entries.filter(({ bundle }) => bundleHaystack(bundle, resolveText).toLowerCase().includes(query))
+
+  const copy = async () => {
+    const ok = await copyText(controller.healthReport())
+    if (!ok) return
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1600)
+  }
+
+  if (profile.status === 'loading' && profile.bundles.length === 0) return <SkeletonRows />
+  if (profile.status === 'error') {
+    return (
+      <EmptyState
+        icon={<IconAlert size={22} />}
+        title={t('profileError')}
+        body={profile.error?.message ?? t('errorUnknown')}
+        action={<button type="button" className="atlas-btn atlas-btn-primary" onClick={() => { void controller.loadProfile() }}>{t('retry')}</button>}
+      />
+    )
+  }
+  return (
+    <div className="atlas-health">
+      <section className="atlas-health-summary">
+        <HealthCard label={t('healthActive')} value={counts.active} tone="success" />
+        <HealthCard label={t('healthDisabled')} value={counts.disabled} tone="neutral" />
+        <HealthCard label={t('healthProblems')} value={counts.problems} tone={counts.problems > 0 ? 'error' : 'neutral'} />
+        <HealthCard label={t('healthUpdates')} value={counts.updates} tone={counts.updates > 0 ? 'warning' : 'neutral'} />
+      </section>
+      <div className="atlas-health-toolbar">
+        <button type="button" className="atlas-btn atlas-btn-sm" onClick={copy}>{copied ? t('copied') : t('copyHealthReport')}</button>
+        <button
+          type="button"
+          className="atlas-btn atlas-btn-sm"
+          disabled={counts.disabled === 0 || bulk !== null}
+          onClick={() => { void controller.enableDisabledUserBundles() }}
+        >
+          {bulk?.kind === 'enable' ? t('bulkEnabling', { done: bulk.done, total: bulk.total }) : t('enableDisabled', { count: counts.disabled })}
+        </button>
+      </div>
+      {entries.length === 0 ? (
+        <EmptyState
+          icon={<AtlasGlyph size={30} />}
+          title={t('healthAllGood')}
+          body={t('healthAllGoodBody')}
+          action={<button type="button" className="atlas-btn atlas-btn-primary" onClick={() => { controller.setLens('installed') }}>{t('lensInstalled')}</button>}
+        />
+      ) : visible.length === 0 ? (
+        <EmptyState
+          icon={<IconSearch size={22} />}
+          title={t('noResults')}
+          body={t('noResultsBody')}
+          action={<button type="button" className="atlas-btn" onClick={() => { controller.setFilterText('') }}>{t('clearFilters')}</button>}
+        />
+      ) : (
+        <ul className="atlas-rows atlas-health-rows">
+          {visible.map(({ bundle, issues }) => (
+            <HealthRow key={bundle.name} t={t} controller={controller} bundle={bundle} issues={issues} busy={busy} bulk={bulk} selected={selected} resolveText={resolveText} />
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
 function UpdatesList({ t, controller, profile, updates, language, selected, resolveText, filterText }) {
   const deferred = useDeferredValue(filterText)
   const targets = controller.updateTargets()
@@ -775,7 +933,7 @@ function UpdatesList({ t, controller, profile, updates, language, selected, reso
   )
 }
 
-function ListPane({ t, controller, lens, sources, listing, profile, updates, busy, queryDraft, filterText, sort, category, labels, language, selected, favorites, resolveText, profileGroup, setProfileGroup }) {
+function ListPane({ t, controller, lens, sources, listing, profile, updates, busy, bulk, queryDraft, filterText, sort, category, labels, language, selected, favorites, resolveText, profileGroup, setProfileGroup }) {
   const installedCount = profile.bundles.filter(bundle => bundle.installed).length
   const onListKeyDown = (event) => {
     if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return
@@ -797,7 +955,9 @@ function ListPane({ t, controller, lens, sources, listing, profile, updates, bus
     ? listing?.total ?? 0
     : lens === 'installed'
       ? installedCount
-      : Object.values(updates.items).filter(item => item.status === 'listed').length
+      : lens === 'health'
+        ? healthCounts(profile, updates).attention
+        : Object.values(updates.items).filter(item => item.status === 'listed').length
   return (
     <main className="atlas-list-pane">
       <ListHead
@@ -809,6 +969,8 @@ function ListPane({ t, controller, lens, sources, listing, profile, updates, bus
           <DiscoverList t={t} controller={controller} listing={listing} sources={sources} language={language} selected={selected} favorites={favorites} resolveText={resolveText} queryDraft={queryDraft} filterText={filterText} sort={sort} category={category} labels={labels} />
         ) : lens === 'installed' ? (
           <InstalledList t={t} controller={controller} profile={profile} updates={updates} busy={busy} language={language} selected={selected} favorites={favorites} resolveText={resolveText} filterText={filterText} profileGroup={profileGroup} setProfileGroup={setProfileGroup} />
+        ) : lens === 'health' ? (
+          <HealthList t={t} controller={controller} profile={profile} updates={updates} busy={busy} bulk={bulk} language={language} selected={selected} resolveText={resolveText} filterText={filterText} />
         ) : (
           <UpdatesList t={t} controller={controller} profile={profile} updates={updates} language={language} selected={selected} resolveText={resolveText} filterText={filterText} />
         )}
@@ -835,6 +997,8 @@ function Statusbar({ t, lens, listing, profile, updates, sources, resolveText, l
           </>
         ) : lens === 'installed' ? (
           <span>{t('profileCount', { installed, active })}</span>
+        ) : lens === 'health' ? (
+          <span>{t('attentionCount', { count: healthCounts(profile, updates).attention })}</span>
         ) : (
           <span>{t('updateAvailable', { count: updateCount })}</span>
         )}
@@ -881,6 +1045,7 @@ export function AtlasPanel(props) {
   const preferences = props.useAtlas(state => state.preferences)
   const busy = props.useAtlas(state => state.busy)
   const details = props.useAtlas(state => state.details)
+  const bulk = props.useAtlas(state => state.bulk)
   const updateCount = useMemo(() => Object.values(updates.items).filter(item => item.status === 'listed').length, [updates.items])
   const language = props.useLocale(state => state.active)
   const [profileGroup, setProfileGroup] = useState('all')
@@ -941,7 +1106,7 @@ export function AtlasPanel(props) {
         />
         <ListPane
           t={t} controller={controller} lens={lens} sources={sources} listing={listing} profile={profile} updates={updates} busy={busy}
-          queryDraft={queryDraft} filterText={filterText} sort={sort} category={category} labels={labels} language={language}
+          queryDraft={queryDraft} filterText={filterText} sort={sort} category={category} labels={labels} language={language} bulk={bulk}
           selected={selected} favorites={preferences.favorites} resolveText={resolveText} profileGroup={profileGroup} setProfileGroup={setProfileGroup}
         />
         <AtlasInspector

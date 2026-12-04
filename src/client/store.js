@@ -9,6 +9,7 @@
  */
 
 import { MARKET_BUNDLE, PLUGIN_ID, VERSION } from './meta.js'
+import { bundleTitle, healthCounts, healthEntries } from './helpers.js'
 
 export const PANEL_ID = 'atlas'
 export const DEFAULT_COMMUNITY_INDEX = 'https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json'
@@ -42,6 +43,7 @@ const INITIAL = Object.freeze({
   railOpen: false,
   toast: null,
   busy: {},
+  bulk: null,
   preferences: { favorites: [], recent: [] },
   lastReadAt: null,
 })
@@ -304,6 +306,52 @@ export class AtlasController {
   }
 
   /** Enable the official market bundle and wait briefly for its Remote to appear. */
+  /** A plain-text snapshot for support; the UI copies it. */
+  healthReport() {
+    const counts = healthCounts(this.state.profile, this.state.updates)
+    const entries = healthEntries(this.state.profile, this.state.updates)
+    const lines = [
+      'Plugin Atlas health report',
+      `v${VERSION} · ${new Date().toISOString()}`,
+      `profile: ${this.state.profile.status} · services: manager=${this.service('pluginManager') ? 'yes' : 'no'} market=${this.hasMarket() ? 'yes' : 'no'}`,
+      `sources: ${this.state.sources.status} · ${this.state.sources.selected ?? 'none'}`,
+      `active ${counts.active} · disabled ${counts.disabled} · problems ${counts.problems} · updates ${counts.updates}`,
+    ]
+    for (const { bundle, issues } of entries) {
+      lines.push('', `${bundleTitle(bundle, text => this.resolveText(text))} (${bundle.name})${bundle.version === undefined ? '' : ` v${bundle.version}`}`)
+      for (const issue of issues) {
+        const suffix = issue.detail === undefined ? '' : `: ${issue.detail}`
+        const candidate = issue.candidate === undefined ? '' : ` -> ${issue.candidate.version}`
+        lines.push(`  - ${issue.kind}${suffix}${candidate}`)
+      }
+    }
+    return lines.join('\n')
+  }
+
+  /** Enable every disabled, non-official, manageable bundle in one pass. */
+  async enableDisabledUserBundles() {
+    if (this.state.bulk !== null) return
+    const targets = this.state.profile.bundles.filter(bundle =>
+      bundle.installed && !bundle.enabled && !bundle.official && bundle.readOnlyReason === undefined)
+    if (targets.length === 0) return
+    const total = targets.length
+    this.patch({ bulk: { kind: 'enable', total, done: 0, failed: 0 } })
+    let done = 0
+    let failed = 0
+    for (const target of targets) {
+      const answer = await this.callRemote(() => this.ctx.remote.pluginManager.setBundleEnabled(target.name, true))
+      if (!answer.ok || answer.value?.application === 'failed' || answer.value?.application === 'cancelled') failed += 1
+      done += 1
+      if (this.gone()) return
+      this.patch({ bulk: { kind: 'enable', total, done, failed } })
+    }
+    this.patch({ bulk: null })
+    await this.loadProfile()
+    this.refreshListingSoon()
+    if (failed > 0) this.toast('error', 'toastBulkEnableFailed', { done: done - failed, failed })
+    else this.toast('success', 'toastBulkEnabled', { count: done })
+  }
+
   async enableMarket() {
     if (this.state.sources.enabling) return
     if (this.hasMarket()) {
